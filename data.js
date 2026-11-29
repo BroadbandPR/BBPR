@@ -69,6 +69,57 @@ const providers = [
   },
 ];
 
+// ---------- 供應商索引（首頁搜尋、公司頁共用） ----------
+const PROVIDERS = [
+  { id: 'hkbn', name: '香港寬頻 HKBN', short: 'HKBN', tone: 'navy', from: 98, speed: '1000M',
+    href: 'hkbn', install: '普遍豁免（原價 $680）',
+    desc: '香港其中一個最大型固網供應商，覆蓋廣，附送較高階 Wi-Fi 7 路由器，設有速度保證。',
+    intro: '香港寬頻（HKBN）係香港其中一個最大型嘅固網寬頻供應商，網絡覆蓋全港大部分私人屋苑同公共屋邨。佢哋嘅計劃特色係附送較高階嘅 Wi-Fi 7 路由器、設有速度保證，並提供「一戶兩線」等彈性組合。',
+    points: ['送 Wi-Fi 7 路由器，唔使自己額外買', '部分計劃設 8 成速度保證', '可加「一戶兩線」，兩條線獨立使用', '標準安裝費原價 $680，目前普遍豁免'] },
+  { id: 'hgc', name: 'HGC 環電', short: 'HGC', tone: 'green', from: 75, speed: '1000M',
+    href: 'hgc', install: '全線豁免',
+    desc: '前稱和記寬頻，自家光纖網絡，公居屋私樓大致同價，合約彈性係全場最強之一。',
+    intro: 'HGC 環電（前稱和記寬頻）係香港主要固網供應商之一，以「價格實惠、合約靈活」見稱。HGC 提供真正嘅光纖入屋（FTTH）服務，公屋、居屋同私樓大致同價，係目前香港固網市場入面定價最進取、合約選擇最多嘅供應商之一。',
+    points: ['公屋、居屋、私樓大致同價', '全線計劃豁免原價 $180–$680 嘅安裝費', '合約期內免一次搬遷費', '新址冇覆蓋一般可無罰金解約', '合約期選擇多：24 / 36 / 39 個月'] },
+  { id: 'netvigator', name: '網上行 Netvigator', short: 'Netvigator', tone: 'blue', from: 108, speed: '1000M',
+    href: 'netvigator', install: '$480 – $680 不等',
+    desc: '香港電訊 HKT 旗下嘅固定寬頻品牌，海外及內地連線表現穩定，部分計劃安裝費較高。',
+    intro: '網上行（Netvigator）係香港電訊 HKT 旗下嘅固定寬頻品牌，係香港歷史最悠久嘅 ISP 之一，骨幹網絡同海外、內地連線資源都相當充足。計劃定價屬中高檔，安裝費按屋苑身分而異。',
+    points: ['HKT 骨幹網絡，海外及內地連線穩定', '可與 now TV、流動服務組合成優惠', '公屋與私樓安裝費不同', '特色增值服務選擇較多', '覆蓋以舊有電話線及光纖區為主'] },
+  { id: 'others', name: '有線寬頻 i-CABLE', short: 'i-CABLE', tone: 'grey', from: 88, speed: '1000M',
+    href: 'icable', install: '預繳 $300 分期回贈',
+    desc: '前稱有線寬頻，自設網絡，屋苑覆蓋以舊有線 IP 區為主，月費定位貼近主流水平。',
+    intro: '有線寬頻 i-CABLE（前稱香港有線寬頻）自設光纖同同軸網絡，喺舊式大型私人屋苑同部分新界地區有穩固嘅用戶基礎。計劃定價貼近主流，常與電視服務捆綁。',
+    points: ['自設網絡，舊式大型屋苑部署成熟', '可與有線電視服務捆綁', '月費定位貼近主流水平', '覆蓋須逐個地址核實'] },
+];
+
+// 每間公司嘅計劃清單（日後換成你提供嘅真實報價，只需改呢段）
+const PLANS_BY_PROVIDER = {
+  hkbn: [
+    { speed: '1000M', price: 109, contract: '36 個月', install: '豁免', router: 'Wi-Fi 7', note: '單線標準價' },
+    { speed: '1000M', price: 98, contract: '36 個月', install: '豁免', router: 'Wi-Fi 7', note: '送 3 個月，平均約 $89.8', tag: '熱賣' },
+    { speed: '1000M', price: 188, contract: '24 個月', install: '豁免', router: 'Wi-Fi 7', note: '短約版，適合租客' },
+    { speed: '2500M', price: 139, contract: '36 個月', install: '豁免', router: 'Wi-Fi 7', note: '多裝置家庭、打機首選' },
+    { speed: '10G', price: 299, contract: '36 個月', install: '豁免', router: 'Wi-Fi 7', note: '極速旗艦，需大廈光纖支援' },
+  ],
+  hgc: [
+    { speed: '1000M', price: 75, contract: '36 個月', install: '豁免', router: '—', note: '淨寬頻最平，適合已有路由器', tag: '平價極限' },
+    { speed: '1000M', price: 89, contract: '39 個月', install: '豁免', router: 'Wi-Fi 6', note: '長約包機，唔使額外買路由器', tag: '無腦包機' },
+    { speed: '1000M', price: 99, contract: '24 個月', install: '豁免', router: '可加 $20/月', note: '短約最啱租客' },
+    { speed: '2000M', price: 119, contract: '36 個月', install: '豁免', router: '—', note: '2×1000M 獨立 IP，雙路分流' },
+    { speed: '2500M', price: 139, contract: '36 個月', install: '豁免', router: 'Wi-Fi 7', note: '2.5G 極速＋Wi-Fi 7 路由器', tag: '極速機皇' },
+    { speed: '2500M', price: 159, contract: '24 個月', install: '豁免', router: 'Wi-Fi 7', note: '短約版極速方案' },
+  ],
+  netvigator: [
+    { speed: '1000M', price: 108, contract: '30 個月', install: '公屋 $480 / 私樓 $680', router: '—', note: '推廣價，海外及內地連線較穩' },
+    { speed: '1000M', price: 128, contract: '24 個月', install: '公屋 $480 / 私樓 $680', router: '可加租', note: '短約版，安裝費須另外預算' },
+  ],
+  others: [
+    { speed: '1000M', price: 88, contract: '36 個月', install: '預繳 $300 分期回贈', router: '—', note: '舊式大型屋苑部署成熟' },
+    { speed: '1000M', price: 98, contract: '24 個月', install: '預繳 $300 分期回贈', router: '—', note: '短約版，合約期內免一次搬遷' },
+  ],
+};
+
 // ---------- 計劃資料 ----------
 // ---------- 全港寬頻計劃 ----------
 const homePlans = [
