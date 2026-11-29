@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BroadbandPriceRite｜香港寬頻報價比較平台</title>
-<meta name="description" content="一次過比較香港四大電訊商寬頻報價：HKBN、HGC、中國移動及 SmarTone。1000M 光纖月費參考低至 $75，輸入屋苑即查覆蓋，免費 WhatsApp 報價。">
-<meta property="og:title" content="寬頻報價比較 2026｜香港四大台寬頻計劃一覽">
+<meta name="description" content="一次過比較 HKBN、HGC 環電、Netvigator、i-CABLE 寬頻報價：月費、合約期、安裝費並排睇。輸入屋苑地址即獲免費 WhatsApp 報價。">
+<meta property="og:title" content="寬頻報價比較 2026｜HKBN、HGC、Netvigator 計劃一覽">
 <meta property="og:description" content="比較 HKBN、HGC、中國移動、SmarTone 寬頻計劃，輸入屋苑即查覆蓋同最低月費。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://broadbandpricerite.com/">
@@ -49,11 +49,11 @@ window.__DATA__ = {
 const body = () => `
   <div class="hero">
     <div class="container">
-      <h1>香港寬頻報價<br>一頁比較<em>四大台</em></h1>
-      <p class="lead">HKBN、HGC、中國移動、SmarTone——月費、合約期、安裝費、送唔送路由器，全部並排睇清楚。輸入屋苑即刻知有冇覆蓋。</p>
+      <h1>香港寬頻報價<br>一頁比較<em>多間供應商</em></h1>
+      <p class="lead">HKBN、HGC 環電、Netvigator、i-CABLE——月費、合約期、安裝費、送唔送路由器，全部並排睇清楚。輸入屋苑或地址，我哋人手核實覆蓋後經 WhatsApp 覆你報價。</p>
       ${searchBox()}
       <div class="stats">
-        <div class="stat"><b>4 大供應商</b><span>計劃即時比較</span></div>
+        <div class="stat"><b>4 大供應商</b><span>計劃並排比較</span></div>
         <div class="stat"><b>HK$${cheapest.price} 起</b><span>1000M 參考最低月費</span></div>
         <div class="stat"><b>${homePlans.length} 個計劃</b><span>持續更新中</span></div>
         <div class="stat"><b>免費報價</b><span>直接 WhatsApp 銷售員</span></div>
@@ -61,7 +61,7 @@ const body = () => `
     </div>
   </div>
 
-  ${section({ eyebrow: '四大台概覽', title: '香港主要寬頻供應商一覽', desc: '每間公司嘅定價策略同合約彈性都唔同，先睇清楚大方向再揀計劃。',
+  ${section({ eyebrow: '供應商概覽', title: '香港主要寬頻供應商一覽', desc: '每間公司嘅定價策略同合約彈性都唔同，先睇清楚大方向再揀計劃。',
     children: `<div class="grid g4">${providers.map((p) => `
       <div class="card">
         ${p.highlight ? `<span class="tag">${p.highlight}</span>` : ''}
@@ -80,7 +80,7 @@ const body = () => `
       rows: homePlans,
       filters: [
         { k: 'speed', label: '速度', options: ['1000M', '2000M', '2500M'] },
-        { k: 'provider', label: '供應商', options: [...new Set(homePlans.map((p) => p.provider))] },
+        { k: 'provider', label: '供應商', options: ['HGC 環電', '香港寬頻 HKBN', 'Netvigator 網上行', 'i-CABLE 有線'] },
         { k: 'contract', label: '合約期', options: [...new Set(homePlans.map((p) => p.contract))] }
       ],
       cols: window.__DATA__.home.cols,
@@ -99,8 +99,8 @@ const body = () => `
 
 renderPage({
   current: 'index.html',
-  title: '寬頻報價比較 2026｜香港四大台寬頻計劃一覽 | BroadbandPriceRite',
-  desc: '一次過比較香港四大電訊商寬頻報價：HKBN、HGC、中國移動及 SmarTone。1000M 光纖月費參考低至 $75，輸入屋苑即查覆蓋，免費 WhatsApp 報價。',
+  title: '寬頻報價比較 2026｜HKBN、HGC、Netvigator 計劃一覽 | BroadbandPriceRite',
+  desc: '一次過比較 HKBN、HGC 環電、Netvigator、i-CABLE 寬頻報價：月費、合約期、安裝費並排睇。輸入屋苑地址即獲免費 WhatsApp 報價。',
   canonical: 'https://broadbandpricerite.com/',
   body,
   cta: {}

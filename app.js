@@ -89,34 +89,32 @@ function initTables() {
 /* ---------- 屋苑搜尋 ---------- */
 const searchBox = () => `<div class="search-box">
   <div class="search-row">
-    <input id="estateInput" placeholder="輸入屋苑或地區名稱，例如：沙田第一城" aria-label="屋苑名稱" list="estateList" autocomplete="off">
-    <datalist id="estateList">${estates.map((e) => `<option value="${e.name}">`).join('')}</datalist>
-    <button onclick="runSearch()">查覆蓋同報價</button>
+    <input id="estateInput" placeholder="輸入屋苑或街道地址，例如：沙田第一城／美孚新邨" aria-label="屋苑或地址" autocomplete="off">
+        <button onclick="runSearch()">免費查報價</button>
   </div>
-  <div class="chips"><small>熱門屋苑：</small>
-    ${['沙田第一城', '黃埔花園', '麗港城', '日出康城', '嘉湖山莊', '美孚新邨'].map((n) => `<button class="chip" onclick="pickEstate('${n}')">${n}</button>`).join('')}
+  <div class="chips"><small>常見寫法：</small>
+    ${['沙田第一城', '黃埔花園', '日出康城', '美孚新邨 8 座', '太古城 海景花園'].map((n) => `<button class="chip" onclick="document.getElementById('estateInput').value='${n}';runSearch()">${n}</button>`).join('')}
   </div>
   <div class="result" id="searchResult"></div>
 </div>`;
 
 function runSearch() {
-  const q = (document.getElementById('estateInput').value || '').trim().toLowerCase();
-  const hit = estates.find((e) => e.name.toLowerCase() === q) || estates.find((e) => e.name.toLowerCase().includes(q) || e.area.toLowerCase().includes(q));
+  const raw = (document.getElementById('estateInput').value || '').trim();
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const q = esc(raw);
+  const safeRaw = raw.replace(/[&<>"']/g, '');
   const box = document.getElementById('searchResult');
-  if (!q) { box.className = 'result'; box.innerHTML = ''; return; }
-  if (!hit) {
-    box.className = 'result show';
-    box.innerHTML = `搵唔到「${q.replace(/[<>&]/g, '')}」喺我哋嘅示範名單入面。<br><span style="color:#5C6672;font-size:13px">可以試下其他屋苑名或者地區名，或者直接 WhatsApp 提供地址，我哋幫你核實覆蓋。</span>`;
+  box.className = 'result show';
+  if (!q) {
+    box.innerHTML = '請先輸入屋苑名稱或完整地址，我哋會人手核實覆蓋後經 WhatsApp 覆你報價。';
     return;
   }
-  box.className = 'result show';
-  box.innerHTML = `<b>${hit.name}</b>（${hit.area}）光纖覆蓋查詢結果：<br>
-    最高可達 <b>${Math.max(hit.hkbn, hit.hgc, hit.cmhk)}M</b>，
-    HKBN ${hit.hkbn}M ｜ HGC ${hit.hgc}M ｜ 中國移動 ${hit.cmhk}M。
-    參考最低月費 <b>HK$${hit.from}／月起</b>（1000M）。<br>
-    <span style="color:#5C6672;font-size:13px">以上為示範覆蓋資料，實際速度同報價請 WhatsApp 向我哋核實。</span>`;
+  const wa = 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent('你好，我想查詢寬頻報價。\n地址：' + safeRaw + '\n請問有邊啲計劃同優惠？');
+  box.innerHTML = `<b>收到「${q}」</b><br>
+    覆蓋同報價會因應座數、有冇做過公眾型號、同當期優惠而唔同，所以我哋唔會用一個統一價錢嚟報。<br>
+    <span style="color:#5C6672;font-size:13px">撳下面個制，會帶住呢個地址開 WhatsApp，直接將報價覆你——唔使留電話，唔會收推銷冷 calls。</span>
+    <a class="btn-wa" href="${wa}" target="_blank" rel="noopener" style="margin-top:12px;display:inline-block">WhatsApp 查詢呢個地址報價 →</a>`;
 }
-function pickEstate(n) { document.getElementById('estateInput').value = n; runSearch(); }
 
 /* ---------- 組裝 ---------- */
 function renderPage(cfg) {
