@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="places.data.js?v=6"></script><script>
+<script>
 /* 品牌圖標：以實際 Logo 圖形繪製（SVG，可無損縮放） */
 const LOGO_ICON = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
   <circle cx="18.5" cy="20" r="12.5" fill="none" stroke="#0B2A5B" stroke-width="2.6" stroke-dasharray="62 16" stroke-dashoffset="14" transform="rotate(-40 18.5 20)"/>
@@ -489,6 +489,8 @@ function waHref(all, plan) {
 }
 
 const DATA_VERSION = '參考價';
+const TABLES = {};
+function registerTable(sel, rows){ TABLES[sel] = rows; }
 function planTable(sel, opts) {
   registerTable(sel, opts);
   const rows = opts.rows;
@@ -508,9 +510,7 @@ function planTable(sel, opts) {
 }
 
 
-const TABLES = {};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function registerTable(sel, rows){ TABLES[sel] = rows; }
 window.__DATA__ = TABLES;
 function initTables() {
   document.querySelectorAll('[data-table]').forEach((box) => {
@@ -962,6 +962,23 @@ function renderPage(cfg) {
     + cta(cfg.cta)
     + footer();
   initTables(); initAddressBoxes();
+  // 保險：若表格因初始化次序問題未註冊，喺渲染後補註冊再一次
+  document.querySelectorAll('[data-table]').forEach((box) => {
+    if (TABLES[box.dataset.table]) return;
+    const rows = (box.dataset.table.startsWith('pp') && typeof PLANS_BY_PROVIDER === 'object')
+      ? PLANS_BY_PROVIDER[box.dataset.table.slice(2)] : null;
+    if (rows && !TABLES[box.dataset.table]) {
+      registerTable(box.dataset.table, { rows, cols: [
+        { k: 'speed', label: '速度' },
+        { k: 'price', label: '月費', render: (r) => `<$${r.price}<small>／月</small>`, tag: true },
+        { k: 'contract', label: '合約期' },
+        { k: 'install', label: '安裝費' },
+        { k: 'router', label: '路由器' },
+        { k: 'note', label: '備註' },
+      ], addressMode: true, brand: site.name });
+      initTables();
+    }
+  });
   if (typeof initProviderPage === 'function' && cfg.provider) initProviderPage(cfg.provider);
 }
 
