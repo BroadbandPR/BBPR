@@ -87,11 +87,11 @@ function initTables() {
   });
 }
 
-/* ---------- 屋苑搜尋 + 地政總署 GeoData 全港地址即時聯想（無需額外檔案） ---------- */
+/* ---------- 屋苑搜尋 + 全港地址即時聯想（Photon + Nominatim 雙重備援，無需額外檔案） ---------- */
 const searchBox = () => `<div class="search-box">
   <div class="search-row">
     <div class="search-input-wrap">
-      <input id="estateInput" placeholder="輸入全港屋苑、大廈或街道號數，例如：沙田第一城／彌敦道 639" aria-label="屋苑或地址" autocomplete="off">
+      <input id="estateInput" placeholder="輸入全港屋苑、大廈或街道號數，例如：沙田第一城／彌敦道 639／Nathan Road" aria-label="屋苑或地址" autocomplete="off">
       <div class="suggest-list" id="suggestList" role="listbox"></div>
     </div>
     <button onclick="runSearch()">免費查報價</button>
@@ -108,6 +108,40 @@ function selectAddress(addr) {
   if (input) input.value = addr;
   if (list) list.classList.remove('show');
   runSearch();
+}
+
+async function fetchPhotonHK(q, signal) {
+  const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&bbox=113.8,22.15,114.45,22.57&limit=10`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error('Photon error');
+  const data = await res.json();
+  const out = [];
+  for (const f of (data.features || [])) {
+    const p = f.properties || {};
+    const streetPart = [p.street, p.housenumber].filter(Boolean).join(' ');
+    const main = p.name || streetPart;
+    if (!main) continue;
+    const subParts = [];
+    if (p.name && streetPart && streetPart !== p.name) subParts.push(streetPart);
+    if (p.district) subParts.push(p.district);
+    if (p.city && p.city !== p.district) subParts.push(p.city);
+    const full = [main, ...subParts].filter(Boolean).join(', ');
+    out.push({ main, sub: subParts.join(' · '), value: full });
+  }
+  return out;
+}
+
+async function fetchNominatimHK(q, signal) {
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=hk&accept-language=zh-HK,en&addressdetails=1&limit=8&q=${encodeURIComponent(q)}`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error('Nominatim error');
+  const rows = await res.json();
+  return (Array.isArray(rows) ? rows : []).map((r) => {
+    const parts = (r.display_name || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const main = parts[0] || r.name || '';
+    const sub = parts.slice(1, 4).join(', ');
+    return { main, sub, value: [main, sub].filter(Boolean).join(', ') };
+  }).filter((x) => x.main);
 }
 
 function initAddressSuggest() {
@@ -142,30 +176,25 @@ function initAddressSuggest() {
       controller = new AbortController();
 
       try {
-        const res = await fetch(
-          `https://geodata.gov.hk/gs/api/v1.0.0/locationSearch?q=${encodeURIComponent(q)}`,
-          { signal: controller.signal }
-        );
-        if (!res.ok) throw new Error('API error');
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : [];
+        let items = [];
+        try {
+          items = await fetchPhotonHK(q, controller.signal);
+        } catch (e) {
+          if (e.name === 'AbortError') throw e;
+        }
+        if (!items.length) {
+          items = await fetchNominatimHK(q, controller.signal);
+        }
 
         const unique = [];
         const seen = new Set();
-        for (const r of rows) {
-          const nameZH = (r.nameZH || '').trim();
-          const addrZH = (r.addressZH || '').trim();
-          const nameEN = (r.nameEN || '').trim();
-          const addrEN = (r.addressEN || '').trim();
-
-          const main = [nameZH, addrZH].filter(Boolean).join(' ') || [nameEN, addrEN].filter(Boolean).join(', ');
-          const sub = (nameZH || addrZH) ? [nameEN, addrEN].filter(Boolean).join(', ') : '';
-
-          if (main && !seen.has(main)) {
-            seen.add(main);
-            unique.push({ main, sub });
+        for (const it of items) {
+          const key = `${it.main}|${it.sub}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(it);
           }
-          if (unique.length >= 10) break;
+          if (unique.length >= 8) break;
         }
 
         if (!unique.length) {
@@ -174,7 +203,7 @@ function initAddressSuggest() {
         }
 
         list.innerHTML = unique.map((it) => `
-          <button type="button" class="suggest-item" data-addr="${escHtml(it.main)}">
+          <button type="button" class="suggest-item" data-addr="${escHtml(it.value)}">
             <span class="suggest-main">${escHtml(it.main)}</span>
             ${it.sub ? `<span class="suggest-sub">${escHtml(it.sub)}</span>` : ''}
           </button>
