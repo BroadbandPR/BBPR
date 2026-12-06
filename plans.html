@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全港家居寬頻計劃篩選比較 2026｜HGC、HKBN、網上行跨台格價 | BroadbandPriceRite</title>
+<meta name="description" content="一頁篩選比較全港家居寬頻計劃：按電訊公司（HGC、香港寬頻 HKBN、網上行）、公屋居屋、私樓、12個月短約、新建屋苑、速度及月費範圍即時格價。">
+<link rel="canonical" href="https://broadbandpricerite.com/plans.html">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const allPlans = Object.values(companyPlans).flatMap((c) => c.plans);
+const providerNames = [...new Set(allPlans.map((p) => p.provider))];
+const speedNames = [...new Set(allPlans.map((p) => p.speed))];
+
+function toggleGroup(name, checked) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach((cb) => { cb.checked = checked; });
+  applySidebarFilters();
+}
+
+function getEffectivePrice(p) {
+  return p.avgPrice ?? p.price ?? 9999;
+}
+
+function applySidebarFilters() {
+  const selProviders = [...document.querySelectorAll('input[name="f_provider"]:checked')].map((i) => i.value);
+  const selTypes = [...document.querySelectorAll('input[name="f_type"]:checked')].map((i) => i.value);
+  const selSpeeds = [...document.querySelectorAll('input[name="f_speed"]:checked')].map((i) => i.value);
+  const priceRange = (document.querySelector('input[name="f_price"]:checked') || {}).value || 'all';
+  const sortMode = (document.getElementById('sortSelect') || {}).value || 'price_asc';
+
+  let out = allPlans.filter((p) => {
+    if (selProviders.length && !selProviders.includes(p.provider)) return false;
+    if (selTypes.length) {
+      const pTypes = Array.isArray(p.types) ? p.types : [p.type];
+      if (!selTypes.some((t) => pTypes.includes(t))) return false;
+    }
+    if (selSpeeds.length && !selSpeeds.includes(p.speed)) return false;
+    const ep = getEffectivePrice(p);
+    if (priceRange === 'u100' && ep >= 100) return false;
+    if (priceRange === '100_150' && (ep < 100 || ep > 150)) return false;
+    if (priceRange === 'o150' && ep <= 150) return false;
+    return true;
+  });
+
+  if (sortMode === 'price_asc') {
+    out = [...out].sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+  } else if (sortMode === 'price_desc') {
+    out = [...out].sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+  }
+
+  const countEl = document.getElementById('matchCount');
+  if (countEl) countEl.textContent = out.length;
+
+  const grid = document.getElementById('plansGrid');
+  if (!grid) return;
+  grid.innerHTML = out.length
+    ? out.map((r) => renderPlanCard(r, { spec4Label: '路由器／禮遇' })).join('')
+    : `<div class="empty-plan" style="grid-column:1/-1"><h3>暫無符合篩選條件嘅計劃</h3><p>請放寬左邊嘅篩選條件，或直接 WhatsApp 專員查詢最新地址報價。</p></div>`;
+}
+
+const body = () => `
+  <div class="hero sub-hero">
+    <div class="container">
+      <div class="hero-kicker">跨台格價・即時多選篩選</div>
+      <h1>全港家居寬頻<em>計劃篩選比較</em></h1>
+      <p class="lead">按供應商、屋苑類型、網速及月費預算自由組合篩選，一次過比較 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator 最新計劃。</p>
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="hgc.html">${getBrand('HGC').logo}<span>HGC 專頁</span></a>
+        <a class="co-pill" href="hkbn.html">${getBrand('HKBN').logo}<span>HKBN 專頁</span></a>
+        <a class="co-pill" href="netvigator.html">${getBrand('Netvigator').logo}<span>網上行專頁</span></a>
+      </div>
+    </div>
+  </div>
+
+  ${section({ alt: true, children: `
+    ${addrBanner('家居寬頻')}
+    <button type="button" class="mobile-filter-toggle" onclick="document.getElementById('filterSidebar').classList.toggle('open')">⚙ 展開／收起篩選條件</button>
+    <div class="filter-layout">
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="計劃篩選條件">
+        <div class="fs-group">
+          <div class="fs-head">
+            <h3>供應商</h3>
+            <div class="fs-mini-btns">
+              <button type="button" onclick="toggleGroup('f_provider', true)">全選</button>
+              <button type="button" onclick="toggleGroup('f_provider', false)">清空</button>
+            </div>
+          </div>
+          <div class="fs-list">
+            ${providerNames.map((n) => `<label class="fs-check"><input type="checkbox" name="f_provider" value="${escHtml(n)}" checked onchange="applySidebarFilters()"><span>${escHtml(n)}</span></label>`).join('')}
+          </div>
+        </div>
+
+        <div class="fs-group">
+          <div class="fs-head">
+            <h3>屋苑類型／分類</h3>
+            <div class="fs-mini-btns">
+              <button type="button" onclick="toggleGroup('f_type', true)">全選</button>
+              <button type="button" onclick="toggleGroup('f_type', false)">清空</button>
+            </div>
+          </div>
+          <div class="fs-list">
+            ${HOME_TYPE_OPTIONS.map((t) => `<label class="fs-check"><input type="checkbox" name="f_type" value="${escHtml(t)}" checked onchange="applySidebarFilters()"><span>${escHtml(t)}</span></label>`).join('')}
+          </div>
+        </div>
+
+        <div class="fs-group">
+          <div class="fs-head">
+            <h3>速度</h3>
+            <div class="fs-mini-btns">
+              <button type="button" onclick="toggleGroup('f_speed', true)">全選</button>
+              <button type="button" onclick="toggleGroup('f_speed', false)">清空</button>
+            </div>
+          </div>
+          <div class="fs-list">
+            ${speedNames.map((s) => `<label class="fs-check"><input type="checkbox" name="f_speed" value="${escHtml(s)}" checked onchange="applySidebarFilters()"><span>${escHtml(s)}</span></label>`).join('')}
+          </div>
+        </div>
+
+        <div class="fs-group">
+          <div class="fs-head"><h3>月費範圍</h3></div>
+          <div class="fs-list">
+            <label class="fs-check"><input type="radio" name="f_price" value="all" checked onchange="applySidebarFilters()"><span>全部月費</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="u100" onchange="applySidebarFilters()"><span>HK$100 以下</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="100_150" onchange="applySidebarFilters()"><span>HK$100 至 HK$150</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="o150" onchange="applySidebarFilters()"><span>HK$150 以上</span></label>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="plans-toolbar">
+          <div class="plans-count">搵到 <b id="matchCount">${allPlans.length}</b> 個符合條件嘅計劃</div>
+          <select id="sortSelect" class="plans-sort" aria-label="排序方式" onchange="applySidebarFilters()">
+            <option value="price_asc">排序：月費由低至高</option>
+            <option value="price_desc">排序：月費由高至低</option>
+            <option value="default">排序：按公司分組</option>
+          </select>
+        </div>
+        <div class="plan-grid" id="plansGrid"></div>
+        <div class="note">資料更新至 ${site.updatedAt}。以上月費僅供參考，實際覆蓋及優惠以按地址核實為準。</div>
+      </div>
+    </div>
+  ` })}
+`;
+
+renderPage({
+  current: 'plans.html',
+  title: '全港家居寬頻計劃篩選比較 2026｜HGC、HKBN、網上行跨台格價 | BroadbandPriceRite',
+  desc: '一頁篩選比較全港家居寬頻計劃，按公司、屋苑類型、速度及月費範圍即時格價。',
+  canonical: 'https://broadbandpricerite.com/plans.html',
+  body,
+  afterRender: () => applySidebarFilters(),
+  cta: {}
+});
+</script>
+</body>
+</html>

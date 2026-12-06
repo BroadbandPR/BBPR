@@ -22,8 +22,8 @@ const serviceTypes = [
     label: '家居寬頻',
     icon: 'home',
     desc: '光纖入屋為主，整合 HGC、香港寬頻 HKBN 及網上行 Netvigator 最新計劃；覆蓋與月費須按地址核實。',
-    href: '#plans',
-    page: 'index.html#plans',
+    href: 'plans.html',
+    page: 'plans.html',
   },
   {
     id: '5g',
@@ -276,8 +276,8 @@ const seoCategories = [
     desc: '香港公屋、居屋及私人屋苑的寬頻安裝費、公眾機房覆蓋及優惠價錢各有不同。一次過對比 HGC、HKBN 及網上行 1000M、2000M 及 2500M 光纖入屋月費，避開隱藏條款。',
     img: 'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=900&q=80',
     alt: '香港公屋居屋及私人屋苑家居光纖寬頻比較',
-    cta: '查看家居寬頻計劃 →',
-    href: '#plans',
+    cta: '查看全部家居寬頻計劃 →',
+    href: 'plans.html',
   },
   {
     badge: '村屋／免拉線',

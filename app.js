@@ -1,9 +1,10 @@
 /* 全站共用渲染引擎 */
 const NAV = [
-  { href: 'index.html', label: '家居寬頻' },
-  { href: '5g-village.html', label: '村屋/5G寬頻' },
+  { href: 'index.html', label: '首頁' },
+  { href: 'plans.html', label: '家居寬頻' },
+  { href: '5g-village.html', label: '村屋/5G' },
   { href: 'business.html', label: '商業寬頻' },
-  { href: 'new-estates.html', label: '新建屋苑優惠' },
+  { href: 'new-estates.html', label: '新建屋苑' },
   { href: 'guides.html', label: '攻略文章' },
   { href: 'mobile.html', label: '手機PLAN' },
 ];
@@ -46,7 +47,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
     <a href="mailto:${site.email}">${site.email}</a>
   </div>
   <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
-  <div class="ft-col"><h4>覆蓋供應商</h4><span>HGC 環電</span><span>HKBN 香港寬頻</span><span>網上行 Netvigator</span><span>3HK 5G 寬頻</span><span>有線寬頻 i-CABLE</span></div>
+  <div class="ft-col"><h4>電訊公司專頁</h4><a href="hgc.html">HGC 環電寬頻</a><a href="hkbn.html">香港寬頻 HKBN</a><a href="netvigator.html">網上行 Netvigator</a><a href="5g-village.html">3HK 5G 寬頻</a><a href="plans.html">全部家居計劃篩選</a></div>
   <div class="ft-col"><h4>免責聲明</h4><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
@@ -234,14 +235,8 @@ function pickAddress(addr) {
 function goToPlans() {
   const svc = serviceTypes.find((s) => s.id === activeServiceId) || serviceTypes[0];
   const addr = (document.getElementById('estateInput')?.value || '').trim();
-  if (svc.id === 'home') {
-    const el = document.getElementById('plans');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-  }
-  const url = addr ? `${svc.page}?addr=${encodeURIComponent(addr)}` : svc.page;
+  const target = svc.id === 'home' ? 'plans.html' : svc.page;
+  const url = addr ? `${target}?addr=${encodeURIComponent(addr)}` : target;
   window.location.href = url;
 }
 
