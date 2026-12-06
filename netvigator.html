@@ -1,110 +1,167 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-HK">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>網上行 Netvigator 寬頻優惠 2026｜計劃整理中｜BroadbandPriceRite</title>
-<meta name="description" content="HGC 環電寬頻最新月費一覽：公居屋 1000M 連 BE22 Router $99、2500M 連 Wi-Fi 7 Mesh $139、私樓 2000M $129、12 個月短約 $109 起、新建屋苑新入伙 2000M $75，村屋光纖 $319 起。輸入地址，人手核實覆蓋。">
-<meta property="og:title" content="HGC 環電寬頻優惠 2026｜1000M $75 起、村屋 1G/2G 報價">
-<meta property="og:description" content="HGC 環電寬頻最新月費一覽：公居屋 1000M 連 BE22 Router $99、2500M 連 Wi-Fi 7 Mesh $139、私樓 2000M $129、12 個月短約 $109 起、新建屋苑新入伙 2000M $75，村屋光纖 $319 起。輸入地址，人手核實覆蓋。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netvigator 網上行（HKT） 寬頻計劃比較｜月費、速度、合約期｜寬頻抵價通</title>
+<meta name="description" content="Netvigator（網上行（HKT））家居寬頻全部 2 個計劃：月費由 $108 起，速度、合約期、路由器及禮品一覽。輸入地址即時 WhatsApp 查詢有冇覆蓋。">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="estates.data.js"></script>
+<script src="core.js"></script>
 </head>
-<body class="pg-provider">
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="index.html">Broadband<b>PriceRite</b></a>
-    <nav id="navlinks">
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Broadband<span>PriceRite</span></a>
+    <nav>
       <a href="index.html">首頁</a>
-      <a href="village5g.html">村屋 / 5G</a>
-      <a href="3hk.html">3HK 5G</a>
-      <a href="business.html">商業寬頻</a>
-      <a href="mobile.html">手機PLAN</a>
-      <a href="guide.html">攻略</a>
+      <a href="hkbn.html" >HKBN</a>
+      <a href="hgc.html" >HGC</a>
+      <a href="netvigator.html" class="on">Netvigator</a>
+      <a href="icable.html" >i-CABLE</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="wrap" id="results">
-  <div class="sec-head"><h2>網上行 Netvigator 寬頻計劃</h2><span id="count" class="pill"></span></div>
-  <div id="planbox">
-  <div id="filters" class="filters" data-provider="Netvigator" hidden>
-    <select data-prov><option value="">供應商（全部）</option></select>
-    <select data-speed><option value="all">速度（全部）</option><option value="s1">100–500M</option><option value="s2">1000M</option><option value="s3">2000–2500M</option><option value="s5">5G 免拉線</option></select>
-    <select data-contract><option value="all">合約期（全部）</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月或以上</option></select>
-    <select data-house><option value="all">房屋類型（全部）</option><option value="gov">公屋／居屋</option><option value="private">私人屋苑</option><option value="village">村屋</option><option value="new">新建屋苑入伙</option></select>
-    <input data-q type="search" placeholder="搜尋計劃關鍵字">
-    <button type="button" class="btn ghost" data-reset>重置</button>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <span class="pill" style="background:#00a3e022;color:#00a3e0">Netvigator　網上行（HKT）</span>
+    <h1>Netvigator 全部計劃（2 個）</h1>
+    <p class="lead" style="max-width:720px">HKT 旗下固定寬頻品牌，海外及內地連線穩定。月費為公開資料整理嘅參考價，實際報價以供應商就你個地址核實為準。</p>
+
+    <div class="searchcard" style="max-width:720px">
+      <label for="addr">你嘅屋苑／大廈／街道地址</label>
+      <div class="searchrow">
+        <div class="addrwrap">
+          <input id="addr" type="text" autocomplete="off" placeholder="例如：沙田第一城、美孚新邨、將軍澳…">
+          <ul class="addrlist" id="addrList"></ul>
+        </div>
+        <button class="btn primary" id="saveAddr">記住地址</button>
+      </div>
+      <div class="hint">撳「記住地址」之後，下面每一個計劃嘅 WhatsApp 按鈕都會自動帶住呢個地址，我哋收到就知你問邊度。</div>
+      <div class="fallback" id="fallback">揀唔到地址？<a id="fallbackLink" href="#">直接將「」傳畀我哋查 Netvigator 報價 →</a></div>
+    </div>
   </div>
-  <div class="tablewrap">
-    <table class="ptable">
-      <thead><tr><th>計劃</th><th>速度</th><th>月費</th><th>合約</th><th>優惠／條款</th><th>查詢</th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-  </div>
-  <p id="empty" class="empty" hidden>暫時冇符合條件嘅計劃，試下按「重置」，或者直接撳「WhatsApp 聯絡」人手問價。</p>
-  <div id="wabox" class="wabox" hidden></div>
 </section>
-<section class="wrap faq">
-  <h2>網上行 Netvigator 寬頻計劃寬頻常見問題</h2>
-  <details><summary>安裝費係咪真係豁免？</summary><p>網上行 Netvigator 寬頻計劃 嘅大多數計劃都寫明免安裝費（個別私樓計劃例外，計劃表會逐項列明）。最終以供應商就你地址核實為準。</p></details>
-  <details><summary>轉台要幾耐？要唔要等合約完？</summary><p>一般由確認轉台到開通約 3 至 7 個工作天。舊合約未完可能要補償，建議先問清新台優惠，再決定幾時取消舊台。</p></details>
-  <details><summary> Router 送定租？</summary><p>視乎計劃：有啲計劃送 Wi-Fi 6／Wi-Fi 7 Router，有啲要每個月加約 $10 租用，短約計劃多數唔包 Router，計劃表「優惠／條款」一欄會寫清楚。</p></details>
+
+<section>
+  <div class="wrap">
+    <div class="filters">
+      <div class="fld"><label>速度</label>
+        <select data-speed>
+          <option value="all">不限</option>
+          <option value="s1">100–500M</option>
+          <option value="s2">1000M</option>
+          <option value="s3">2500M 或以內</option>
+          <option value="s4">10G</option>
+        </select>
+      </div>
+      <div class="fld"><label>合約期</label>
+        <select data-contract>
+          <option value="all">不限</option>
+          <option value="24">24 個月</option>
+          <option value="30">30 個月</option>
+          <option value="36">36 個月</option>
+        </select>
+      </div>
+      <div class="fld"><label>排序</label>
+        <select id="sortSel">
+          <option value="rec">推薦（月費低至高）</option>
+          <option value="price">月費：低至高</option>
+          <option value="priceDesc">月費：高至低</option>
+          <option value="speed">速度：高至低</option>
+        </select>
+      </div>
+      <div class="fld"><label>關鍵字</label>
+        <input type="text" data-q placeholder="搜計劃名">
+      </div>
+      <button class="btn ghost" id="resetBtn">重置</button>
+    </div>
+
+    <div class="addrbar" id="addrBar" style="display:none">
+      <span>報價地址：<b id="addrText"></b></span>
+      <button class="clear" id="clearAddr">清除地址</button>
+    </div>
+
+    <div class="tablebox">
+      <div class="count" id="count"></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr>
+            <th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>查詢</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">冇符合條件嘅計劃，試下放寬篩選。</div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>其他供應商：</b>
+      <a href="index.html">全部供應商一覽</a>　·　<a href="hkbn.html">HKBN</a>　·　<a href="hgc.html">HGC</a>　·　<a href="netvigator.html">Netvigator</a>　·　<a href="icable.html">i-CABLE</a>
+    </div>
+  </div>
 </section>
-</main>
-<footer class="foot"><div class="wrap" id="foot"></div></footer>
-<script src="data.js"></script>
-<script src="estates.data.js"></script>
-<script src="core.js?v=20"></script>
+
+<div id="footer"></div>
+
 <script>
-(function(){
-  var B = window.BPR; if (!B) return;
-  var input=document.getElementById('pgAddr'), list=document.getElementById('addrList'), govChk=document.getElementById('govChk'), cur='';
-  function getAddr(){ return cur; }
-  B.initAddr(input, list, function(v){ cur = v || input.value.trim(); }, { onResults: function(n){
-    if (!list.hidden && input.value.trim() && !list.querySelector('li[data-free]')) {
-      var li=document.createElement('li'); li.dataset.free='1'; li.className='free';
-      li.textContent='搵唔到「'+input.value.trim()+'」？直接輸入呢個地址';
-      li.addEventListener('click',function(e){ e.stopPropagation(); cur=input.value.trim(); list.hidden=true; });
-      list.appendChild(li);
-    }
-  } });
-  input.addEventListener('input',function(){ setTimeout(function(){
-    if (!list.hidden && input.value.trim() && !list.querySelector('li[data-free]')) {
-      var li=document.createElement('li'); li.dataset.free='1'; li.className='free';
-      li.textContent='搵唔到「'+input.value.trim()+'」？直接輸入呢個地址';
-      li.addEventListener('click',function(e){ e.stopPropagation(); cur=input.value.trim(); list.hidden=true; });
-      list.appendChild(li);
-    }
-  },150); });
-  govChk.addEventListener('change',function(){ if (govChk.checked) input.dispatchEvent(new Event('input')); });
-  var tb=null;
-  function render(){
-    document.getElementById('planbox').hidden=false;
-    if (!tb) {
-      tb = B.initTable({ tbody:document.getElementById('tbody'), countEl:document.getElementById('count'),
-        emptyEl:document.getElementById('empty'), filters:document.getElementById('filters'),
-        resetBtn:document.querySelector('[data-reset]'),
-        showProvider:true, groupBySeg:true, addr:getAddr, defaultProv:'hgc',
-        providerId:'hgc', 
-        onWa:function(p){
-          var box=document.getElementById('wabox'); box.hidden=false;
-          box.innerHTML='<p class="pick">你揀咗：<b>'+B.esc(p.n||'')+'</b>'+(p.s?'（'+B.fmtSpeed(p.s)+'）':'')+(p.m?'　月費 $'+p.m:'')+'</p>'+
-            '<button id="wago" class="btn primary" type="button">WhatsApp 聯絡 →</button>';
-          document.getElementById('wago').addEventListener('click',function(){
-            window.open(B.waLink(B.enquiryText(getAddr(),p)),'_blank','noopener');
-          });
-          box.scrollIntoView({behavior:'smooth',block:'center'});
-        } });
-    } else if (tb.redraw) tb.redraw();
+(function () {
+  var B = window.BPR;
+  var PID = 'netvigator';
+  var input = document.getElementById('addr');
+  var list  = document.getElementById('addrList');
+  var fb    = document.getElementById('fallback');
+  var fbl   = document.getElementById('fallbackLink');
+  var addr  = B.getAddr();
+
+  function showAddr() {
+    var bar = document.getElementById('addrBar');
+    if (addr) { bar.style.display = 'flex'; document.getElementById('addrText').textContent = addr; }
+    else bar.style.display = 'none';
   }
-  document.getElementById('searchBtn').addEventListener('click',function(){
-    if (input.value.trim()) cur=input.value.trim(); list.hidden=true; render(); location.hash='results';
+  function setAddr(v) { addr = v; B.setAddr(v); showAddr(); tb.redraw(); }
+
+  document.getElementById('clearAddr').addEventListener('click', function () { input.value = ''; setAddr(''); });
+  document.getElementById('saveAddr').addEventListener('click', function () {
+    var q = input.value.trim();
+    if (q.length >= 2) setAddr(q);
   });
-  input.addEventListener('keydown',function(ev){ if (ev.key==='Enter'){ ev.preventDefault(); document.getElementById('searchBtn').click(); } });
-  B.footer(document.getElementById('foot'));
-  render();
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && !list.classList.contains('open')) {
+      ev.preventDefault(); var q = input.value.trim(); if (q.length >= 2) setAddr(q);
+    }
+  });
+
+  B.initAddr(input, list, function (val) { setAddr(val); });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    if (q.length >= 2) {
+      fbl.textContent = '直接將「' + q + '」傳畀我哋查 Netvigator 報價 →';
+      fbl.href = B.waLink('你好，我想查詢 Netvigator 家居寬頻報價。\n地址：' + q + '\n請問有冇覆蓋？有咩優惠？');
+      fb.classList.add('show');
+    } else fb.classList.remove('show');
+  });
+
+  if (addr) input.value = addr;
+
+  var tb = B.initTable({
+    tbody: document.getElementById('tbody'),
+    countEl: document.getElementById('count'),
+    emptyEl: document.getElementById('empty'),
+    sortEl: document.getElementById('sortSel'),
+    resetBtn: document.getElementById('resetBtn'),
+    providerId: PID,
+    showProvider: false,
+    addr: function () { return addr; }
+  });
+
+  showAddr();
+  B.footer();
 })();
 </script>
 </body>
