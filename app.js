@@ -29,7 +29,7 @@ function header(current) {
   return `<header><div class="container hdr">
     <a class="logo" href="index.html" aria-label="${site.name} 首頁">
       <span class="logo-desktop">${LOGO_FULL}</span>
-      <span class="logo-mobile">${LOGO_ICON}<span class="logo-name-sm"><b>Broadband</b><span class="g">PriceRite</span></span></span>
+      <span class="logo-mobile">${LOGO_ICON}<span class="logo-txt"><span class="logo-name-sm"><b>Broadband</b><span class="g">PriceRite</span></span><span class="logo-sub-sm">香港至抵寬頻報價網</span></span></span>
     </a>
     <nav class="main" id="nav">
       ${NAV.map((n) => `<a href="${n.href}" class="${n.href === current ? 'on' : ''}">${n.label}</a>`).join('')}
