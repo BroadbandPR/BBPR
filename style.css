@@ -209,3 +209,165 @@ footer .logo-img{height:44px}
   .logo-name-sm{font-size:15px}
   .logo-mobile .mark{width:28px;height:28px}
 }
+
+/* =============================================================
+ *  地址聯想輸入框
+ * ============================================================= */
+.addr { position: relative; }
+.addr-row { display: flex; gap: 10px; align-items: stretch; }
+.addr-field {
+  position: relative; flex: 1; min-width: 0;
+  background: #fff; border: 2px solid rgba(11,42,91,.22); border-radius: 12px;
+  display: flex; align-items: center;
+  transition: border-color .15s, box-shadow .15s;
+}
+.addr-field:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(18,160,80,.14); }
+.addr-pin { width: 18px; height: 18px; flex: none; margin-left: 13px; color: #8A94A6; }
+.addr-field input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 16px; color: var(--navy); padding: 13px 8px 13px 9px;
+}
+.addr-field input::placeholder { color: #9AA3B0; }
+.addr-field input.shake { animation: shake .45s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+.addr-clear {
+  border: 0; background: #EEF1F5; color: #5C6672; cursor: pointer;
+  width: 24px; height: 24px; border-radius: 50%; margin-right: 10px; font-size: 12px; line-height: 1;
+}
+.addr-clear:hover { background: #E2E6EC; }
+.addr-go {
+  flex: none; border: 0; cursor: pointer; white-space: nowrap;
+  background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: 15px;
+  padding: 0 20px; border-radius: 12px;
+}
+.addr-go:hover { background: #0E8C46; }
+.addr-hint { margin: 8px 2px 0; font-size: 13px; color: rgba(255,255,255,.72); }
+.addr-picked { margin: 10px 2px 0; font-size: 14px; color: #D8F0E2; }
+.addr-picked b { color: #fff; }
+.addr-undo { background: none; border: 0; color: #8FE0B4; cursor: pointer; text-decoration: underline; font: inherit; font-size: 13px; }
+
+/* 聯想下拉 */
+.addr-list {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 60;
+  margin: 0; padding: 6px; list-style: none;
+  background: #fff; border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(6,24,52,.24), 0 0 0 1px rgba(11,42,91,.08);
+  max-height: 320px; overflow-y: auto; text-align: left;
+}
+.addr-list li {
+  display: flex; align-items: center; gap: 11px; cursor: pointer;
+  padding: 10px 12px; border-radius: 10px;
+}
+.addr-list li.on, .addr-list li:hover { background: #EEF7F1; }
+.addr-ico {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 14px; background: #EEF1F5; color: #5C6672;
+}
+.t-area { background: #E7EFFA; color: #1B4B8F; }
+.t-street { background: #FDF0E2; color: #9A5B12; }
+.t-estate { background: #E4F5EB; color: #0E7C3F; }
+.addr-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.addr-txt b { font-size: 15px; color: var(--navy); font-weight: 600; }
+.addr-txt em { font-style: normal; font-size: 12.5px; color: #8A94A6; }
+.addr-txt u { text-decoration: none; color: var(--green); font-weight: 700; }
+.addr-tag {
+  flex: none; font-size: 11.5px; color: #5C6672; background: #F3F5F8;
+  padding: 4px 8px; border-radius: 20px; white-space: nowrap;
+}
+
+/* =============================================================
+ *  首頁搜尋卡：兩步式
+ * ============================================================= */
+.search-box {
+  background: #fff; border-radius: 18px; padding: 22px; margin-top: 26px;
+  box-shadow: 0 20px 50px rgba(4,18,40,.28); text-align: left;
+}
+.sb-title { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; }
+.sb-title + .addr .addr-hint { color: #5C6672; }
+.sb-title .eyebrow { background: #E4F5EB; color: #0E7C3F; padding: 3px 9px; border-radius: 20px; font-size: 11.5px; }
+.sb-title b { font-size: 16px; color: var(--navy); }
+.sb-title:not(:first-child) { margin-top: 20px; }
+.search-box .addr-field { border-color: #D8DEE7; }
+.provider-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ppick {
+  cursor: pointer; text-align: left; font: inherit;
+  border: 2px solid #E3E8EF; border-radius: 13px; background: #fff;
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 2px;
+  transition: transform .12s, border-color .12s, box-shadow .12s;
+}
+.ppick:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 10px 22px rgba(11,42,91,.10); }
+.ppick b { font-size: 16px; color: var(--navy); }
+.ppick span { font-size: 12px; color: #8A94A6; }
+.ppick em { font-style: normal; font-size: 12.5px; color: var(--green); font-weight: 700; margin-top: 4px; }
+.ppick-navy:hover { border-color: #1B4B8F; } .ppick-navy em { color: #1B4B8F; }
+.ppick-blue:hover { border-color: #2E86C1; } .ppick-blue em { color: #2E86C1; }
+.ppick-grey:hover { border-color: #6B7686; } .ppick-grey em { color: #6B7686; }
+.sb-foot { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed #E3E8EF; font-size: 13.5px; color: #5C6672; }
+.sb-foot b { color: var(--navy); }
+
+/* =============================================================
+ *  公司計劃頁
+ * ============================================================= */
+.php-hero { padding: 26px 0 40px; color: #fff; background: var(--navy); }
+.ph-navy { background: linear-gradient(155deg, #0B2A5B 0%, #16386F 100%); }
+.ph-green { background: linear-gradient(155deg, #0B2A5B 0%, #0E7C3F 130%); }
+.ph-blue { background: linear-gradient(155deg, #0B2A5B 0%, #1B5E8C 130%); }
+.ph-grey { background: linear-gradient(155deg, #0B2A5B 0%, #444F5E 130%); }
+.php-back {
+  display: inline-block; color: rgba(255,255,255,.78); font-size: 13.5px;
+  text-decoration: none; margin-bottom: 16px;
+}
+.php-back:hover { color: #fff; }
+.php-hero h1 { font-size: 34px; line-height: 1.2; margin: 4px 0 12px; }
+.h1sub { color: var(--green); }
+.php-hero .lead { font-size: 15.5px; color: rgba(255,255,255,.82); max-width: 760px; margin: 0; }
+.addr-card {
+  margin-top: 24px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px; padding: 18px;
+}
+.addr-card > label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 11px; flex-wrap: wrap; }
+.addr-card > label b { font-size: 15.5px; }
+.addr-card > label span { font-size: 12.5px; color: rgba(255,255,255,.66); }
+.addr-card .addr-hint { color: rgba(255,255,255,.62); }
+.addr-state { margin-top: 13px; font-size: 13.5px; line-height: 1.6; padding: 11px 14px; border-radius: 11px; }
+.addr-state.ok { background: rgba(18,160,80,.18); border: 1px solid rgba(120,230,170,.35); color: #D8F5E5; }
+.addr-state.warn { background: rgba(240,170,40,.16); border: 1px solid rgba(250,205,120,.35); color: #FFE7BE; }
+.addr-state b { color: #fff; }
+.addr-state a { color: #8FE0B4; }
+
+.tick-card { display: flex; gap: 12px; align-items: flex-start; }
+.tick-card p { margin: 0; }
+.tick {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: #E4F5EB; color: #0E7C3F; font-weight: 700; font-size: 14px;
+}
+
+/* 排序列 */
+.sortbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.sortbtn {
+  cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 16px; border-radius: 22px;
+  border: 1px solid #DCE2EA; background: #fff; color: #41506A; white-space: nowrap;
+}
+.sortbtn:hover { border-color: var(--green); color: var(--green); }
+.sortbtn.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.count-bar { font-size: 13.5px; color: #5C6672; margin: 0 0 10px; }
+.count-bar b { color: var(--navy); font-size: 15px; }
+.reset { color: #5C6672; }
+.linkbtn { background: none; border: 0; color: var(--green); cursor: pointer; font: inherit; font-size: 13.5px; text-decoration: underline; }
+.wa-td { min-width: 190px; }
+.btn-wa { display: inline-block; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .provider-pick { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .addr-row { flex-direction: column; }
+  .addr-go { padding: 13px; }
+  .search-box { padding: 17px; }
+  .php-hero { padding: 18px 0 30px; }
+  .php-hero h1 { font-size: 27px; }
+  .provider-pick { grid-template-columns: 1fr; }
+  .addr-list { max-height: 260px; }
+  .sortbar { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .addr-card { padding: 14px; }
+}
