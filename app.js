@@ -87,7 +87,7 @@ function initTables() {
   });
 }
 
-/* ---------- 屋苑搜尋 + 香港政府 ALS 全港地址聯想 ---------- */
+/* ---------- 屋苑搜尋 + 地政總署 GeoData 全港地址即時聯想（無需額外檔案） ---------- */
 const searchBox = () => `<div class="search-box">
   <div class="search-row">
     <div class="search-input-wrap">
@@ -101,42 +101,6 @@ const searchBox = () => `<div class="search-box">
   </div>
   <div class="result" id="searchResult"></div>
 </div>`;
-
-function parseAlsAddress(item) {
-  const prem = item?.Address?.PremisesAddress;
-  const chi = prem?.ChiPremisesAddress;
-  const eng = prem?.EngPremisesAddress;
-
-  const chiParts = [];
-  if (chi?.ChiEstate?.EstateName) chiParts.push(chi.ChiEstate.EstateName);
-  if (chi?.ChiEstate?.ChiPhase?.PhaseName) chiParts.push(chi.ChiEstate.ChiPhase.PhaseName);
-  if (chi?.BuildingName) chiParts.push(chi.BuildingName);
-  if (chi?.ChiBlock?.BlockNo) {
-    chiParts.push(`${chi.ChiBlock.BlockNo}${chi.ChiBlock.BlockDescriptor || '座'}`);
-  }
-
-  let chiStreet = '';
-  if (chi?.ChiStreet?.StreetName) {
-    const noFrom = chi.ChiStreet.BuildingNoFrom || '';
-    const noTo = chi.ChiStreet.BuildingNoTo ? `-${chi.ChiStreet.BuildingNoTo}` : '';
-    chiStreet = `${chi.ChiStreet.StreetName}${noFrom ? ` ${noFrom}${noTo} 號` : ''}`;
-  }
-
-  const chiFull = [...chiParts, chiStreet].filter(Boolean).join(' ');
-
-  const engParts = [];
-  if (eng?.BuildingName) engParts.push(eng.BuildingName);
-  if (eng?.EngEstate?.EstateName) engParts.push(eng.EngEstate.EstateName);
-  if (eng?.EngStreet?.StreetName) {
-    const no = eng.EngStreet.BuildingNoFrom ? `${eng.EngStreet.BuildingNoFrom} ` : '';
-    engParts.push(`${no}${eng.EngStreet.StreetName}`);
-  }
-  const engFull = engParts.filter(Boolean).join(', ');
-
-  const main = chiFull || engFull;
-  const sub = chiFull && engFull ? engFull : (chi?.Region || '');
-  return { main, sub };
-}
 
 function selectAddress(addr) {
   const input = document.getElementById('estateInput');
@@ -179,22 +143,29 @@ function initAddressSuggest() {
 
       try {
         const res = await fetch(
-          `/api/address?q=${encodeURIComponent(q)}`,
+          `https://geodata.gov.hk/gs/api/v1.0.0/locationSearch?q=${encodeURIComponent(q)}`,
           { signal: controller.signal }
         );
         if (!res.ok) throw new Error('API error');
         const data = await res.json();
-        const items = (data.SuggestedAddress || [])
-          .map(parseAlsAddress)
-          .filter((x) => x.main);
+        const rows = Array.isArray(data) ? data : [];
 
         const unique = [];
         const seen = new Set();
-        for (const it of items) {
-          if (!seen.has(it.main)) {
-            seen.add(it.main);
-            unique.push(it);
+        for (const r of rows) {
+          const nameZH = (r.nameZH || '').trim();
+          const addrZH = (r.addressZH || '').trim();
+          const nameEN = (r.nameEN || '').trim();
+          const addrEN = (r.addressEN || '').trim();
+
+          const main = [nameZH, addrZH].filter(Boolean).join(' ') || [nameEN, addrEN].filter(Boolean).join(', ');
+          const sub = (nameZH || addrZH) ? [nameEN, addrEN].filter(Boolean).join(', ') : '';
+
+          if (main && !seen.has(main)) {
+            seen.add(main);
+            unique.push({ main, sub });
           }
+          if (unique.length >= 10) break;
         }
 
         if (!unique.length) {
@@ -216,7 +187,7 @@ function initAddressSuggest() {
         if (err.name === 'AbortError') return;
         list.innerHTML = `<div class="suggest-msg">暫時未能連線地址庫，請直接撳「免費查報價」。</div>`;
       }
-    }, 300);
+    }, 280);
   });
 
   document.addEventListener('click', (e) => {
