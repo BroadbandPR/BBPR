@@ -713,10 +713,7 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
 .footer-logo .logo-name b { color: #fff; }
 .footer-logo .logo-name .g { color: #4ADE80; }
 .footer-logo .logo-sub { color: #A9BCE0; }
-.footer-logo .mark circle[stroke="#0B2A5B"],
-.footer-logo .mark g[stroke="#0B2A5B"] { stroke: #fff; }
-.footer-logo .mark rect[fill="#0B2A5B"] { fill: #fff; }
-.footer-logo .mark circle[fill="#fff"]:first-of-type { fill: var(--navy-dark); }
+.footer-logo .mark { border-radius: 50%; }
 
 .note { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 14px 18px; font-size: 13.5px; color: #92400E; margin-top: 18px; }
 

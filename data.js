@@ -110,7 +110,7 @@ const companyPlans = {
     note: '所有 HGC 指定公居屋、私樓及新建屋苑優惠計劃均免除 $680 安裝費（2000M 私樓計劃安裝費為 $180）。實際覆蓋及優惠以按地址核實為準。',
     plans: [
       { provider: 'HGC 環電', title: '1000M 光纖入屋計劃', type: '公屋/居屋', types: ['公屋/居屋'], speed: '1000M', price: 75, contract: '36 個月', install: '免費', router: '—', note: '公居屋 1000M 光纖入屋，豁免 $680 安裝費', tag: '最平' },
-      { provider: 'HGC 環電', title: '1000M 光纖入屋 + Wi-Fi 6', type: '公屋/居屋・私樓', types: ['公屋/居屋', '私樓'], speed: '1000M', price: 89, contract: '39 個月', install: '免費', router: '送 TP-Link EX141 Wi-Fi 6', note: '豁免 $680 安裝費，長約包機之選', tag: '包機之選' },
+      { provider: 'HGC 環電', title: '1000M 光纖入屋 + Wi-Fi 6', type: '公屋/居屋・私樓', types: ['公屋/居屋', '私樓'], speed: '1000M', price: 89, contract: '39 個月', contractGroup: '36 個月', install: '免費', router: '送 TP-Link EX141 Wi-Fi 6', note: '⚠️ 提醒：此計劃實際合約期為 39 個月；豁免 $680 安裝費，長約包機之選', tag: '包機之選' },
       { provider: 'HGC 環電', title: '1000M 光纖入屋短約', type: '公屋/居屋・私樓', types: ['公屋/居屋', '私樓'], speed: '1000M', price: 99, contract: '24 個月', install: '免費', router: '無附加路由器', note: '24 個月短約，豁免 $680 安裝費', tag: '' },
       { provider: 'HGC 環電', title: '1000M 光纖 + BE22 Router', type: '公屋/居屋', types: ['公屋/居屋'], speed: '1000M', price: 99, contract: '36 個月', install: '免費', router: '1部 BE22 Router', note: '免安裝費，可加 $10 加配家居電話', tag: 'Wi-Fi 7' },
       { provider: 'HGC 環電', title: '1000M 光纖 + BE22 Router (短約)', type: '公屋/居屋', types: ['公屋/居屋'], speed: '1000M', price: 109, contract: '24 個月', install: '免費', router: '1部 BE22 Router', note: '免安裝費，可加 $10 加配家居電話', tag: '' },

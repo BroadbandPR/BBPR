@@ -152,7 +152,7 @@ function initPlanCards() {
       box.querySelectorAll('select[data-fk]').forEach((s) => { if (s.value) f[s.dataset.fk] = s.value; });
       const out = all.rows.filter((r) =>
         Object.entries(f).every(([k, v]) => {
-          const val = r[k];
+          const val = k === 'contractGroup' ? (r.contractGroup || r.contract) : r[k];
           if (Array.isArray(val)) return val.includes(v);
           return String(val) === v;
         })

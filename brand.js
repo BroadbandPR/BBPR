@@ -1,17 +1,13 @@
-/* 品牌圖標：以實際 Logo 圖形繪製（SVG，可無損縮放） */
+/* 品牌圖標：款式 A（深藍圓底＋白環 Wi-Fi 波紋＋翠綠剔號，SVG 無損縮放） */
 const LOGO_ICON = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-  <circle cx="18.5" cy="20" r="12.5" fill="none" stroke="#0B2A5B" stroke-width="2.6" stroke-dasharray="62 16" stroke-dashoffset="14" transform="rotate(-40 18.5 20)"/>
-  <g fill="none" stroke="#0B2A5B" stroke-width="2.1" stroke-linecap="round">
-    <path d="M12.6 15.4a4.6 4.6 0 0 1 4.4 0"/>
-    <path d="M20.2 15.4a4.6 4.6 0 0 1 4.4 0"/>
-    <path d="M14.4 18.3a2.4 2.4 0 0 1 1.9 0"/>
-    <path d="M21.4 18.3a2.4 2.4 0 0 1 1.9 0"/>
+  <circle cx="20" cy="20" r="19.5" fill="#0B2A5B"/>
+  <circle cx="20" cy="20" r="15.8" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.15" stroke-linecap="butt">
+    <path d="M10.7 15.3a13.2 13.2 0 0 1 16.9-.6"/>
+    <path d="M13.2 18.0a9.5 9.5 0 0 1 12.1-.4"/>
+    <path d="M15.7 20.7a5.8 5.8 0 0 1 7.4-.2"/>
   </g>
-  <rect x="12.4" y="20.4" width="11.6" height="4.6" rx="2.3" fill="#0B2A5B"/>
-  <circle cx="14.4" cy="22.7" r="0.95" fill="#fff"/>
-  <circle cx="28.6" cy="28.6" r="7.6" fill="#fff"/>
-  <circle cx="28.6" cy="28.6" r="6.1" fill="#12A150"/>
-  <path d="M25.6 28.7l2.1 2.2 3.9-4.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="14.2,22.4 19.8,25.4 31.4,12.2 31.8,12.6 20.0,29.0" fill="#12A150"/>
 </svg>`;
 
 /* 完整橫向 Logo（圖標 + 文字 + 中文副標），用於頂欄及頁尾 */
@@ -19,7 +15,7 @@ const LOGO_FULL = `<span class="logo-full">
   ${LOGO_ICON}
   <span class="logo-txt">
     <span class="logo-name"><b>Broadband</b><span class="g">PriceRite</span></span>
-    <span class="logo-sub">香港寬頻報價比較平台</span>
+    <span class="logo-sub">香港至抵寬頻報價網</span>
   </span>
 </span>`;
 

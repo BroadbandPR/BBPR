@@ -6,7 +6,7 @@
 <title>HGC 環電寬頻優惠 2026｜公居屋 $75 起、2500M Wi-Fi 7 及 12 個月短約 | BroadbandPriceRite</title>
 <meta name="description" content="最新 HGC 環電寬頻計劃一覽：公居屋 1000M $75、BE22 Mesh 組合、2500M 送 Deco BE25 Wi-Fi 7、12 個月短約及新建屋苑 2000M $75 入伙優惠。">
 <link rel="canonical" href="https://broadbandpricerite.com/hgc.html">
-<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="icon" type="image/png" href="logo-icon.png?v=14">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,7 +48,7 @@ const body = () => `
       filters: [
         { k: 'types', label: '適用類型', options: HOME_TYPE_OPTIONS },
         { k: 'speed', label: '速度', options: [...new Set(compInfo.plans.map((p) => p.speed))] },
-        { k: 'contract', label: '合約期', options: [...new Set(compInfo.plans.map((p) => p.contract))] }
+        { k: 'contractGroup', label: '合約期', options: [...new Set(compInfo.plans.map((p) => p.contractGroup || p.contract))] }
       ],
       note: compInfo.note
     }) })}
