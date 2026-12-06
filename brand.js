@@ -14,7 +14,7 @@ const LOGO_ICON = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
   <path d="M25.6 28.7l2.1 2.2 3.9-4.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
-/* 完整橫向 Logo（圖標 + 文字 + 中文副標），用於頁尾及手機版頂欄 */
+/* 完整橫向 Logo（圖標 + 文字 + 中文副標），用於頂欄及頁尾 */
 const LOGO_FULL = `<span class="logo-full">
   ${LOGO_ICON}
   <span class="logo-txt">

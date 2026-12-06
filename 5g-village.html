@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>村屋／5G 家居寬頻比較 2026｜免拉線即插即用報價 | BroadbandPriceRite</title>
+<meta name="description" content="比較香港村屋寬頻及 5G 家居寬頻計劃，包括 SmarTone、3HK、CMHK 及村屋光纖。免拉線、插電即用，WhatsApp 免費查詢覆蓋及最新月費。">
+<link rel="canonical" href="https://broadbandpricerite.com/5g-village.html">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+
+window.__DATA__ = {
+  v5g: {
+    rows: village5g.plans,
+    cols: [
+      { k: 'provider', label: '供應商' },
+      { k: 'speed', label: '類型／速度' },
+      priceCol,
+      { k: 'contract', label: '合約期' },
+      { k: 'router', label: '路由器' },
+      { k: 'install', label: '安裝安排' },
+      { k: 'note', label: '備註' }
+    ]
+  }
+};
+
+const body = () => `
+  <div class="hero sub-hero">
+    <div class="container">
+      <div class="hero-kicker">村屋／唐樓／無光纖單位首選</div>
+      <h1>村屋／5G 家居寬頻<em>報價比較</em></h1>
+      <p class="lead">毋須拉線鑽牆，插電 5 分鐘即用 5G 高速上網。比較香港主要 5G 寬頻及村屋光纖方案，幫你先查接收表現再決定。</p>
+    </div>
+  </div>
+
+  ${section({ alt: true, eyebrow: '計劃一覽', title: '村屋／5G 寬頻參考計劃表', desc: '所有計劃均為參考價，實際速度及 5G 覆蓋視乎單位位置而定。',
+    children: addrBanner('村屋/5G寬頻') + planTable('v5g', {
+      rows: village5g.plans,
+      filters: [
+        { k: 'provider', label: '供應商', options: [...new Set(village5g.plans.map((p) => p.provider))] }
+      ],
+      cols: window.__DATA__.v5g.cols,
+      note: `資料更新至 ${site.updatedAt}。價錢將持續更新，申請前建議經 WhatsApp 核實村屋或唐樓 5G 訊號表現。`
+    }) })}
+
+  ${section({ children: `<div class="split">
+    <div>
+      <span class="eyebrow">點解揀 5G 寬頻</span>
+      <h2>免拉線、零搬遷費，最適合村屋及租客</h2>
+      <p class="lead">傳統村屋拉光纖不但月費貴，仲可能要等幾星期甚至無覆蓋。5G 家居寬頻徹底解決拉線煩惱。</p>
+      <ul class="checklist">${village5g.points.map((p) => `<li><span class="ic">✓</span><span>${p}</span></li>`).join('')}</ul>
+    </div>
+    <div class="side">
+      <h3>免費查你間村屋 5G 收得好唔好</h3>
+      <p>發送你嘅村名、屋號或街名，我哋幫你核實邊間台喺你附近收得最穩、最平。</p>
+      ${waLink('WhatsApp 免費查 5G 覆蓋', 'btn-wa', '你好，我想查詢村屋/5G寬頻覆蓋同最新報價。')}
+      <small>免費查詢・不硬銷</small>
+    </div>
+  </div>` })}
+
+  ${section({ alt: true, eyebrow: '常見問題', title: '村屋／5G 寬頻常見問題', children: faq(village5g.faqs) })}
+`;
+
+renderPage({
+  current: '5g-village.html',
+  title: '村屋／5G 家居寬頻比較 2026｜免拉線即插即用報價 | BroadbandPriceRite',
+  desc: '比較香港村屋寬頻及 5G 家居寬頻計劃，免拉線、插電即用，WhatsApp 免費查詢覆蓋及最新月費。',
+  canonical: 'https://broadbandpricerite.com/5g-village.html',
+  body,
+  cta: { title: '唔確定你間屋收到邊個台嘅 5G？', desc: 'WhatsApp 講低地址，免費幫你比較最穩陣嘅 5G 或光纖方案。' }
+});
+</script>
+</body>
+</html>

@@ -1,36 +1,75 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>商業寬頻報價 2026｜公司、店舖、劏舖光纖及固定 IP｜BroadbandPriceRite</title>
-<meta name="description" content="商業寬頻同家居寬頻嘅合約、固定 IP、服務水平協議（SLA）同安裝安排都唔同。輸入地址同需求，我哋人手核實再報價，唔使留電話。">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
-<body class="pg-provider">
-<header class="nav"><div class="wrap nav-in">
-<a class="logo" href="index.html">Broadband<b>PriceRite</b></a>
-<nav id="navlinks"><a href="index.html">首頁</a><a href="village5g.html">村屋 / 5G</a><a href="3hk.html"__ON3HK__>3HK 5G</a><a href="business.html" class="on">商業寬頻</a><a href="mobile.html">手機PLAN</a><a href="guide.html">攻略</a></nav>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
-<h1>商業寬頻計劃資料整理中</h1>
-<p class="sub">商業寬頻同家居寬頻嘅合約、固定 IP、服務水平協議（SLA）同安裝安排都唔同。輸入地址同需求，我哋人手核實再報價，唔使留電話。</p>
-<div class="searchcard"><label for="pgAddr">屋苑或地址（可選）</label>
-<div class="row"><div class="field">
-<input id="pgAddr" type="search" placeholder="輸入地址，例如太古、第一城">
-<ul id="addrList" class="sug" hidden></ul>
-<label class="govchk"><input id="govChk" type="checkbox">用政府地址搜尋（門牌級）</label>
-</div><button id="goWa" class="btn primary" type="button">WhatsApp 聯絡 →</button></div>
-<p class="hint">計劃內容整理中，可以直接輸入地址撳「WhatsApp 聯絡」，我哋人手問價。</p></div>
-</div></section>
-<section class="wrap faq"><h2>常見問題</h2>
-<details><summary>幾時有計劃表？</summary><p>計劃資料收到後會即刻更新呢一頁，同時保留地址核實同 WhatsApp 查詢。</p></details>
-<details><summary>而家想問價點算？</summary><p>撳上面「WhatsApp 聯絡」，輸入地址同用量需求，我哋人手為你問價。</p></details>
-</section></main>
-<footer class="foot"><div class="wrap" id="foot"></div></footer>
-<script src="data.js"></script><script src="estates.data.js"></script><script src="core.js?v=20"></script>
-<script>(function(){var B=window.BPR;if(!B)return;
-var input=document.getElementById('pgAddr'),list=document.getElementById('addrList'),cur='';
-B.initAddr(input,list,function(v){cur=v||input.value.trim();},{onResults:function(){}});
-input.addEventListener('input',function(){setTimeout(function(){if(!list.hidden&&input.value.trim()&&!list.querySelector('li[data-free]')){var li=document.createElement('li');li.dataset.free='1';li.className='free';li.textContent='搵唔到「'+input.value.trim()+'」？直接輸入呢個地址';li.addEventListener('click',function(e){e.stopPropagation();cur=input.value.trim();list.hidden=true;});list.appendChild(li);}},150);});
-document.getElementById('goWa').addEventListener('click',function(){if(input.value.trim())cur=input.value.trim();list.hidden=true;window.open(B.waLink(B.addrOnlyText(cur,'商業寬頻')),'_blank','noopener');});
-B.footer(document.getElementById('foot'));})();</script>
-</body></html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商業寬頻報價比較 2026｜寫字樓、商舖、工廈光纖專線 | BroadbandPriceRite</title>
+<meta name="description" content="比較 HGC、HKBN 企業及 HKT 商業光纖寬頻報價：100M 至 5000M、固定 IP、SLA 保障。寫字樓、地舖及工廈免費格價。">
+<link rel="canonical" href="https://broadbandpricerite.com/business.html">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+
+window.__DATA__ = {
+  biz: {
+    rows: business.plans,
+    cols: [
+      { k: 'provider', label: '供應商' },
+      { k: 'speed', label: '頻寬速度' },
+      priceCol,
+      { k: 'contract', label: '合約期' },
+      { k: 'ip', label: 'IP 配置' },
+      { k: 'install', label: '安裝費' },
+      { k: 'note', label: '適用場景' }
+    ]
+  }
+};
+
+const body = () => `
+  <div class="hero sub-hero">
+    <div class="container">
+      <div class="hero-kicker">寫字樓・商舖・工廈・網店</div>
+      <h1>香港商業寬頻<em>企業報價比較</em></h1>
+      <p class="lead">整合 HGC 環電、HKBN 企業及 HKT 商業光纖計劃。無論係餐廳 POS、中小企辦公室定大型團隊，一次過比較月費、固定 IP 及安裝期。</p>
+    </div>
+  </div>
+
+  ${section({ alt: true, eyebrow: '商業計劃', title: '商業光纖寬頻參考報價表', desc: '可按供應商及頻寬篩選。商業大廈及街舖報價因拉線環境而異，請提供商業地址核實。',
+    children: addrBanner('商業寬頻') + planTable('biz', {
+      rows: business.plans,
+      filters: [
+        { k: 'provider', label: '供應商', options: [...new Set(business.plans.map((p) => p.provider))] },
+        { k: 'speed', label: '速度', options: [...new Set(business.plans.map((p) => p.speed))] }
+      ],
+      cols: window.__DATA__.biz.cols,
+      note: `資料更新至 ${site.updatedAt}。以上為參考月費，商業寬頻可安排開立公司發票及加配固定 IP（Static IP）或 5G 後備線。`
+    }) })}
+
+  ${section({ eyebrow: '企業揀線貼士', title: '申請商業寬頻前必睇 4 件事',
+    children: `<div class="grid g2">${business.tips.map((t, i) => `
+      <div class="card">
+        <div class="stepno">0${i + 1}</div>
+        <h3>${t.t}</h3>
+        <p>${t.d}</p>
+      </div>`).join('')}</div>` })}
+`;
+
+renderPage({
+  current: 'business.html',
+  title: '商業寬頻報價比較 2026｜寫字樓、商舖、工廈光纖專線 | BroadbandPriceRite',
+  desc: '比較 HGC、HKBN 企業及 HKT 商業光纖寬頻報價：100M 至 5000M、固定 IP、SLA 保障。寫字樓、地舖及工廈免費格價。',
+  canonical: 'https://broadbandpricerite.com/business.html',
+  body,
+  cta: { title: '需要公司正式書面報價單？', desc: 'WhatsApp 提供商業地址及人數需求，免費比較多台商業寬頻方案。' }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港寬頻格價及轉台攻略文章｜避伏指南、速度實測與搬屋教學 | BroadbandPriceRite</title>
+<meta name="description" content="香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇及村屋 5G 寬頻實用攻略文章。">
+<link rel="canonical" href="https://broadbandpricerite.com/guides.html">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const body = () => `
+  <div class="hero sub-hero">
+    <div class="container">
+      <div class="hero-kicker">寬頻百科・慳錢避伏</div>
+      <h1>香港寬頻<em>格價及轉台攻略文章</em></h1>
+      <p class="lead">整合香港人申請寬頻、合約續約、搬屋轉台及揀選路由器最常遇到嘅問題，用最貼地嘅角度幫你慳錢避伏。</p>
+    </div>
+  </div>
+
+  ${section({ alt: true, eyebrow: '精選指南', title: '最新寬頻實用攻略', desc: '持續更新香港固網及 5G 寬頻市場資訊與貼士。',
+    children: `<div class="grid g2">${guideArticles.map((a) => `
+      <article class="article-card">
+        <div class="article-meta">
+          <span class="badge" style="margin-left:0">${a.tag}</span>
+          <span>更新：${a.date}</span>
+        </div>
+        <h3>${a.title}</h3>
+        <p>${a.summary}</p>
+        <ul class="article-points">
+          ${a.points.map((pt) => `<li>${pt}</li>`).join('')}
+        </ul>
+      </article>`).join('')}</div>` })}
+`;
+
+renderPage({
+  current: 'guides.html',
+  title: '香港寬頻格價及轉台攻略文章｜避伏指南、速度實測與搬屋教學 | BroadbandPriceRite',
+  desc: '香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇及村屋 5G 寬頻實用攻略文章。',
+  canonical: 'https://broadbandpricerite.com/guides.html',
+  body,
+  cta: { title: '睇完攻略仲未決定到揀邊間？', desc: '直接 WhatsApp 講低你屋苑、現有合約到期日同預算，專人幫你度身格價。' }
+});
+</script>
+</body>
+</html>

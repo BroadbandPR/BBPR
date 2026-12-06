@@ -1,16 +1,26 @@
-/* 預覽版共用渲染引擎：與 Next.js 版共用同一份 site.js 資料 */
+/* 全站共用渲染引擎 */
 const NAV = [
-  { href: 'index.html', label: '首頁' },
-  { href: 'hkbn.html', label: 'HKBN 香港寬頻' },
-  { href: 'hgc.html', label: 'HGC 環電' },
+  { href: 'index.html', label: '家居寬頻' },
+  { href: '5g-village.html', label: '村屋/5G寬頻' },
   { href: 'business.html', label: '商業寬頻' },
-  { href: 'mobile.html', label: '手機上台' },
+  { href: 'new-estates.html', label: '新建屋苑優惠' },
+  { href: 'guides.html', label: '攻略文章' },
+  { href: 'mobile.html', label: '手機PLAN' },
 ];
 
-const WA = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.4-1.8-.7-3.1-1.3-5.1-4.3-5.3-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.8.6l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.2.6.1.2.5.9 1.1 1.5.7.6 1.3.9 1.5 1 .2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.5.2.5.4.1.2.1.8-.1 1.5Z"/></svg>`;
+const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.4-1.8-.7-3.1-1.3-5.1-4.3-5.3-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.8.6l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.2.6.1.2.5.9 1.1 1.5.7.6 1.3.9 1.5 1 .2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.5.2.5.4.1.2.1.8-.1 1.5Z"/></svg>`;
 
-const waLink = (text, cls = 'btn-wa') =>
-  `<a class="${cls}" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${WA} ${text}</a>`;
+const TYPE_ICONS = {
+  home: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`,
+  wifi5g: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>`,
+  office: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>`,
+  phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>`,
+};
+
+const waLink = (text, cls = 'btn-wa', msg = '') => {
+  const qs = msg ? `?text=${encodeURIComponent(msg)}` : '';
+  return `<a class="${cls}" href="https://wa.me/${site.whatsapp}${qs}" target="_blank" rel="noopener">${WA_SVG} ${text}</a>`;
+};
 
 const escHtml = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -22,7 +32,7 @@ function header(current) {
     </a>
     <nav class="main" id="nav">
       ${NAV.map((n) => `<a href="${n.href}" class="${n.href === current ? 'on' : ''}">${n.label}</a>`).join('')}
-      ${waLink('免費報價')}
+      ${waLink('WhatsApp 聯絡')}
     </nav>
     <button class="burger" aria-label="選單" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div></header>`;
@@ -31,12 +41,12 @@ function header(current) {
 const footer = () => `<footer><div class="container"><div class="ft">
   <div class="ft-col" style="max-width:290px">
     <div class="footer-logo" style="margin-bottom:14px">${LOGO_FULL}</div>
-    <p style="margin:0 0 12px;line-height:1.65">香港寬頻報價比較平台。整合全港主要供應商計劃，一次過睇清月費、合約期同埋安裝費。</p>
+    <p style="margin:0 0 12px;line-height:1.65">香港寬頻及手機月費報價比較平台。整合全港家居光纖、村屋 5G、商業寬頻及手機上台計劃。</p>
     <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp：${site.phone}</a>
     <a href="mailto:${site.email}">${site.email}</a>
   </div>
-  <div class="ft-col"><h4>報價頁面</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
-  <div class="ft-col"><h4>供應商</h4><span>HKBN 香港寬頻</span><span>HGC 環電</span><span>中國移動 CMHK</span><span>SmarTone</span><span>有線 i-CABLE</span><span>網上行 Netvigator</span></div>
+  <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
+  <div class="ft-col"><h4>覆蓋供應商</h4><span>HKBN 香港寬頻</span><span>HGC 環電</span><span>網上行 Netvigator</span><span>有線寬頻 i-CABLE</span><span>SmarTone / 3HK / CMHK / csl</span></div>
   <div class="ft-col"><h4>免責聲明</h4><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
@@ -48,21 +58,21 @@ const section = ({ id, alt, eyebrow, title, desc, children }) =>
     ${children}</div></section>`;
 
 const cta = (o = {}) => `<div class="cta"><div class="container">
-  <h2>${o.title || '想知你屋苑有冇更平嘅報價？'}</h2>
-  <p>${o.desc || '提供地址，幫你核實覆蓋同最新優惠。查詢免費，無任何合約束縛。'}</p>
-  ${waLink('WhatsApp 即時報價')}</div></div>`;
+  <h2>${o.title || '想知你屋苑或公司有冇更平嘅報價？'}</h2>
+  <p>${o.desc || '提供地址或使用需求，專人免費幫你核實覆蓋同最新優惠，不硬銷、啱先決定。'}</p>
+  ${waLink('WhatsApp 聯絡報價')}</div></div>`;
 
 const faq = (items) => `<div>${items.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>`;
 
 /* ---------- 可篩選計劃表 ---------- */
 function planTable(sel, opts) {
   const rows = opts.rows;
-  const wa = (plan) => `<a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`我想查詢報價：${plan.speed || ''} ${plan.provider || site.name}`)}" target="_blank" rel="noopener">即時查詢</a>`;
+  const wa = (plan) => `<a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢計劃報價：${plan.provider || ''} ${plan.speed || plan.data || ''}（$${plan.price}/月）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a>`;
 
   return `<div data-table="${sel}">
-    ${opts.filters.length ? `<div class="filters">${opts.filters.map((f) => `<select data-fk="${f.k}" aria-label="${f.label}"><option value="">${f.label}：全部</option>${f.options.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`).join('')}</div>` : ''}
+    ${opts.filters && opts.filters.length ? `<div class="filters">${opts.filters.map((f) => `<select data-fk="${f.k}" aria-label="${f.label}"><option value="">${f.label}：全部</option>${f.options.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`).join('')}</div>` : ''}
     <div class="tb-wrap"><table><thead><tr>
-      ${opts.cols.map((c) => `<th>${c.label}</th>`).join('')}<th>報價</th>
+      ${opts.cols.map((c) => `<th>${c.label}</th>`).join('')}<th>查詢</th>
     </tr></thead><tbody data-body>
       ${rows.map((r, i) => `<tr data-i="${i}">${opts.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td>${wa(r)}</td></tr>`).join('')}
     </tbody></table></div>
@@ -73,41 +83,106 @@ function planTable(sel, opts) {
 function initTables() {
   document.querySelectorAll('[data-table]').forEach((box) => {
     const sel = box.dataset.table;
-    const all = window.__DATA__[sel];
+    const all = window.__DATA__ && window.__DATA__[sel];
+    if (!all) return;
     const body = box.querySelector('[data-body]');
     const read = () => {
       const f = {};
       box.querySelectorAll('select[data-fk]').forEach((s) => { if (s.value) f[s.dataset.fk] = s.value; });
       const out = all.rows.filter((r) => Object.entries(f).every(([k, v]) => String(r[k]) === v));
       body.innerHTML = out.length
-        ? out.map((r) => `<tr>${all.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td><a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`我想查詢報價：${r.speed || ''} ${r.provider || site.name}`)}" target="_blank" rel="noopener">即時查詢</a></td></tr>`).join('')
+        ? out.map((r) => `<tr>${all.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td><a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢計劃報價：${r.provider || ''} ${r.speed || r.data || ''}（$${r.price}/月）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a></td></tr>`).join('')
         : `<tr><td colspan="${all.cols.length + 1}" style="text-align:center;color:#576371;padding:28px">冇符合條件嘅計劃，試下放寬篩選條件。</td></tr>`;
     };
     box.querySelectorAll('select[data-fk]').forEach((s) => s.addEventListener('change', read));
   });
 }
 
-/* ---------- 屋苑搜尋 + 全港地址即時聯想（Photon + Nominatim 雙重備援，無需額外檔案） ---------- */
-const searchBox = () => `<div class="search-box">
-  <div class="search-row">
+function filterHomeProvider(providerName) {
+  const plansEl = document.getElementById('plans');
+  if (plansEl) plansEl.scrollIntoView({ behavior: 'smooth' });
+  const sel = document.querySelector('[data-table="home"] select[data-fk="provider"]');
+  if (sel) {
+    sel.value = providerName;
+    sel.dispatchEvent(new Event('change'));
+  }
+}
+
+/* ---------- 首頁兩步搜尋框（4 個選項 + 地址聯想 + 睇計劃 / WhatsApp 聯絡） ---------- */
+let activeServiceId = 'home';
+
+const searchBox = () => {
+  const first = serviceTypes[0];
+  return `<div class="search-box">
+    <div class="svc-grid" role="tablist" aria-label="選擇服務類型">
+      ${serviceTypes.map((s, idx) => `
+        <button type="button" class="svc-btn ${idx === 0 ? 'active' : ''}" data-svc="${s.id}" onclick="selectService('${s.id}')">
+          <span class="svc-ic">${TYPE_ICONS[s.icon] || ''}</span>
+          <span>${s.label}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="svc-desc" id="svcDesc">${first.desc}</div>
+
+    <label class="addr-label" for="estateInput">屋苑或地址（可選）</label>
     <div class="search-input-wrap">
-      <input id="estateInput" placeholder="輸入全港屋苑、大廈或街道號數，例如：沙田第一城／彌敦道 639／Nathan Road" aria-label="屋苑或地址" autocomplete="off">
+      <span class="pin-ic" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+      </span>
+      <input id="estateInput" placeholder="輸入屋苑名稱、大廈或街道，例如：太古城／沙田第一城" aria-label="屋苑或地址" autocomplete="off">
       <div class="suggest-list" id="suggestList" role="listbox"></div>
     </div>
-    <button onclick="runSearch()">免費查報價</button>
-  </div>
-  <div class="chips"><small>熱門屋苑：</small>
-    ${['沙田第一城', '黃埔花園', '日出康城', '美孚新邨 8 座', '太古城 海景花園'].map((n) => `<button class="chip" onclick="selectAddress('${n}')">${n}</button>`).join('')}
-  </div>
-  <div class="result" id="searchResult"></div>
-</div>`;
 
-function selectAddress(addr) {
+    <div class="chips"><small>熱門屋苑：</small>
+      ${['沙田第一城', '黃埔花園', '日出康城', '美孚新邨', '太古城'].map((n) => `<button type="button" class="chip" onclick="pickAddress('${n}')">${n}</button>`).join('')}
+    </div>
+
+    <div class="search-actions">
+      <button type="button" class="btn-plan" onclick="goToPlans()">睇計劃 →</button>
+      <button type="button" class="btn-wa-action" onclick="contactWhatsApp()">${WA_SVG} WhatsApp 聯絡</button>
+    </div>
+  </div>`;
+};
+
+function selectService(id) {
+  const svc = serviceTypes.find((s) => s.id === id) || serviceTypes[0];
+  activeServiceId = svc.id;
+  document.querySelectorAll('.svc-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.svc === svc.id);
+  });
+  const desc = document.getElementById('svcDesc');
+  if (desc) desc.textContent = svc.desc;
+}
+
+function pickAddress(addr) {
   const input = document.getElementById('estateInput');
   const list = document.getElementById('suggestList');
   if (input) input.value = addr;
   if (list) list.classList.remove('show');
-  runSearch();
+}
+
+function goToPlans() {
+  const svc = serviceTypes.find((s) => s.id === activeServiceId) || serviceTypes[0];
+  const addr = (document.getElementById('estateInput')?.value || '').trim();
+  if (svc.id === 'home') {
+    const el = document.getElementById('plans');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+  }
+  const url = addr ? `${svc.page}?addr=${encodeURIComponent(addr)}` : svc.page;
+  window.location.href = url;
+}
+
+function contactWhatsApp() {
+  const svc = serviceTypes.find((s) => s.id === activeServiceId) || serviceTypes[0];
+  const raw = (document.getElementById('estateInput')?.value || '').trim().replace(/[&<>"']/g, '');
+  const lines = [`你好，我想查詢「${svc.label}」最新報價。`];
+  if (raw) lines.push(`地址／屋苑：${raw}`);
+  lines.push('請問有邊啲計劃同優惠？');
+  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  window.open(wa, '_blank', 'noopener');
 }
 
 async function fetchPhotonHK(q, signal) {
@@ -155,7 +230,7 @@ function initAddressSuggest() {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       list.classList.remove('show');
-      runSearch();
+      goToPlans();
     }
   });
 
@@ -198,7 +273,7 @@ function initAddressSuggest() {
         }
 
         if (!unique.length) {
-          list.innerHTML = `<div class="suggest-msg">未搵到完全相符嘅地址，你可以直接撳「免費查報價」由專人核實。</div>`;
+          list.innerHTML = `<div class="suggest-msg">未搵到相符地址，你可以直接撳「睇計劃」或「WhatsApp 聯絡」。</div>`;
           return;
         }
 
@@ -210,11 +285,11 @@ function initAddressSuggest() {
         `).join('');
 
         list.querySelectorAll('.suggest-item').forEach((btn) => {
-          btn.addEventListener('click', () => selectAddress(btn.dataset.addr));
+          btn.addEventListener('click', () => pickAddress(btn.dataset.addr));
         });
       } catch (err) {
         if (err.name === 'AbortError') return;
-        list.innerHTML = `<div class="suggest-msg">暫時未能連線地址庫，請直接撳「免費查報價」。</div>`;
+        list.innerHTML = `<div class="suggest-msg">暫時未能連線地址庫，請直接撳「睇計劃」或「WhatsApp 聯絡」。</div>`;
       }
     }, 280);
   });
@@ -226,21 +301,16 @@ function initAddressSuggest() {
   });
 }
 
-function runSearch() {
-  const raw = (document.getElementById('estateInput').value || '').trim();
-  const q = escHtml(raw);
-  const safeRaw = raw.replace(/[&<>"']/g, '');
-  const box = document.getElementById('searchResult');
-  box.className = 'result show';
-  if (!q) {
-    box.innerHTML = '請先輸入屋苑名稱或完整地址，我哋會人手核實覆蓋後經 WhatsApp 覆你報價。';
-    return;
-  }
-  const wa = 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent('你好，我想查詢寬頻報價。\n地址：' + safeRaw + '\n請問有邊啲計劃同優惠？');
-  box.innerHTML = `<b>收到「${q}」</b><br>
-    覆蓋同報價會因應座數、大廈機房同當期優惠而唔同，所以我哋會人手核實後報最準確價錢。<br>
-    <span style="color:#576371;font-size:13px;display:block;margin-top:4px">撳下面個制，會帶住呢個地址開 WhatsApp，直接將報價覆你——唔使留電話，唔會收推銷冷 calls。</span>
-    <a class="btn-wa" href="${wa}" target="_blank" rel="noopener" style="margin-top:12px">WhatsApp 查詢呢個地址報價 →</a>`;
+/* ---------- 內頁接收地址橫幅 ---------- */
+function addrBanner(serviceLabel) {
+  const params = new URLSearchParams(window.location.search);
+  const addr = (params.get('addr') || '').trim();
+  if (!addr) return '';
+  const msg = `你好，我想查詢「${serviceLabel}」報價。\n地址／屋苑：${addr}`;
+  return `<div class="addr-banner">
+    <div>你啱啱輸入嘅地址：<b>${escHtml(addr)}</b></div>
+    ${waLink('即時用此地址 WhatsApp 報價', 'wa-sm', msg)}
+  </div>`;
 }
 
 /* ---------- 組裝 ---------- */
@@ -256,7 +326,7 @@ function renderPage(cfg) {
     + cfg.body()
     + cta(cfg.cta)
     + footer()
-    + waLink('WhatsApp 報價', 'wa-float');
+    + waLink('WhatsApp 聯絡', 'wa-float');
   initTables();
   initAddressSuggest();
 }

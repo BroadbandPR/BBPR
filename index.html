@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BroadbandPriceRite｜香港寬頻報價比較平台</title>
-<meta name="description" content="一次過比較 HKBN、HGC 環電、Netvigator、i-CABLE 寬頻報價：月費、合約期、安裝費並排睇。輸入屋苑地址即獲免費 WhatsApp 報價。">
-<meta property="og:title" content="寬頻報價比較 2026｜HKBN、HGC、Netvigator 計劃一覽">
-<meta property="og:description" content="比較 HKBN、HGC、中國移動、SmarTone 寬頻計劃，輸入屋苑即查覆蓋同最低月費。">
+<title>香港寬頻報價比較 2026｜公屋居屋私樓、村屋5G、商業寬頻及手機PLAN | BroadbandPriceRite</title>
+<meta name="description" content="一次過比較香港寬頻 HKBN、HGC 環電、網上行 Netvigator、有線寬頻及 5G 家居寬頻最新報價。支援公屋、居屋、私樓、村屋、商業寬頻及手機上台格價。">
+<meta property="og:title" content="香港寬頻報價比較 2026｜BroadbandPriceRite">
+<meta property="og:description" content="兩步選類型再睇計劃，整合全港家居寬頻、村屋 5G、商業寬頻、新建屋苑優惠及手機 PLAN。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://broadbandpricerite.com/">
 <link rel="icon" type="image/png" href="logo-icon.png">
@@ -23,13 +23,13 @@
 const cheapest = homePlans.reduce((a, b) => (b.price < a.price ? b : a));
 
 const homeFaqs = [
-  { q: '香港寬頻最平幾多錢一個月？', a: `截至 ${site.updatedAt} 參考價，1000M 光纖寬頻月費最低約 HK$${cheapest.price}（${cheapest.provider} ${cheapest.contract}合約）。實際報價會按你嘅屋苑、公居屋或私樓身分而不同，建議提供地址核實。` },
-  { q: '揀寬頻計劃要留意啲咩？', a: '除咗月費，最緊要睇四樣嘢：合約期長短、安裝費有冇豁免、送唔送路由器、同埋合約期內可唔可以免費搬遷。好多平價計劃之所以平，係因為要綁 36 個月或者要預繳分月回贈。' },
-  { q: '公屋、居屋同私樓報價係咪唔同？', a: '視乎供應商。HGC 公居屋私樓大致同價；部分供應商就設有公居屋專屬計劃，月費可以再平一截。網站列出嘅係參考價，最終以供應商按地址核定為準。' },
-  { q: '1000M 同 2500M 應該點揀？', a: '一般 1–3 人家庭、日常睇片同視像會議，1000M 已經好夠用。如果屋企有 4 部以上裝置同時串流、打機、或者要成日上載大檔案，就值得升 2500M；而家兩者月費差距大約 $40–$60。' }
+  { q: '香港家居寬頻最平幾多錢一個月？', a: `截至 ${site.updatedAt} 參考價，1000M 光纖寬頻月費最低約 HK$${cheapest.price} 起。實際報價會因應公屋、居屋、私樓及大廈覆蓋而不同，建議 WhatsApp 提供地址核實。` },
+  { q: '公屋、居屋同私樓寬頻報價係咪唔同？', a: '視乎供應商。部分供應商設有公居屋專屬優惠價，而私樓大廈亦會有不同推廣回贈。頁內列出嘅係參考價，最終以按地址核實為準。' },
+  { q: '1000M 同 2500M 應該點揀？', a: '一般 1–3 人家庭睇片同視像會議，1000M 已經好夠用；如果屋企有 4 部以上裝置同時串流、打機或成日上載大檔案，就值得考慮 2500M。' },
+  { q: '住村屋或者唐樓冇光纖點算？', a: '可以揀「村屋/5G寬頻」，插電即用唔使拉線，搬屋亦可以成部機帶走。你可以撳上面「村屋/5G寬頻」睇詳細計劃。' }
 ];
 
-const priceCol = { k: 'price', label: '月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
 
 window.__DATA__ = {
   home: {
@@ -49,19 +49,46 @@ window.__DATA__ = {
 const body = () => `
   <div class="hero">
     <div class="container">
-      <h1>香港寬頻報價<br>一頁比較<em>多間供應商</em></h1>
-      <p class="lead">HKBN、HGC 環電、Netvigator、i-CABLE——月費、合約期、安裝費、送唔送路由器，全部並排睇清楚。輸入屋苑或地址，我哋人手核實覆蓋後經 WhatsApp 覆你報價。</p>
+      <div class="hero-kicker">兩步：選類型 → 睇計劃</div>
+      <h1>全港屋苑家居寬頻格價<br>新裝／轉台<em>一頁比較優惠</em></h1>
+      <p class="lead">專人一對一比較香港寬頻 HKBN、網上行 Netvigator、HGC 環電及各大 5G 網絡商最新計劃。免費查詢覆蓋，不硬銷，啱先決定。</p>
       ${searchBox()}
       <div class="stats">
-        <div class="stat"><b>4 大供應商</b><span>計劃並排比較</span></div>
+        <div class="stat"><b>4 大服務類別</b><span>家居／5G／商業／手機</span></div>
         <div class="stat"><b>HK$${cheapest.price} 起</b><span>1000M 參考最低月費</span></div>
-        <div class="stat"><b>${homePlans.length} 個計劃</b><span>持續更新中</span></div>
-        <div class="stat"><b>免費報價</b><span>直接 WhatsApp 查詢</span></div>
+        <div class="stat"><b>全港屋苑覆蓋</b><span>公屋、居屋、私樓及村屋</span></div>
+        <div class="stat"><b>免費查詢</b><span>直接 WhatsApp 核實</span></div>
       </div>
     </div>
   </div>
 
-  ${section({ eyebrow: '供應商概覽', title: '香港主要寬頻供應商一覽', desc: '每間公司嘅定價策略同合約彈性都唔同，先睇清楚大方向再揀計劃。',
+  ${section({ id: 'plans', alt: true, eyebrow: '家居寬頻計劃', title: '最新家居寬頻計劃報價表', desc: '可按速度、供應商及合約期篩選。以下月費為參考價，最終以按地址核實之最新優惠為準。',
+    children: planTable('home', {
+      rows: homePlans,
+      filters: [
+        { k: 'speed', label: '速度', options: [...new Set(homePlans.map((p) => p.speed))] },
+        { k: 'provider', label: '供應商', options: [...new Set(homePlans.map((p) => p.provider))] },
+        { k: 'contract', label: '合約期', options: [...new Set(homePlans.map((p) => p.contract))] }
+      ],
+      cols: window.__DATA__.home.cols,
+      note: `資料更新至 ${site.updatedAt}。所有價錢僅供初步參考，最新價目將持續更新；同一屋苑不同座數報價或有差異，請以 WhatsApp 核實地址後之報價為準。`
+    }) })}
+
+  ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
+    children: `<div class="grid g3">${seoCategories.map((c) => `
+      <article class="seo-card">
+        <div class="seo-img-wrap">
+          <img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="this.style.display='none'">
+          <span class="seo-badge">${c.badge}</span>
+        </div>
+        <div class="seo-body">
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <a class="seo-link" href="${c.href}">${c.cta}</a>
+        </div>
+      </article>`).join('')}</div>` })}
+
+  ${section({ alt: true, eyebrow: '供應商概覽', title: '香港主要固網寬頻供應商', desc: '每間公司嘅覆蓋範圍同合約彈性各有特色，點擊即可直接篩選該供應商計劃。',
     children: `<div class="grid g4">${providers.map((p) => `
       <div class="card tone-${p.tone}">
         ${p.highlight ? `<span class="tag">${p.highlight}</span>` : ''}
@@ -72,35 +99,16 @@ const body = () => `
           <div><span>合約期</span><b>${p.contract}</b></div>
           <div><span>安裝費</span><b>${p.install}</b></div>
         </div>
-        <a class="more" href="${p.href}.html">睇 ${p.short} 詳細報價 →</a>
+        <button type="button" class="more" onclick="filterHomeProvider('${p.filterName}')">篩選 ${p.short} 計劃 →</button>
       </div>`).join('')}</div>` })}
 
-  ${section({ alt: true, eyebrow: '全港計劃', title: '最新寬頻計劃報價表', desc: '可以按速度、供應商同合約期篩選。所有月費為參考價，實際以供應商按地址核實為準。',
-    children: planTable('home', {
-      rows: homePlans,
-      filters: [
-        { k: 'speed', label: '速度', options: [...new Set(homePlans.map((p) => p.speed))] },
-        { k: 'provider', label: '供應商', options: [...new Set(homePlans.map((p) => p.provider))] },
-        { k: 'contract', label: '合約期', options: [...new Set(homePlans.map((p) => p.contract))] }
-      ],
-      cols: window.__DATA__.home.cols,
-      note: `資料更新至 ${site.updatedAt}。以上月費均為公開渠道參考價，部分計劃需預繳或附帶回贈條件；同一屋苑唔同座數報價都可能有差異，請以提供實際地址後嘅報價為準。`
-    }) + `<div style="text-align:center;margin-top:26px"><a class="btn-wa" href="broadband.html" style="background:var(--navy)">睇埋全港計劃完整版 →</a></div>` })}
-
-  ${section({ eyebrow: '點樣比較', title: '三步驟揀到最抵嘅計劃',
-    children: `<div class="grid g3">${[
-      ['01', '打屋苑名查覆蓋', '同一間公司，同一條街嘅唔同座數覆蓋都可能唔同。先用上面嘅搜尋框核實最高速度。'],
-      ['02', '比月費，更要比總成本', '把安裝費、路由器租金、行政費攤分入每月，再比較 24 個月同 36 個月嘅總支出。'],
-      ['03', '問清楚搬遷同解約條款', '租屋一族尤其要問：合約期內搬屋使唔使錢？新址冇覆蓋係咪可以無罰金走？']
-    ].map(([n, t, d]) => `<div class="card"><div class="stepno">${n}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>` })}
-
-  ${section({ alt: true, eyebrow: '常見問題', title: '關於寬頻報價，你可能想知', children: faq(homeFaqs) })}
+  ${section({ eyebrow: '常見問題', title: '關於家居寬頻報價，你可能想知', children: faq(homeFaqs) })}
 `;
 
 renderPage({
   current: 'index.html',
-  title: '寬頻報價比較 2026｜HKBN、HGC、Netvigator 計劃一覽 | BroadbandPriceRite',
-  desc: '一次過比較 HKBN、HGC 環電、Netvigator、i-CABLE 寬頻報價：月費、合約期、安裝費並排睇。輸入屋苑地址即獲免費 WhatsApp 報價。',
+  title: '香港寬頻報價比較 2026｜公屋居屋私樓、村屋5G、商業寬頻及手機PLAN | BroadbandPriceRite',
+  desc: '一次過比較香港寬頻 HKBN、HGC 環電、網上行 Netvigator、有線寬頻及 5G 家居寬頻最新報價。支援公屋、居屋、私樓、村屋、商業寬頻及手機上台格價。',
   canonical: 'https://broadbandpricerite.com/',
   body,
   cta: {}
