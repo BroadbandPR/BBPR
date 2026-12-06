@@ -19,7 +19,8 @@
     });
   }
   function provider(id) {
-    for (var i = 0; i < PROVIDERS.length; i++) if (PROVIDERS[i].id === id) return PROVIDERS[i];
+    var ALIAS = { hgcv: 'hgc', '3hk': '3hk' };
+    for (var i = 0; i < PROVIDERS.length; i++) if (PROVIDERS[i].id === (ALIAS[id] || id)) return PROVIDERS[i];
     return { id: id, name: id, zh: '', blurb: '' };
   }
   function fmtSpeed(s) { return s >= 1000 ? (s / 1000) + 'G' : s + 'M'; }
@@ -145,16 +146,29 @@
     });
   }
 
+  /* 計劃索引：WhatsApp 聯絡掣用 id 反查 */
+  window.__PLAN_INDEX__ = {};
+  (window.PLANS || []).forEach(function (p) { window.__PLAN_INDEX__[p.id] = p; });
+
+  /* 指定供應商嘅計劃（支援 'hgc,hgcv' 寫法） */
+  function suppliers(id) {
+    var want = String(id).split(',');
+    return (window.PLANS || []).filter(function (p) { return want.indexOf(p.p) >= 0; });
+  }
+
   /* ---------- 計劃表格 ---------- */
   function initTable(cfg) {
     /* cfg: { tbody, countEl, emptyEl, filters, sortEl, providerId, seg, cat, addr, rowExtra, groupBySeg } */
-    var state = { speed: 'all', contract: 'all', house: 'all', q: '', sort: 'rec' };
+    var state = { speed: 'all', contract: 'all', house: 'all', prov: '', q: '', sort: 'rec' };
     var box = cfg.filters || document;
 
     function rows() {
       var out = [];
       PLANS.forEach(function (p) {
-        if (cfg.providerId && p.p !== cfg.providerId) return;
+        if (cfg.providerId) {
+          var want = String(cfg.providerId).split(',');
+          if (want.indexOf(p.p) < 0) return;
+        }
         if (cfg.seg && p.seg !== cfg.seg) return;
         if (cfg.cat && p.cat !== cfg.cat) return;
         if (state.house !== 'all') {
@@ -179,7 +193,7 @@
       return out;
     }
 
-    var SEG_LABEL = { gov:'公屋／居屋專屬優惠', home:'公屋／居屋／私人屋苑', short:'12 個月短約（不連路由器）', new:'新建屋苑新入伙專屬' };
+    var SEG_LABEL = { gov:'公屋／居屋專屬優惠', home:'公屋／居屋／私人屋苑適用', short:'12 個月短約（不連路由器）', new:'新建屋苑新入伙專屬', village:'村屋光纖寬頻（指定村屋適用）', '5g':'5G 家居寬頻（免拉線、即插即用）' };
 
     function row(p) {
       var pr = provider(p.p);
@@ -195,10 +209,10 @@
         '<td><b>' + esc(p.n) + '</b>' + (cfg.showProvider ? '<br><span class="mini">' + esc(pr.zh || '') + '</span>' : '') +
           (p.note ? '<br><span class="mini">' + esc(p.note) + '</span>' : '') + '</td>' +
         '<td><b>' + fmtSpeed(p.s) + '</b></td>' +
-        '<td class="price">$' + p.m + (p.m2 !== p.m ? '<small>第 4–' + p.c + '期 $' + p.m2 + '</small>' : '') + '</td>' +
+        '<td class="price">$' + p.m + (p.m2 !== p.m ? '<small>平均約 $' + p.m2 + '</small>' : '') + '</td>' +
         '<td>' + p.c + ' 個月</td>' +
         '<td>' + tags + '</td>' +
-        '<td>' + extra + '<a class="btn wa" href="' + esc(waLink(enquiryText(cfg.addr(), p))) + '" target="_blank" rel="noopener">WhatsApp 問有冇覆蓋</a></td>' +
+        '<td>' + extra + '<button class="btn wa" data-wa="' + esc(p.id) + '" type="button">WhatsApp 聯絡</button></td>' +
         '</tr>';
     }
 
@@ -227,24 +241,40 @@
           }
         }
       }
+      if (cfg.tbody) {
+        $all('[data-wa]', cfg.tbody).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var p = window.__PLAN_INDEX__[b.getAttribute('data-wa')] || null;
+            if (!p) return;
+            if (cfg.onWa) cfg.onWa(p);
+            else window.open(waLink(enquiryText(cfg.addr(), p)), '_blank', 'noopener');
+          });
+        });
+      }
       if (cfg.onDraw) cfg.onDraw(rs);
       return rs;
     }
 
+    $all('[data-prov]', box).forEach(function (el) { el.addEventListener('change', function () { state.prov = el.value; draw(); }); });
     $all('[data-speed]', box).forEach(function (el) { el.addEventListener('change', function () { state.speed = el.value; draw(); }); });
     $all('[data-contract]', box).forEach(function (el) { el.addEventListener('change', function () { state.contract = el.value; draw(); }); });
     $all('[data-house]', box).forEach(function (el) { el.addEventListener('change', function () { state.house = el.value; draw(); }); });
+    var clrEl = $('[data-clearaddr]', box);
+    if (clrEl) clrEl.addEventListener('click', function (ev) { ev.preventDefault(); if (window.BPR_clearAddress) BPR_clearAddress(); });
     var qEl = $('[data-q]', box);
     if (qEl) qEl.addEventListener('input', function () { state.q = qEl.value.trim(); draw(); });
     if (cfg.sortEl) cfg.sortEl.addEventListener('change', function () { state.sort = cfg.sortEl.value; draw(); });
     if (cfg.resetBtn) cfg.resetBtn.addEventListener('click', function () {
-      state = { speed: 'all', contract: 'all', house: 'all', q: '', sort: state.sort };
+      state = { speed: 'all', contract: 'all', house: 'all', prov: '', q: '', sort: state.sort };
       $all('[data-speed]', box).forEach(function (e) { e.value = 'all'; });
       $all('[data-contract]', box).forEach(function (e) { e.value = 'all'; });
       $all('[data-house]', box).forEach(function (e) { e.value = 'all'; });
+      $all('[data-prov]', box).forEach(function (e) { e.value = ''; });
       if (qEl) qEl.value = '';
+      if (cfg.defaultProv) { state.prov = cfg.defaultProv; $all('[data-prov]', box).forEach(function (e) { e.value = cfg.defaultProv; }); }
       draw();
     });
+    if (cfg.defaultProv) { state.prov = cfg.defaultProv; $all('[data-prov]', box).forEach(function (e) { e.value = cfg.defaultProv; }); }
     draw();
     return { redraw: draw, state: state };
   }

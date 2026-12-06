@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HGC 環電寬頻計劃及月費｜寬頻抵價通</title>
+<meta name="description" content="HGC 環電家居寬頻月費一覽：1000M 由 $75、2000M 由 $119、2500M Wi-Fi 7 由 $139，公屋居屋免安裝費，另有 12 個月短約。帶地址 WhatsApp 核實覆蓋。">
+<link rel="canonical" href="https://broadbandpricerite.com/hgc.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<style>.govbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6b7c8f;padding:6px 2px 0}.govbar .adv{color:#1a73e8;cursor:pointer}.hintline{font-size:12px;color:#6b7c8f;margin:6px 2px 0}.addrlist .emptyItem{color:#1a73e8;font-size:13px}.filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.filterbar select,.filterbar input{font-size:13px;padding:6px 8px;border:1px solid #cbd7e3;border-radius:8px}.wa.ghost{background:#fff;color:#12805c;border:1px solid #12805c}</style>
+<script src="data.js"></script>
+<script src="estates.data.js"></script>
+<script src="core.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<a class="logo" href="index.html" style="font-weight:800;font-size:20px;color:#14304f;text-decoration:none">Broadband<span style="color:#1a8cff">PriceRite</span></a>
+<nav style="display:flex;gap:12px;flex-wrap:wrap;font-size:14px">
+<a href="index.html">首頁</a><a href="village5g.html">村屋／5G</a><a href="3hk.html">3HK 5G</a><a href="business.html">商業寬頻</a><a href="mobile.html">手機PLAN</a><a href="guide.html">攻略</a>
+</nav></div></header>
+<section style="padding-bottom:0"><div class="wrap">
+<span class="pill">i-CABLE 計劃整理中</span><h1>i-CABLE 寬頻計劃整理中</h1>
+<p class="lead">i-CABLE 計劃資料整理中，稍後更新，可以先帶地址 WhatsApp 查最新報價同覆蓋。 覆蓋由我哋人手為你核實，唔使留電話，唔會收推銷冷 calls。</p>
+<div class="cattabs" id="catBar"></div>
+<div class="searchcard">
+<label for="homeAddr">屋苑或地址（可選）</label>
+<div class="searchrow"><div class="addrwrap">
+<input id="homeAddr" type="text" autocomplete="off" placeholder="輸入屋苑、大廈或街道，例如太古、第一城、美孚…">
+<ul class="addrlist" id="addrList"></ul>
+<div class="govbar"><label><input type="checkbox" id="govBox"> 用政府地址搜尋（門牌級）</label><span class="adv" id="advToggle">睇唔到？</span></div>
+</div><button class="btn ghost" id="remember">記住地址</button></div>
+<div class="fallback" id="fallback">打咩都得，打完直接撳「睇計劃內容」就去 WhatsApp（<a id="fallbackLink" href="#">或撳呢度</a>）。</div>
+<p class="hintline">支援中文同英文。聯想唔到就直接輸入，我哋人手為你查。</p>
+</div></div></section>
+<section><div class="wrap">
+<div class="addrbar" id="addrBar" style="display:none"><span>報價地址：<b id="addrText"></b></span><button class="clear" id="clearAddr" data-clearaddr>清除地址</button></div>
+<div class="filterbar" id="filterBar"><select id="fProv" data-prov><option value="">所有供應商</option><option value="hgc,hgcv">HGC 環電（含村屋）</option><option value="hkbn">HKBN 香港寬頻</option><option value="hgc">HGC 環電（家居）</option></select><select id="fSpeed" data-speed><option value="">選擇上網速度</option><option value="s1">100–500M</option><option value="s2">1000M</option><option value="s3">2000–2500M</option><option value="s4">2.2G 或以上</option></select><select id="fContract" data-contract><option value="">所有合約期</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月或以上</option></select><select id="fHouse" data-house><option value="">全部房屋類型</option><option value="gov">公屋／居屋</option><option value="private">私人屋苑</option><option value="new">新建屋苑入伙</option></select><input id="fQ" data-q type="search" placeholder="搜尋計劃關鍵字，例如 Mesh、Wi-Fi 7"><button class="btn" id="fReset" type="button">重置</button></div>
+<div class="tablebox"><div class="count" id="count"></div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>聯絡</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+<div class="empty" id="empty" style="display:none">暫時冇符合條件嘅計劃，撳下面直接問我哋。</div>
+<div id="waSlot" style="display:none;margin-top:14px"><button class="btn wa" id="waDirect">WhatsApp 聯絡</button> <span class="mini" id="waSum"></span></div>
+</div>
+<p class="lead" style="margin-top:18px">呢間供應商嘅計劃資料仲未整理好。你可以直接 WhatsApp 俾地址，我哋人手查覆蓋同報價。</p>
+</div></section>
+<div id="footer"></div>
+<script>
+(function(){
+var B=window.BPR,input=document.getElementById('homeAddr'),list=document.getElementById('addrList');
+var fb=document.getElementById('fallback'),fbl=document.getElementById('fallbackLink'),addr=B.getAddr(),waP=null;
+B.categoryBar(document.getElementById('catBar'),'home');
+function showAddr(){var bar=document.getElementById('addrBar');if(addr){bar.style.display='flex';document.getElementById('addrText').textContent=addr;}else bar.style.display='none';}
+function setAddr(v){addr=v;B.setAddr(v);showAddr();tb.redraw();}
+document.getElementById('clearAddr').addEventListener('click',function(){input.value='';setAddr('');});
+document.getElementById('remember').addEventListener('click',function(){var q=input.value.trim();if(q.length>=2)setAddr(q);});
+B.initAddr(input,list,setAddr,{onResults:function(n){if(n>0)fb.classList.remove('show');}});
+input.addEventListener('input',function(){var q=input.value.trim();if(q.length>=2){fbl.textContent='直接將「'+q+'」傳畀我哋查報價 →';fbl.href=B.waLink(B.addrOnlyText(q,'家居寬頻'));fb.classList.add('show');}else fb.classList.remove('show');});
+input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});
+if(addr){input.value=addr;showAddr();}
+var tb=B.initTable({tbody:document.getElementById('tbody'),countEl:document.getElementById('count'),emptyEl:document.getElementById('empty'),
+ filterBar:document.getElementById('filterBar'),resetBtn:null,providerId:'icable',showProvider:true,groupBySeg:false,addr:function(){return addr;},
+ onWa:function(id){waP=window.__PLAN_INDEX__[id]||null;var s=document.getElementById('waSlot');s.style.display='block';document.getElementById('waSum').textContent=waP?waP.n+'｜'+waP.s+'｜'+(waP.f||''):'';document.getElementById('waDirect').scrollIntoView({block:'center'});}});
+document.getElementById('waDirect').addEventListener('click',function(){if(!waP)return;var t=B.enquiryText(addr,waP);window.open(B.waLink(t),'_blank','noopener');});
+function go(){var q=input.value.trim();if(q)setAddr(q);if(waP){window.open(B.waLink(B.enquiryText(addr,waP)),'_blank','noopener');return;}document.getElementById('tbody').scrollIntoView({block:'start'});}
+document.getElementById('goBtn').addEventListener('click',go);
+B.footer();
+})();
+</script>
+</body></html>___

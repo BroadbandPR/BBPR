@@ -27,7 +27,7 @@
     <a class="logo" href="index.html">Broadband<span>PriceRite</span></a>
     <nav>
       <a href="index.html">首頁</a>
-      <a href="village5g.html">村屋／5G</a>
+      <a href="village5g.html">村屋／5G</a><a href="3hk.html">3HK 5G</a>
       <a href="business.html" class="on">商業寬頻</a>
       <a href="mobile.html">手機PLAN</a>
       <a href="guide.html">攻略</a>
@@ -49,6 +49,7 @@
         <div class="addrwrap">
           <input id="addr" type="text" autocomplete="off" placeholder="輸入大廈或街道，例如：中環、觀塘…">
           <ul class="addrlist" id="addrList"></ul>
+<div class="govbar"><label><input type="checkbox" id="govBox"> 用政府地址搜尋（門牌級）</label><span class="adv" id="advToggle">睇唔到？</span></div>
         </div>
         <button class="btn primary" id="goBtn">查報價 →</button>
       </div>
@@ -73,12 +74,12 @@
       <div class="card"><h3>家居計劃暫時未包</h3><p>以下係家居光纖參考價，只作比較；商業正式報價請撳「商業報價」直接問。</p></div>
     </div>
 
-    <div class="tablebox" style="margin-top:16px">
+    <div class="filterbar" id="filterBar"><select id="fProv" data-prov><option value="">所有供應商</option><option value="3hk">3HK 5G 家居寬頻</option><option value="hgcv">HGC 村屋光纖</option></select><select id="fSpeed" data-speed><option value="">選擇上網速度</option><option value="s2">1000M（村屋光纖）</option><option value="s3">2000–2500M</option><option value="s5">5G 免拉線</option></select><select id="fContract" data-contract><option value="">所有合約期</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月或以上</option></select><input id="fQ" data-q type="search" placeholder="搜尋計劃關鍵字，例如 Mesh、Wi-Fi 7"><button class="btn" id="fReset" type="button">重置</button></div><div class="tablebox" style="margin-top:16px">
       <div class="count" id="count"></div>
       <div class="tscroll">
         <table>
           <thead><tr>
-            <th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>查詢</th>
+            <th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>聯絡</th>
           </tr></thead>
           <tbody id="tbody"></tbody>
         </table>
@@ -92,16 +93,12 @@
   <div class="wrap">
     <span class="pill">相關</span>
     <h2>睇完商業寬頻，仲可以睇</h2>
-    <div class="seogrid">
-      <a class="seocard" href="index.html">
-        <img src="img/public.svg" alt="公屋居屋私樓寬頻比較" width="480" height="270" loading="lazy">
-        <div class="b"><h3>家居寬頻</h3><p>1000M 由 $75 起，公屋居屋免安裝費。</p><span class="more">睇家居計劃 →</span></div>
-      </a>
-      <a class="seocard" href="mobile.html">
-        <img src="img/mobile.svg" alt="手機plan比較" width="480" height="270" loading="lazy">
-        <div class="b"><h3>公司手機 PLAN</h3><p>公司上台、多線共用數據點揀。</p><span class="more">睇手機計劃 →</span></div>
-      </a>
-    </div>
+    <div class="seogrid"><a class="seocard" href="index.html"><img src="img/seo-gov.svg" alt="公屋／居屋／私樓寬頻點樣揀 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>公屋／居屋／私樓寬頻點樣揀？</h3><p>公屋及居屋住戶通常可以拎到最抵嘅專屬價，例如 HGC 1000M 連 BE22 Router 每月 $99 起、2500M 連 Wi-Fi 7 Mesh 每月 $139 起，全部豁免安裝費；HKBN 指定 1000M 計劃送 2 至 3 個月月費，平均月費約 $89.8。私人屋苑價錢一般稍高少少，但選擇最多。輸入地址之後，我哋會按你嘅屋邨或屋苑核實邊啲計劃申請到。</p></div></a>
+<a class="seocard" href="village5g.html"><img src="img/seo-village.svg" alt="村屋／5G寬頻冇光纖到門點算好 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>村屋／5G 寬頻：冇光纖到門點算好？</h3><p>村屋拉光纖要睇光纖箱距離，HGC 指定村屋有 1G／2G 光纖計劃，月費 $319 起，送 Router、家居電話甚至 myTV SUPER；如果條村未覆蓋，5G 家居寬頻免拉線、即插即用，3HK 月費 $88 起，首 300GB 全速，仲有 7 日試用同無限次轉地址，最快即日開通。</p></div></a>
+<a class="seocard" href="business.html"><img src="img/seo-business.svg" alt="商業寬頻公司同店舖要預咩 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>商業寬頻：公司同店舖要預咩？</h3><p>商業寬頻同家居寬頻嘅合約條款、安裝安排同支援時段都唔同，一般會有固定 IP、服務水平協議（SLA）同專屬跟進。地址、行業同用線需求都會影響報價，所以商業計劃一律人手核實，唔會網上直接報一個價就算。</p></div></a>
+<a class="seocard" href="newhome.html"><img src="img/seo-newhome.svg" alt="新建屋苑新入伙優惠幾時申請最抵 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>新建屋苑新入伙優惠：幾時申請最抵？</h3><p>新盤入伙前 1 至 2 個月就值得開始問價，一來可以趕及入伙即裝，二來發展商同供應商通常會為新入伙戶保留專屬優惠。例如 HGC 新建屋苑新入伙 2000M 連 Wi-Fi 7 路由器，36 個月合約每月 $75、24 個月每月 $99，仲豁免安裝費同合約期內一次搬遷費。</p></div></a>
+<a class="seocard" href="mobile.html"><img src="img/seo-mobile.svg" alt="手機PLAN上台續約轉台點比較 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>手機 PLAN：上台、續約、轉台點比較？</h3><p>揀手機 Plan 最緊要睇三樣嘢：每月包幾多高速數據、限速之後點安排、有冇綁機或回贈條款。轉台前仲要留意有冇違約金同号码攜帶嘅安排。我哋會按你嘅用量同預算人手報價，唔會硬銷。</p></div></a>
+<a class="seocard" href="guide.html"><img src="img/seo-guide.svg" alt="寬頻攻略申請前一定要知嘅幾件事 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>寬頻攻略：申請前一定要知嘅幾件事</h3><p>光纖入屋同 5G 家居寬頻有咩分別？八成速度保證點樣賠？安裝費、Router 擁有權、合約期同搬遷費又點計？攻略區會逐項拆解，等你看清楚條款先決定，唔好只睇月費一個數字。</p></div></a></div>
   </div>
 </section>
 
@@ -152,7 +149,7 @@
 
   if (addr) input.value = addr;
 
-  var tb = B.initTable({
+  var tb = B.initTable({providerId:'business',defaultProv:(location.hash==='#all'?'':'business'),
     tbody: document.getElementById('tbody'),
     countEl: document.getElementById('count'),
     emptyEl: document.getElementById('empty'),
@@ -161,7 +158,9 @@
   });
 
   showAddr();
-  B.footer();
+  (function(){var tb2=B.initTable({filterBar:document.getElementById('filterBar'),resetBtn:null,providerId:'business'});})();
+document.getElementById('waDirect').addEventListener('click',function(){if(!waP)return;window.open(B.waLink(B.enquiryText(addr,waP)),'_blank','noopener');});
+B.footer();
 })();
 </script>
 </body>
