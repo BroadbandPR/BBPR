@@ -46,7 +46,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
     <a href="mailto:${site.email}">${site.email}</a>
   </div>
   <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
-  <div class="ft-col"><h4>覆蓋供應商</h4><span>HGC 環電</span><span>HKBN 香港寬頻</span><span>3HK 5G 寬頻</span><span>網上行 Netvigator</span><span>有線寬頻 i-CABLE</span></div>
+  <div class="ft-col"><h4>覆蓋供應商</h4><span>HGC 環電</span><span>HKBN 香港寬頻</span><span>網上行 Netvigator</span><span>3HK 5G 寬頻</span><span>有線寬頻 i-CABLE</span></div>
   <div class="ft-col"><h4>免責聲明</h4><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
@@ -73,28 +73,58 @@ function emptyPlanBox(label) {
   </div>`;
 }
 
-/* ---------- 可篩選計劃表 ---------- */
-function planTable(sel, opts) {
+/* ---------- 響應式計劃卡片（電腦 2 欄 / 手機 1 欄，完全唔使左右拉，帶公司 Logo） ---------- */
+function renderPlanCard(r, opts = {}) {
+  const brand = getBrand(r.provider);
+  const spec4Label = opts.spec4Label || '路由器／禮遇';
+  const spec4Val = r.router || r.ip || r.roam || '—';
+  const titleText = r.title || `${r.speed || r.data || ''} ${r.type || ''}`.trim();
+  const priceHtml = (r.price !== null && r.price !== undefined)
+    ? `<div class="pc-price">HK$${r.price}<span>／月</span></div>`
+    : `<div class="pc-price tbd">WhatsApp 查詢報價</div>`;
+  const waMsg = `你好，我想查詢此計劃報價：\n公司：${r.provider || ''}\n計劃：${titleText}\n速度：${r.speed || r.data || ''}\n月費：${r.price ? `$${r.price}/月` : '查詢最新報價'}（${r.contract || ''}）`;
+
+  return `<article class="plan-card">
+    <div class="pc-head" style="background:${brand.color}">
+      <div class="pc-co">${brand.logo}<span>${escHtml(r.provider || '')}</span></div>
+      ${r.tag ? `<span class="pc-tag">${escHtml(r.tag)}</span>` : ''}
+    </div>
+    <div class="pc-body">
+      ${r.type ? `<span class="pc-type">${escHtml(r.type)}</span>` : ''}
+      <h3 class="pc-title">${escHtml(titleText)}</h3>
+      <div class="pc-price-box">
+        ${priceHtml}
+        <small>參考月費・按地址核實</small>
+      </div>
+      <div class="pc-specs">
+        <div class="pc-spec"><span>速度／數據</span><b>${escHtml(r.speed || r.data || '—')}</b></div>
+        <div class="pc-spec"><span>合約期</span><b>${escHtml(r.contract || '—')}</b></div>
+        <div class="pc-spec"><span>安裝／預繳</span><b>${escHtml(r.install || r.admin || '—')}</b></div>
+        <div class="pc-spec"><span>${escHtml(spec4Label)}</span><b>${escHtml(spec4Val)}</b></div>
+      </div>
+      ${r.note ? `<div class="pc-note"><b>優惠／備註</b><p>${escHtml(r.note)}</p></div>` : ''}
+      <a class="pc-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 查詢此計劃</a>
+    </div>
+  </article>`;
+}
+
+function planCards(sel, opts) {
   const rows = opts.rows || [];
   if (!rows.length) {
     return emptyPlanBox(opts.emptyLabel || '相關');
   }
-  const wa = (plan) => `<a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢報價：${plan.provider || ''} ${plan.type || ''} ${plan.speed || plan.data || ''}（$${plan.price}/月，${plan.contract || ''}）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a>`;
-
-  return `<div data-table="${sel}">
-    ${opts.filters && opts.filters.length ? `<div class="filters">${opts.filters.map((f) => `<select data-fk="${f.k}" aria-label="${f.label}"><option value="">${f.label}：全部</option>${f.options.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`).join('')}</div>` : ''}
-    <div class="tb-wrap"><table><thead><tr>
-      ${opts.cols.map((c) => `<th>${c.label}</th>`).join('')}<th>查詢</th>
-    </tr></thead><tbody data-body>
-      ${rows.map((r, i) => `<tr data-i="${i}">${opts.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td>${wa(r)}</td></tr>`).join('')}
-    </tbody></table></div>
+  return `<div data-cards="${sel}">
+    ${opts.filters && opts.filters.length ? `<div class="filters">${opts.filters.map((f) => `<select data-fk="${f.k}" aria-label="${f.label}"><option value="">${f.label}：全部</option>${f.options.map((o) => `<option value="${escHtml(o)}">${escHtml(o)}</option>`).join('')}</select>`).join('')}</div>` : ''}
+    <div class="plan-grid" data-body>
+      ${rows.map((r) => renderPlanCard(r, opts)).join('')}
+    </div>
     ${opts.note ? `<div class="note">${opts.note}</div>` : ''}
   </div>`;
 }
 
-function initTables() {
-  document.querySelectorAll('[data-table]').forEach((box) => {
-    const sel = box.dataset.table;
+function initPlanCards() {
+  document.querySelectorAll('[data-cards]').forEach((box) => {
+    const sel = box.dataset.cards;
     const all = window.__DATA__ && window.__DATA__[sel];
     if (!all) return;
     const body = box.querySelector('[data-body]');
@@ -103,14 +133,14 @@ function initTables() {
       box.querySelectorAll('select[data-fk]').forEach((s) => { if (s.value) f[s.dataset.fk] = s.value; });
       const out = all.rows.filter((r) => Object.entries(f).every(([k, v]) => String(r[k]) === v));
       body.innerHTML = out.length
-        ? out.map((r) => `<tr>${all.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td><a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢報價：${r.provider || ''} ${r.type || ''} ${r.speed || r.data || ''}（$${r.price}/月，${r.contract || ''}）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a></td></tr>`).join('')
-        : `<tr><td colspan="${all.cols.length + 1}" style="text-align:center;color:#576371;padding:28px">冇符合條件嘅計劃，試下放寬篩選條件。</td></tr>`;
+        ? out.map((r) => renderPlanCard(r, all.opts || {})).join('')
+        : `<div class="empty-plan" style="grid-column:1/-1"><h3>冇符合條件嘅計劃</h3><p>試下放寬上面嘅篩選條件，或者直接 WhatsApp 專員查詢。</p></div>`;
     };
     box.querySelectorAll('select[data-fk]').forEach((s) => s.addEventListener('change', read));
   });
 }
 
-/* ---------- 按公司分類切換計劃表（適用於首頁及村屋/5G分頁） ---------- */
+/* ---------- 按公司分類切換 Tabs ---------- */
 function switchCompanyTab(compId, scrollToPlans = false) {
   document.querySelectorAll('.comp-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.comp === compId);
@@ -343,6 +373,6 @@ function renderPage(cfg) {
     + cta(cfg.cta)
     + footer()
     + waLink('WhatsApp 聯絡', 'wa-float');
-  initTables();
+  initPlanCards();
   initAddressSuggest();
 }

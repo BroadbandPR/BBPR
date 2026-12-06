@@ -16,21 +16,8 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const priceCol = { k: 'price', label: '入伙月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
-
 window.__DATA__ = {
-  ne: {
-    rows: newEstates.plans,
-    cols: [
-      { k: 'provider', label: '供應商' },
-      { k: 'speed', label: '核心速度' },
-      priceCol,
-      { k: 'contract', label: '合約期' },
-      { k: 'install', label: '安裝費' },
-      { k: 'router', label: '贈品／路由器' },
-      { k: 'note', label: '搬遷／備註' }
-    ]
-  }
+  ne: { rows: newEstates.plans, opts: { spec4Label: '贈品／路由器' } }
 };
 
 const body = () => `
@@ -43,11 +30,11 @@ const body = () => `
   </div>
 
   ${section({ alt: true, eyebrow: 'HGC 環電入伙專屬', title: '新建屋苑新入伙專屬 2000M 光纖計劃', desc: '全線豁免安裝費、送 Wi-Fi 7 路由器，合約期內更豁免搬遷費一次。',
-    children: addrBanner('新建屋苑入伙優惠') + planTable('ne', {
+    children: addrBanner('新建屋苑入伙優惠') + planCards('ne', {
       rows: newEstates.plans,
       emptyLabel: '新建屋苑入伙優惠',
+      spec4Label: '贈品／路由器',
       filters: [],
-      cols: window.__DATA__.ne.cols,
       note: `資料更新至 ${site.updatedAt}。新入伙屋苑優惠只適用於指定新落成屋苑，請經 WhatsApp 提供屋苑名稱核實資格。`
     }) })}
 

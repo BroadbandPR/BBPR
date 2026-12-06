@@ -16,22 +16,8 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const priceCol = { k: 'price', label: '月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
-
 window.__DATA__ = {
-  mob: {
-    rows: mobilePlans,
-    cols: [
-      { k: 'provider', label: '網絡商' },
-      { k: 'name', label: '計劃名稱' },
-      { k: 'data', label: '全速數據' },
-      priceCol,
-      { k: 'contract', label: '合約期' },
-      { k: 'admin', label: '行政費' },
-      { k: 'roam', label: '漫遊數據' },
-      { k: 'note', label: '備註' }
-    ]
-  }
+  mob: { rows: mobilePlans, opts: { spec4Label: '漫遊數據' } }
 };
 
 const body = () => `
@@ -44,11 +30,11 @@ const body = () => `
   </div>
 
   ${section({ alt: true, eyebrow: '手機月費表', title: '最新 5G 手機 PLAN 報價', desc: '實際優惠按新客／攜號轉台身分核實。',
-    children: addrBanner('手機PLAN') + planTable('mob', {
+    children: addrBanner('手機PLAN') + planCards('mob', {
       rows: mobilePlans,
       emptyLabel: '5G 手機 PLAN',
-      filters: [],
-      cols: window.__DATA__.mob.cols
+      spec4Label: '漫遊數據',
+      filters: []
     }) })}
 
   ${section({ eyebrow: '常見問題', title: '手機上台及轉台常見問題', children: faq(mobileFaqs) })}
