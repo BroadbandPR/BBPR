@@ -170,7 +170,8 @@
           if (want.indexOf(p.p) < 0) return;
         }
         if (cfg.seg && p.seg !== cfg.seg) return;
-        if (cfg.cat && p.cat !== cfg.cat) return;
+        if (cfg.match && !cfg.match(p)) return;
+        else if (cfg.cat && p.cat !== cfg.cat) return;
         if (state.house !== 'all') {
           var ht = (window.HOUSE_TYPES.filter(function (g) { return g.k === state.house; })[0]) || null;
           if (ht && !ht.test(p)) return;
@@ -193,6 +194,17 @@
       return out;
     }
 
+    /* 供應商選擇欄：有就自動填入，唔使每頁自己寫 */
+    var provSel = $('[data-prov]', box);
+    if (provSel && provSel.options.length <= 1) {
+      var seenP = {}, optH = '<option value="">供應商（全部）</option>';
+      PLANS.forEach(function (p) {
+        if (cfg.match && !cfg.match(p)) return;
+        if (cfg.cat && p.cat !== cfg.cat) return;
+        if (!seenP[p.p]) { seenP[p.p] = 1; var pr = provider(p.p); optH += '<option value="' + p.p + '">' + esc(pr.zh || pr.name) + '</option>'; }
+      });
+      provSel.innerHTML = optH;
+    }
     var SEG_LABEL = { gov:'公屋／居屋專屬優惠', home:'公屋／居屋／私人屋苑適用', short:'12 個月短約（不連路由器）', new:'新建屋苑新入伙專屬', village:'村屋光纖寬頻（指定村屋適用）', '5g':'5G 家居寬頻（免拉線、即插即用）' };
 
     function row(p) {

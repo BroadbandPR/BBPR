@@ -1,167 +1,36 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>商業寬頻報價比較｜辦公室店舖光纖、固定 IP、SLA｜寬頻抵價通</title>
-<meta name="description" content="辦公室、店舖、餐廳商業寬頻專用報價：光纖入屋、固定 IP、商務服務保證。按地址、行業同用線數量逐宗核實，WhatsApp 免費查詢，唔硬銷。">
-<link rel="canonical" href="https://broadbandpricerite.com/business.html">
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css">
-<script src="data.js"></script>
-<script src="estates.data.js"></script>
-<script src="core.js"></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"商業寬頻同家居寬頻有咩分別？",
-  "acceptedAnswer":{"@type":"Answer","text":"商業寬頻通常提供固定 IP、服務時段保證（SLA）、商務技術支援同上網行為管理功能，合約條款同月費計法亦同家居計劃分開，唔可以直接用家居月費比較。"}},
- {"@type":"Question","name":"小型辦公室或店舖要申請幾多 M？",
-  "acceptedAnswer":{"@type":"Answer","text":"一般 3 至 10 人辦公室用 100M 至 1000M 已足夠；涉及雲端系統、視像會議、POS 收款或多條 IP 電話線，建議用 1000M 或以上，並加固定 IP。實際要睇用線數量同用途，帶地址查詢會較準確。"}}
-]}
-</script>
-</head>
-<body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="index.html">Broadband<span>PriceRite</span></a>
-    <nav>
-      <a href="index.html">首頁</a>
-      <a href="village5g.html">村屋／5G</a><a href="3hk.html">3HK 5G</a>
-      <a href="business.html" class="on">商業寬頻</a>
-      <a href="mobile.html">手機PLAN</a>
-      <a href="guide.html">攻略</a>
-    </nav>
-  </div>
-</header>
-
-<section style="padding-bottom:0">
-  <div class="wrap">
-    <span class="pill">商業寬頻</span>
-    <h1>辦公室、店舖商業寬頻報價</h1>
-    <p class="lead">商業寬頻分開計價，條款按地址、行業同用線數量而議，唔會用一個統一價。輸入地址，我哋會就你個單位逐宗覆價。</p>
-
-    <div class="segwrap"><div class="cattabs" id="catBar"></div></div>
-
-    <div class="searchcard" style="max-width:720px">
-      <label for="addr">公司／店舖地址</label>
-      <div class="searchrow">
-        <div class="addrwrap">
-          <input id="addr" type="text" autocomplete="off" placeholder="輸入大廈或街道，例如：中環、觀塘…">
-          <ul class="addrlist" id="addrList"></ul>
-<div class="govbar"><label><input type="checkbox" id="govBox"> 用政府地址搜尋（門牌級）</label><span class="adv" id="advToggle">睇唔到？</span></div>
-        </div>
-        <button class="btn primary" id="goBtn">查報價 →</button>
-      </div>
-      <div class="fallback" id="fallback">
-        搵唔到地址？<a id="fallbackLink" href="#">直接將「」傳畀我哋查商業報價 →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="addrbar" id="addrBar" style="display:none">
-      <span>報價地址：<b id="addrText"></b></span>
-      <button class="clear" id="clearAddr">清除地址</button>
-    </div>
-
-    <div class="cards">
-      <div class="card"><h3>固定 IP</h3><p>需要架設伺服器、遙距存取系統或 IP 電話，多數要加固定 IP，報價時記得講明。</p></div>
-      <div class="card"><h3>SLA 商務保證</h3><p>商業線會列明維修時段同服務保證，同家居「盡力維修」唔同，要睇清合約條款。</p></div>
-      <div class="card"><h3>安裝時間</h3><p>大廈已有光纖設施一般較快；舊樓、村屋或新落成物業可能要另排拉線。</p></div>
-      <div class="card"><h3>家居計劃暫時未包</h3><p>以下係家居光纖參考價，只作比較；商業正式報價請撳「商業報價」直接問。</p></div>
-    </div>
-
-    <div class="filterbar" id="filterBar"><select id="fProv" data-prov><option value="">所有供應商</option><option value="3hk">3HK 5G 家居寬頻</option><option value="hgcv">HGC 村屋光纖</option></select><select id="fSpeed" data-speed><option value="">選擇上網速度</option><option value="s2">1000M（村屋光纖）</option><option value="s3">2000–2500M</option><option value="s5">5G 免拉線</option></select><select id="fContract" data-contract><option value="">所有合約期</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月或以上</option></select><input id="fQ" data-q type="search" placeholder="搜尋計劃關鍵字，例如 Mesh、Wi-Fi 7"><button class="btn" id="fReset" type="button">重置</button></div><div class="tablebox" style="margin-top:16px">
-      <div class="count" id="count"></div>
-      <div class="tscroll">
-        <table>
-          <thead><tr>
-            <th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>聯絡</th>
-          </tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <div class="empty" id="empty" style="display:none">暫時冇符合條件嘅計劃。</div>
-    </div>
-  </div>
-</section>
-
-<section class="seosec">
-  <div class="wrap">
-    <span class="pill">相關</span>
-    <h2>睇完商業寬頻，仲可以睇</h2>
-    <div class="seogrid"><a class="seocard" href="index.html"><img src="img/seo-gov.svg" alt="公屋／居屋／私樓寬頻點樣揀 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>公屋／居屋／私樓寬頻點樣揀？</h3><p>公屋及居屋住戶通常可以拎到最抵嘅專屬價，例如 HGC 1000M 連 BE22 Router 每月 $99 起、2500M 連 Wi-Fi 7 Mesh 每月 $139 起，全部豁免安裝費；HKBN 指定 1000M 計劃送 2 至 3 個月月費，平均月費約 $89.8。私人屋苑價錢一般稍高少少，但選擇最多。輸入地址之後，我哋會按你嘅屋邨或屋苑核實邊啲計劃申請到。</p></div></a>
-<a class="seocard" href="village5g.html"><img src="img/seo-village.svg" alt="村屋／5G寬頻冇光纖到門點算好 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>村屋／5G 寬頻：冇光纖到門點算好？</h3><p>村屋拉光纖要睇光纖箱距離，HGC 指定村屋有 1G／2G 光纖計劃，月費 $319 起，送 Router、家居電話甚至 myTV SUPER；如果條村未覆蓋，5G 家居寬頻免拉線、即插即用，3HK 月費 $88 起，首 300GB 全速，仲有 7 日試用同無限次轉地址，最快即日開通。</p></div></a>
-<a class="seocard" href="business.html"><img src="img/seo-business.svg" alt="商業寬頻公司同店舖要預咩 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>商業寬頻：公司同店舖要預咩？</h3><p>商業寬頻同家居寬頻嘅合約條款、安裝安排同支援時段都唔同，一般會有固定 IP、服務水平協議（SLA）同專屬跟進。地址、行業同用線需求都會影響報價，所以商業計劃一律人手核實，唔會網上直接報一個價就算。</p></div></a>
-<a class="seocard" href="newhome.html"><img src="img/seo-newhome.svg" alt="新建屋苑新入伙優惠幾時申請最抵 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>新建屋苑新入伙優惠：幾時申請最抵？</h3><p>新盤入伙前 1 至 2 個月就值得開始問價，一來可以趕及入伙即裝，二來發展商同供應商通常會為新入伙戶保留專屬優惠。例如 HGC 新建屋苑新入伙 2000M 連 Wi-Fi 7 路由器，36 個月合約每月 $75、24 個月每月 $99，仲豁免安裝費同合約期內一次搬遷費。</p></div></a>
-<a class="seocard" href="mobile.html"><img src="img/seo-mobile.svg" alt="手機PLAN上台續約轉台點比較 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>手機 PLAN：上台、續約、轉台點比較？</h3><p>揀手機 Plan 最緊要睇三樣嘢：每月包幾多高速數據、限速之後點安排、有冇綁機或回贈條款。轉台前仲要留意有冇違約金同号码攜帶嘅安排。我哋會按你嘅用量同預算人手報價，唔會硬銷。</p></div></a>
-<a class="seocard" href="guide.html"><img src="img/seo-guide.svg" alt="寬頻攻略申請前一定要知嘅幾件事 寬頻優惠比較" width="480" height="270" loading="lazy"><div><h3>寬頻攻略：申請前一定要知嘅幾件事</h3><p>光纖入屋同 5G 家居寬頻有咩分別？八成速度保證點樣賠？安裝費、Router 擁有權、合約期同搬遷費又點計？攻略區會逐項拆解，等你看清楚條款先決定，唔好只睇月費一個數字。</p></div></a></div>
-  </div>
-</section>
-
-<div id="footer"></div>
-
-<script>
-(function () {
-  var B = window.BPR;
-  var input = document.getElementById('addr');
-  var list  = document.getElementById('addrList');
-  var fb    = document.getElementById('fallback');
-  var fbl   = document.getElementById('fallbackLink');
-  var addr  = B.getAddr();
-
-  B.categoryBar(document.getElementById('catBar'), 'business');
-
-  function showAddr() {
-    var bar = document.getElementById('addrBar');
-    if (addr) { bar.style.display = 'flex'; document.getElementById('addrText').textContent = addr; }
-    else bar.style.display = 'none';
-  }
-  function setAddr(v) { addr = v; B.setAddr(v); showAddr(); tb.redraw(); }
-
-  document.getElementById('clearAddr').addEventListener('click', function () { input.value = ''; setAddr(''); });
-  B.initAddr(input, list, function (val) { setAddr(val); });
-
-  input.addEventListener('input', function () {
-    var q = input.value.trim();
-    if (q.length >= 2) {
-      fbl.textContent = '直接將「' + q + '」傳畀我哋查商業報價 →';
-      fbl.href = B.waLink(B.addrOnlyText(q, '商業寬頻'));
-      fb.classList.add('show');
-    } else fb.classList.remove('show');
-  });
-
-  function go() {
-    var q = input.value.trim();
-    if (q && q.length >= 2) setAddr(q);
-    var a = document.createElement('a');
-    a.href = B.waLink(B.addrOnlyText(addr, '商業寬頻'));
-    a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  }
-  document.getElementById('goBtn').addEventListener('click', go);
-  input.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter' && !list.classList.contains('open')) { ev.preventDefault(); go(); }
-  });
-
-  if (addr) input.value = addr;
-
-  var tb = B.initTable({providerId:'business',defaultProv:(location.hash==='#all'?'':'business'),
-    tbody: document.getElementById('tbody'),
-    countEl: document.getElementById('count'),
-    emptyEl: document.getElementById('empty'),
-    showProvider: true,
-    addr: function () { return addr; }
-  });
-
-  showAddr();
-  (function(){var tb2=B.initTable({filterBar:document.getElementById('filterBar'),resetBtn:null,providerId:'business'});})();
-document.getElementById('waDirect').addEventListener('click',function(){if(!waP)return;window.open(B.waLink(B.enquiryText(addr,waP)),'_blank','noopener');});
-B.footer();
-})();
-</script>
-</body>
-</html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商業寬頻報價 2026｜公司、店舖、劏舖光纖及固定 IP｜BroadbandPriceRite</title>
+<meta name="description" content="商業寬頻同家居寬頻嘅合約、固定 IP、服務水平協議（SLA）同安裝安排都唔同。輸入地址同需求，我哋人手核實再報價，唔使留電話。">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
+<body class="pg-provider">
+<header class="nav"><div class="wrap nav-in">
+<a class="logo" href="index.html">Broadband<b>PriceRite</b></a>
+<nav id="navlinks"><a href="index.html">首頁</a><a href="village5g.html">村屋 / 5G</a><a href="3hk.html"__ON3HK__>3HK 5G</a><a href="business.html" class="on">商業寬頻</a><a href="mobile.html">手機PLAN</a><a href="guide.html">攻略</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>商業寬頻計劃資料整理中</h1>
+<p class="sub">商業寬頻同家居寬頻嘅合約、固定 IP、服務水平協議（SLA）同安裝安排都唔同。輸入地址同需求，我哋人手核實再報價，唔使留電話。</p>
+<div class="searchcard"><label for="pgAddr">屋苑或地址（可選）</label>
+<div class="row"><div class="field">
+<input id="pgAddr" type="search" placeholder="輸入地址，例如太古、第一城">
+<ul id="addrList" class="sug" hidden></ul>
+<label class="govchk"><input id="govChk" type="checkbox">用政府地址搜尋（門牌級）</label>
+</div><button id="goWa" class="btn primary" type="button">WhatsApp 聯絡 →</button></div>
+<p class="hint">計劃內容整理中，可以直接輸入地址撳「WhatsApp 聯絡」，我哋人手問價。</p></div>
+</div></section>
+<section class="wrap faq"><h2>常見問題</h2>
+<details><summary>幾時有計劃表？</summary><p>計劃資料收到後會即刻更新呢一頁，同時保留地址核實同 WhatsApp 查詢。</p></details>
+<details><summary>而家想問價點算？</summary><p>撳上面「WhatsApp 聯絡」，輸入地址同用量需求，我哋人手為你問價。</p></details>
+</section></main>
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script><script src="estates.data.js"></script><script src="core.js?v=20"></script>
+<script>(function(){var B=window.BPR;if(!B)return;
+var input=document.getElementById('pgAddr'),list=document.getElementById('addrList'),cur='';
+B.initAddr(input,list,function(v){cur=v||input.value.trim();},{onResults:function(){}});
+input.addEventListener('input',function(){setTimeout(function(){if(!list.hidden&&input.value.trim()&&!list.querySelector('li[data-free]')){var li=document.createElement('li');li.dataset.free='1';li.className='free';li.textContent='搵唔到「'+input.value.trim()+'」？直接輸入呢個地址';li.addEventListener('click',function(e){e.stopPropagation();cur=input.value.trim();list.hidden=true;});list.appendChild(li);}},150);});
+document.getElementById('goWa').addEventListener('click',function(){if(input.value.trim())cur=input.value.trim();list.hidden=true;window.open(B.waLink(B.addrOnlyText(cur,'商業寬頻')),'_blank','noopener');});
+B.footer(document.getElementById('foot'));})();</script>
+</body></html>
