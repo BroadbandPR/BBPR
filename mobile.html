@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>香港 5G 手機 PLAN 比較 2026｜上台及攜號轉台月費優惠 | BroadbandPriceRite</title>
-<meta name="description" content="一次過比較 CMHK、3HK、csl、SmarTone 及香港寬頻流動通訊 5G 手機上台及攜號轉台月費計劃，豁免行政費優惠一覽。">
+<meta name="description" content="一次過比較香港各大流動網絡商 5G 手機上台及攜號轉台月費計劃，WhatsApp 免費查詢最新優惠。">
 <link rel="canonical" href="https://broadbandpricerite.com/mobile.html">
 <link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +16,7 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const priceCol = { k: 'price', label: '月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
 
 window.__DATA__ = {
   mob: {
@@ -39,19 +39,16 @@ const body = () => `
     <div class="container">
       <div class="hero-kicker">5G 上台・攜號轉台・豁免行政費</div>
       <h1>香港 5G 手機 PLAN <em>月費比較</em></h1>
-      <p class="lead">並排比較全港主要流動網絡商 5G 本地及大灣區月費計劃。無論係新號碼上台定攜號轉台，幫你搵出最抵用每 GB 月費。</p>
+      <p class="lead">並排比較全港主要流動網絡商 5G 本地及大灣區月費計劃。無論係新號碼上台定攜號轉台，幫你搵出最抵用月費。</p>
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: '手機月費表', title: '最新 5G 手機 PLAN 參考報價', desc: '可按網絡商及數據用量篩選。實際優惠按新客／攜號轉台身分核實。',
+  ${section({ alt: true, eyebrow: '手機月費表', title: '最新 5G 手機 PLAN 報價', desc: '實際優惠按新客／攜號轉台身分核實。',
     children: addrBanner('手機PLAN') + planTable('mob', {
       rows: mobilePlans,
-      filters: [
-        { k: 'provider', label: '網絡商', options: [...new Set(mobilePlans.map((p) => p.provider))] },
-        { k: 'data', label: '數據量', options: [...new Set(mobilePlans.map((p) => p.data))] }
-      ],
-      cols: window.__DATA__.mob.cols,
-      note: `資料更新至 ${site.updatedAt}。以上月費僅供參考，轉台及學生／長者優惠隨時更新，請以 WhatsApp 查詢為準。`
+      emptyLabel: '5G 手機 PLAN',
+      filters: [],
+      cols: window.__DATA__.mob.cols
     }) })}
 
   ${section({ eyebrow: '常見問題', title: '手機上台及轉台常見問題', children: faq(mobileFaqs) })}
@@ -60,7 +57,7 @@ const body = () => `
 renderPage({
   current: 'mobile.html',
   title: '香港 5G 手機 PLAN 比較 2026｜上台及攜號轉台月費優惠 | BroadbandPriceRite',
-  desc: '一次過比較 CMHK、3HK、csl、SmarTone 及香港寬頻流動通訊 5G 手機上台及攜號轉台月費計劃，豁免行政費優惠一覽。',
+  desc: '一次過比較香港各大流動網絡商 5G 手機上台及攜號轉台月費計劃，WhatsApp 免費查詢最新優惠。',
   canonical: 'https://broadbandpricerite.com/mobile.html',
   body,
   cta: { title: '手機合約就快到期想攜號轉台？', desc: 'WhatsApp 講低你而家用緊邊間台同每月大概用幾多 GB，免費報最抵轉台價。' }

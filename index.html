@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>香港寬頻報價比較 2026｜公屋居屋私樓、村屋5G、商業寬頻及手機PLAN | BroadbandPriceRite</title>
-<meta name="description" content="一次過比較香港寬頻 HKBN、HGC 環電、網上行 Netvigator、有線寬頻及 5G 家居寬頻最新報價。支援公屋、居屋、私樓、村屋、商業寬頻及手機上台格價。">
+<meta name="description" content="一次過比較 HGC 環電、香港寬頻 HKBN、3HK 5G、網上行 Netvigator 及有線寬頻最新報價。支援公屋、居屋、私樓、村屋 5G、商業寬頻及手機上台格價。">
 <meta property="og:title" content="香港寬頻報價比較 2026｜BroadbandPriceRite">
-<meta property="og:description" content="兩步選類型再睇計劃，整合全港家居寬頻、村屋 5G、商業寬頻、新建屋苑優惠及手機 PLAN。">
+<meta property="og:description" content="兩步選類型再睇計劃，按公司分類比較全港家居寬頻、村屋 5G、商業寬頻、新建屋苑優惠及手機 PLAN。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://broadbandpricerite.com/">
 <link rel="icon" type="image/png" href="logo-icon.png">
@@ -20,59 +20,81 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const cheapest = homePlans.reduce((a, b) => (b.price < a.price ? b : a));
+const allHomePlans = [...companyPlans.hgc.plans, ...companyPlans.hkbn.plans];
+const cheapest = allHomePlans.reduce((a, b) => (b.price < a.price ? b : a));
 
 const homeFaqs = [
-  { q: '香港家居寬頻最平幾多錢一個月？', a: `截至 ${site.updatedAt} 參考價，1000M 光纖寬頻月費最低約 HK$${cheapest.price} 起。實際報價會因應公屋、居屋、私樓及大廈覆蓋而不同，建議 WhatsApp 提供地址核實。` },
-  { q: '公屋、居屋同私樓寬頻報價係咪唔同？', a: '視乎供應商。部分供應商設有公居屋專屬優惠價，而私樓大廈亦會有不同推廣回贈。頁內列出嘅係參考價，最終以按地址核實為準。' },
-  { q: '1000M 同 2500M 應該點揀？', a: '一般 1–3 人家庭睇片同視像會議，1000M 已經好夠用；如果屋企有 4 部以上裝置同時串流、打機或成日上載大檔案，就值得考慮 2500M。' },
-  { q: '住村屋或者唐樓冇光纖點算？', a: '可以揀「村屋/5G寬頻」，插電即用唔使拉線，搬屋亦可以成部機帶走。你可以撳上面「村屋/5G寬頻」睇詳細計劃。' }
+  { q: '香港家居寬頻最平幾多錢一個月？', a: `現時 HGC 環電公居屋 1000M 光纖入屋月費低至 HK$${cheapest.price}（36 個月免安裝費）；香港寬頻 HKBN 1000M 送月費後平均月費亦低至 $89.8。實際報價以按地址核實為準。` },
+  { q: '公屋、居屋同私樓寬頻報價係咪唔同？', a: '視乎供應商及計劃。例如 HGC 及 HKBN 均設有公居屋專屬優惠及私樓優惠，安裝費同路由器禮遇各有不同。最終以按地址核實為準。' },
+  { q: '1000M、2000M 同 2500M 應該點揀？', a: '一般 1–3 人家庭睇片同視像會議，1000M 已經好夠用；如果屋企有 4 部以上裝置同時串流、打機或想配最新 Wi-Fi 7 Mesh 路由器，就值得考慮 2000M 或 2500M。' },
+  { q: '住村屋或者唐樓冇光纖點算？', a: '可以揀「村屋/5G寬頻」，3HK 5G 家居寬頻低至 $88／月免拉線插電即用，仲有 7 日試用保障；如村屋已有光纖，亦可比較 HKBN 及 HGC 村屋光纖計劃。' }
 ];
 
-const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const priceCol = { k: 'price', label: '月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const homeCols = [
+  { k: 'type', label: '適用類型' },
+  { k: 'speed', label: '速度' },
+  priceCol,
+  { k: 'contract', label: '合約期' },
+  { k: 'install', label: '安裝費' },
+  { k: 'router', label: '路由器／贈品' },
+  { k: 'note', label: '備註' }
+];
 
-window.__DATA__ = {
-  home: {
-    rows: homePlans,
-    cols: [
-      { k: 'provider', label: '供應商' },
-      { k: 'speed', label: '速度' },
-      priceCol,
-      { k: 'contract', label: '合約期' },
-      { k: 'install', label: '安裝費' },
-      { k: 'router', label: '路由器' },
-      { k: 'note', label: '備註' }
-    ]
-  }
-};
+window.__DATA__ = {};
+Object.entries(companyPlans).forEach(([id, info]) => {
+  window.__DATA__[`comp_${id}`] = {
+    rows: info.plans,
+    cols: homeCols,
+  };
+});
+
+const companyEntries = Object.entries(companyPlans);
+
+const plansByCompanyHtml = () => `
+  <div class="comp-tabs" role="tablist" aria-label="按公司分類查看計劃">
+    ${companyEntries.map(([id, info], idx) => `
+      <button type="button" class="comp-tab ${idx === 0 ? 'active' : ''}" data-comp="${id}" onclick="switchCompanyTab('${id}')">
+        <span>${info.name}</span>
+        <span class="comp-count">${info.plans.length ? `${info.plans.length} 個計劃` : '更新中'}</span>
+      </button>
+    `).join('')}
+  </div>
+  ${companyEntries.map(([id, info], idx) => `
+    <div class="comp-panel ${idx === 0 ? 'active' : ''}" data-comp="${id}">
+      ${planTable(`comp_${id}`, {
+        rows: info.plans,
+        emptyLabel: info.name,
+        filters: info.plans.length ? [
+          { k: 'type', label: '適用類型', options: [...new Set(info.plans.map((p) => p.type))] },
+          { k: 'speed', label: '速度', options: [...new Set(info.plans.map((p) => p.speed))] },
+          { k: 'contract', label: '合約期', options: [...new Set(info.plans.map((p) => p.contract))] }
+        ] : [],
+        cols: homeCols,
+        note: info.note
+      })}
+    </div>
+  `).join('')}
+`;
 
 const body = () => `
   <div class="hero">
     <div class="container">
       <div class="hero-kicker">兩步：選類型 → 睇計劃</div>
       <h1>全港屋苑家居寬頻格價<br>新裝／轉台<em>一頁比較優惠</em></h1>
-      <p class="lead">專人一對一比較香港寬頻 HKBN、網上行 Netvigator、HGC 環電及各大 5G 網絡商最新計劃。免費查詢覆蓋，不硬銷，啱先決定。</p>
+      <p class="lead">專人一對一比較 HGC 環電、香港寬頻 HKBN、3HK 5G 及各大網絡商最新計劃。免費查詢覆蓋，不硬銷，啱先決定。</p>
       ${searchBox()}
       <div class="stats">
         <div class="stat"><b>4 大服務類別</b><span>家居／5G／商業／手機</span></div>
-        <div class="stat"><b>HK$${cheapest.price} 起</b><span>1000M 參考最低月費</span></div>
+        <div class="stat"><b>HK$${cheapest.price} 起</b><span>1000M 光纖月費</span></div>
         <div class="stat"><b>全港屋苑覆蓋</b><span>公屋、居屋、私樓及村屋</span></div>
         <div class="stat"><b>免費查詢</b><span>直接 WhatsApp 核實</span></div>
       </div>
     </div>
   </div>
 
-  ${section({ id: 'plans', alt: true, eyebrow: '家居寬頻計劃', title: '最新家居寬頻計劃報價表', desc: '可按速度、供應商及合約期篩選。以下月費為參考價，最終以按地址核實之最新優惠為準。',
-    children: planTable('home', {
-      rows: homePlans,
-      filters: [
-        { k: 'speed', label: '速度', options: [...new Set(homePlans.map((p) => p.speed))] },
-        { k: 'provider', label: '供應商', options: [...new Set(homePlans.map((p) => p.provider))] },
-        { k: 'contract', label: '合約期', options: [...new Set(homePlans.map((p) => p.contract))] }
-      ],
-      cols: window.__DATA__.home.cols,
-      note: `資料更新至 ${site.updatedAt}。所有價錢僅供初步參考，最新價目將持續更新；同一屋苑不同座數報價或有差異，請以 WhatsApp 核實地址後之報價為準。`
-    }) })}
+  ${section({ id: 'plans', alt: true, eyebrow: '按公司分類', title: '最新家居寬頻計劃報價表', desc: '請選擇電訊公司查看最新計劃，並可按適用類型、速度及合約期篩選。',
+    children: plansByCompanyHtml() })}
 
   ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
     children: `<div class="grid g3">${seoCategories.map((c) => `
@@ -88,18 +110,18 @@ const body = () => `
         </div>
       </article>`).join('')}</div>` })}
 
-  ${section({ alt: true, eyebrow: '供應商概覽', title: '香港主要固網寬頻供應商', desc: '每間公司嘅覆蓋範圍同合約彈性各有特色，點擊即可直接篩選該供應商計劃。',
+  ${section({ alt: true, eyebrow: '供應商概覽', title: '香港主要固網寬頻供應商', desc: '點擊即可直接切換查看該電訊公司嘅最新計劃。',
     children: `<div class="grid g4">${providers.map((p) => `
       <div class="card tone-${p.tone}">
         ${p.highlight ? `<span class="tag">${p.highlight}</span>` : ''}
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
-        <div class="price">$${p.from}<small>／月起（${p.speed}）</small></div>
+        ${p.from ? `<div class="price">$${p.from}<small>／月起（${p.speed}）</small></div>` : `<div class="price tbd">最新報價更新中</div>`}
         <div class="meta">
           <div><span>合約期</span><b>${p.contract}</b></div>
           <div><span>安裝費</span><b>${p.install}</b></div>
         </div>
-        <button type="button" class="more" onclick="filterHomeProvider('${p.filterName}')">篩選 ${p.short} 計劃 →</button>
+        <button type="button" class="more" onclick="switchCompanyTab('${p.id}', true)">查看 ${p.short} 計劃 →</button>
       </div>`).join('')}</div>` })}
 
   ${section({ eyebrow: '常見問題', title: '關於家居寬頻報價，你可能想知', children: faq(homeFaqs) })}
@@ -108,7 +130,7 @@ const body = () => `
 renderPage({
   current: 'index.html',
   title: '香港寬頻報價比較 2026｜公屋居屋私樓、村屋5G、商業寬頻及手機PLAN | BroadbandPriceRite',
-  desc: '一次過比較香港寬頻 HKBN、HGC 環電、網上行 Netvigator、有線寬頻及 5G 家居寬頻最新報價。支援公屋、居屋、私樓、村屋、商業寬頻及手機上台格價。',
+  desc: '一次過比較 HGC 環電、香港寬頻 HKBN、3HK 5G、網上行 Netvigator 及有線寬頻最新報價。支援公屋、居屋、私樓、村屋 5G、商業寬頻及手機上台格價。',
   canonical: 'https://broadbandpricerite.com/',
   body,
   cta: {}

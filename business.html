@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>商業寬頻報價比較 2026｜寫字樓、商舖、工廈光纖專線 | BroadbandPriceRite</title>
-<meta name="description" content="比較 HGC、HKBN 企業及 HKT 商業光纖寬頻報價：100M 至 5000M、固定 IP、SLA 保障。寫字樓、地舖及工廈免費格價。">
+<meta name="description" content="比較香港商業光纖寬頻報價：固定 IP、對稱頻寬及 SLA 保障。寫字樓、地舖及工廈免費格價。">
 <link rel="canonical" href="https://broadbandpricerite.com/business.html">
 <link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +16,7 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const priceCol = { k: 'price', label: '參考月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const priceCol = { k: 'price', label: '月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
 
 window.__DATA__ = {
   biz: {
@@ -38,19 +38,16 @@ const body = () => `
     <div class="container">
       <div class="hero-kicker">寫字樓・商舖・工廈・網店</div>
       <h1>香港商業寬頻<em>企業報價比較</em></h1>
-      <p class="lead">整合 HGC 環電、HKBN 企業及 HKT 商業光纖計劃。無論係餐廳 POS、中小企辦公室定大型團隊，一次過比較月費、固定 IP 及安裝期。</p>
+      <p class="lead">整合香港主要電訊商企業光纖計劃。無論係餐廳 POS、中小企辦公室定大型團隊，一次過比較月費、固定 IP 及安裝期。</p>
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: '商業計劃', title: '商業光纖寬頻參考報價表', desc: '可按供應商及頻寬篩選。商業大廈及街舖報價因拉線環境而異，請提供商業地址核實。',
+  ${section({ alt: true, eyebrow: '商業計劃', title: '商業光纖寬頻最新報價', desc: '商業大廈及街舖報價因拉線環境而異，請提供商業地址核實。',
     children: addrBanner('商業寬頻') + planTable('biz', {
       rows: business.plans,
-      filters: [
-        { k: 'provider', label: '供應商', options: [...new Set(business.plans.map((p) => p.provider))] },
-        { k: 'speed', label: '速度', options: [...new Set(business.plans.map((p) => p.speed))] }
-      ],
-      cols: window.__DATA__.biz.cols,
-      note: `資料更新至 ${site.updatedAt}。以上為參考月費，商業寬頻可安排開立公司發票及加配固定 IP（Static IP）或 5G 後備線。`
+      emptyLabel: '商業寬頻',
+      filters: [],
+      cols: window.__DATA__.biz.cols
     }) })}
 
   ${section({ eyebrow: '企業揀線貼士', title: '申請商業寬頻前必睇 4 件事',
@@ -65,7 +62,7 @@ const body = () => `
 renderPage({
   current: 'business.html',
   title: '商業寬頻報價比較 2026｜寫字樓、商舖、工廈光纖專線 | BroadbandPriceRite',
-  desc: '比較 HGC、HKBN 企業及 HKT 商業光纖寬頻報價：100M 至 5000M、固定 IP、SLA 保障。寫字樓、地舖及工廈免費格價。',
+  desc: '比較香港商業光纖寬頻報價：固定 IP、對稱頻寬及 SLA 保障。寫字樓、地舖及工廈免費格價。',
   canonical: 'https://broadbandpricerite.com/business.html',
   body,
   cta: { title: '需要公司正式書面報價單？', desc: 'WhatsApp 提供商業地址及人數需求，免費比較多台商業寬頻方案。' }

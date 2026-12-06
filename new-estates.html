@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新建屋苑入伙寬頻優惠 2026｜新居屋、新盤私樓早鳥報價 | BroadbandPriceRite</title>
-<meta name="description" content="全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。提早查詢大廈光纖鋪設進度，收樓即上網，鎖定豁免安裝費及路由器禮遇。">
+<meta name="description" content="全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。HGC 環電新入伙 2000M 光纖月費低至 $75 並送 Wi-Fi 7 路由器。">
 <link rel="canonical" href="https://broadbandpricerite.com/new-estates.html">
 <link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -16,19 +16,19 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
-const priceCol = { k: 'price', label: '入伙參考價', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
+const priceCol = { k: 'price', label: '入伙月費', render: (r) => `$${r.price}<small>／月</small>`, tag: true };
 
 window.__DATA__ = {
   ne: {
     rows: newEstates.plans,
     cols: [
       { k: 'provider', label: '供應商' },
-      { k: 'speed', label: '速度' },
+      { k: 'speed', label: '核心速度' },
       priceCol,
       { k: 'contract', label: '合約期' },
       { k: 'install', label: '安裝費' },
-      { k: 'router', label: '路由器' },
-      { k: 'note', label: '備註' }
+      { k: 'router', label: '贈品／路由器' },
+      { k: 'note', label: '搬遷／備註' }
     ]
   }
 };
@@ -38,12 +38,21 @@ const body = () => `
     <div class="container">
       <div class="hero-kicker">收樓必睇・提早預約拉線</div>
       <h1>新建屋苑<em>入伙寬頻優惠</em></h1>
-      <p class="lead">新落成私樓、新居屋及公屋入伙初期，各大電訊商往往設有「新樓限定價」及免安裝費優惠。提早登記可安排收樓日同步裝線，唔使搬入去先等上網。</p>
+      <p class="lead">新落成私樓、新居屋及公屋入伙初期，各大電訊商均設有「新樓專屬價」及免安裝費禮遇。提早登記可安排收樓日同步裝線，唔使搬入去先等上網。</p>
     </div>
   </div>
 
+  ${section({ alt: true, eyebrow: 'HGC 環電入伙專屬', title: '新建屋苑新入伙專屬 2000M 光纖計劃', desc: '全線豁免安裝費、送 Wi-Fi 7 路由器，合約期內更豁免搬遷費一次。',
+    children: addrBanner('新建屋苑入伙優惠') + planTable('ne', {
+      rows: newEstates.plans,
+      emptyLabel: '新建屋苑入伙優惠',
+      filters: [],
+      cols: window.__DATA__.ne.cols,
+      note: `資料更新至 ${site.updatedAt}。新入伙屋苑優惠只適用於指定新落成屋苑，請經 WhatsApp 提供屋苑名稱核實資格。`
+    }) })}
+
   ${section({ eyebrow: '熱門新入伙區域', title: '重點新盤及屋苑覆蓋進度', desc: '如果你嘅新屋苑未列出，直接 WhatsApp 屋苑名稱即可免費幫你查最新拉線進度。',
-    children: addrBanner('新建屋苑入伙優惠') + `<div class="grid g2">${newEstates.featured.map((e) => `
+    children: `<div class="grid g2">${newEstates.featured.map((e) => `
       <div class="card tone-green">
         <span class="tag">${e.district}・${e.type}</span>
         <h3>${e.name}</h3>
@@ -53,20 +62,12 @@ const body = () => `
         </div>
         <a class="more" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢「${e.name}」新建屋苑入伙寬頻優惠。`)}" target="_blank" rel="noopener">WhatsApp 查此區入伙優惠 →</a>
       </div>`).join('')}</div>` })}
-
-  ${section({ alt: true, eyebrow: '入伙計劃', title: '新入伙屋苑寬頻參考計劃', desc: '不同新盤及居屋設有專屬推廣碼，請以提供屋苑名稱後核實之報價為準。',
-    children: planTable('ne', {
-      rows: newEstates.plans,
-      filters: [],
-      cols: window.__DATA__.ne.cols,
-      note: `資料更新至 ${site.updatedAt}。新入伙屋苑優惠名額及免費路由器禮遇通常有限期，建議於收樓前 2–4 星期先鎖定報價。`
-    }) })}
 `;
 
 renderPage({
   current: 'new-estates.html',
   title: '新建屋苑入伙寬頻優惠 2026｜新居屋、新盤私樓早鳥報價 | BroadbandPriceRite',
-  desc: '全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。提早查詢大廈光纖鋪設進度，收樓即上網。',
+  desc: '全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。HGC 環電新入伙 2000M 光纖低至 $75 並送 Wi-Fi 7 路由器。',
   canonical: 'https://broadbandpricerite.com/new-estates.html',
   body,
   cta: { title: '準備收樓？提早鎖定新屋苑入伙優惠', desc: 'WhatsApp 講低你嘅新屋苑名同預計入伙月份，免費核實各台覆蓋同早鳥價。' }

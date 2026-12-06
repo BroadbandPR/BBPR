@@ -46,7 +46,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
     <a href="mailto:${site.email}">${site.email}</a>
   </div>
   <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
-  <div class="ft-col"><h4>覆蓋供應商</h4><span>HKBN 香港寬頻</span><span>HGC 環電</span><span>網上行 Netvigator</span><span>有線寬頻 i-CABLE</span><span>SmarTone / 3HK / CMHK / csl</span></div>
+  <div class="ft-col"><h4>覆蓋供應商</h4><span>HGC 環電</span><span>HKBN 香港寬頻</span><span>3HK 5G 寬頻</span><span>網上行 Netvigator</span><span>有線寬頻 i-CABLE</span></div>
   <div class="ft-col"><h4>免責聲明</h4><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
@@ -64,10 +64,22 @@ const cta = (o = {}) => `<div class="cta"><div class="container">
 
 const faq = (items) => `<div>${items.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>`;
 
+/* ---------- 空狀態卡片 ---------- */
+function emptyPlanBox(label) {
+  return `<div class="empty-plan">
+    <h3>${escHtml(label)}最新報價整理中</h3>
+    <p>我哋正更新最新月費及回贈詳情。你可以直接 WhatsApp 聯絡專員，即時免費核實你嘅地址覆蓋同最新報價。</p>
+    ${waLink(`WhatsApp 查詢${label}最新報價`, 'btn-wa', `你好，我想查詢「${label}」最新計劃同報價。`)}
+  </div>`;
+}
+
 /* ---------- 可篩選計劃表 ---------- */
 function planTable(sel, opts) {
-  const rows = opts.rows;
-  const wa = (plan) => `<a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢計劃報價：${plan.provider || ''} ${plan.speed || plan.data || ''}（$${plan.price}/月）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a>`;
+  const rows = opts.rows || [];
+  if (!rows.length) {
+    return emptyPlanBox(opts.emptyLabel || '相關');
+  }
+  const wa = (plan) => `<a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢報價：${plan.provider || ''} ${plan.type || ''} ${plan.speed || plan.data || ''}（$${plan.price}/月，${plan.contract || ''}）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a>`;
 
   return `<div data-table="${sel}">
     ${opts.filters && opts.filters.length ? `<div class="filters">${opts.filters.map((f) => `<select data-fk="${f.k}" aria-label="${f.label}"><option value="">${f.label}：全部</option>${f.options.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`).join('')}</div>` : ''}
@@ -91,24 +103,28 @@ function initTables() {
       box.querySelectorAll('select[data-fk]').forEach((s) => { if (s.value) f[s.dataset.fk] = s.value; });
       const out = all.rows.filter((r) => Object.entries(f).every(([k, v]) => String(r[k]) === v));
       body.innerHTML = out.length
-        ? out.map((r) => `<tr>${all.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td><a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢計劃報價：${r.provider || ''} ${r.speed || r.data || ''}（$${r.price}/月）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a></td></tr>`).join('')
+        ? out.map((r) => `<tr>${all.cols.map((c) => `<td class="${c.k === 'price' ? 'p' : ''}">${c.render ? c.render(r) : (r[c.k] ?? '—')}${c.tag && r.tag ? `<span class="badge">${r.tag}</span>` : ''}</td>`).join('')}<td><a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`你好，我想查詢報價：${r.provider || ''} ${r.type || ''} ${r.speed || r.data || ''}（$${r.price}/月，${r.contract || ''}）`)}" target="_blank" rel="noopener">WhatsApp 查詢</a></td></tr>`).join('')
         : `<tr><td colspan="${all.cols.length + 1}" style="text-align:center;color:#576371;padding:28px">冇符合條件嘅計劃，試下放寬篩選條件。</td></tr>`;
     };
     box.querySelectorAll('select[data-fk]').forEach((s) => s.addEventListener('change', read));
   });
 }
 
-function filterHomeProvider(providerName) {
-  const plansEl = document.getElementById('plans');
-  if (plansEl) plansEl.scrollIntoView({ behavior: 'smooth' });
-  const sel = document.querySelector('[data-table="home"] select[data-fk="provider"]');
-  if (sel) {
-    sel.value = providerName;
-    sel.dispatchEvent(new Event('change'));
+/* ---------- 按公司分類切換計劃表（適用於首頁及村屋/5G分頁） ---------- */
+function switchCompanyTab(compId, scrollToPlans = false) {
+  document.querySelectorAll('.comp-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.comp === compId);
+  });
+  document.querySelectorAll('.comp-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.dataset.comp === compId);
+  });
+  if (scrollToPlans) {
+    const el = document.getElementById('plans');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   }
 }
 
-/* ---------- 首頁兩步搜尋框（4 個選項 + 地址聯想 + 睇計劃 / WhatsApp 聯絡） ---------- */
+/* ---------- 首頁兩步搜尋框 ---------- */
 let activeServiceId = 'home';
 
 const searchBox = () => {

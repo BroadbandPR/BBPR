@@ -128,7 +128,7 @@ nav.main a.on { color: var(--navy); background: #EBF2FC; }
 .stat b { display: block; font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -.3px; }
 .stat span { font-size: 13px; color: #B4C8E8; }
 
-/* ---------- Search Box (4 選項 + 地址聯想 + 雙按鈕) ---------- */
+/* ---------- Search Box ---------- */
 .search-box {
   background: #fff;
   border-radius: 20px;
@@ -300,6 +300,60 @@ nav.main a.on { color: var(--navy); background: #EBF2FC; }
 }
 .btn-wa-action:hover { background: var(--green-d); transform: translateY(-1px); }
 
+/* ---------- 按公司分類 Tabs ---------- */
+.comp-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.comp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--grey);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .16s ease;
+}
+.comp-tab:hover { border-color: var(--navy); color: var(--navy); }
+.comp-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(11, 42, 91, 0.2);
+}
+.comp-count {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--navy);
+}
+.comp-tab.active .comp-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.comp-panel { display: none; }
+.comp-panel.active { display: block; }
+
+.empty-plan {
+  background: #fff;
+  border: 1.5px dashed #CBD5E1;
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+}
+.empty-plan h3 { font-size: 20px; color: var(--navy-dark); margin-bottom: 8px; }
+.empty-plan p { color: var(--grey); font-size: 15px; max-width: 520px; margin: 0 auto 20px; }
+
 /* ---------- Address Banner on Subpages ---------- */
 .addr-banner {
   background: #EBF5FF;
@@ -376,8 +430,9 @@ section.alt { background: var(--bg); }
 }
 .card h3 { font-size: 18.5px; margin: 10px 0 8px; color: var(--navy-dark); font-weight: 800; }
 .card p { color: var(--grey); font-size: 14.5px; margin: 0 0 16px; flex: 1; }
-.price { font-size: 32px; font-weight: 800; color: var(--navy); letter-spacing: -.5px; }
+.price { font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -.5px; }
 .price small { font-size: 13.5px; font-weight: 600; color: var(--grey); margin-left: 2px; }
+.price.tbd { font-size: 20px; color: var(--grey); font-weight: 700; }
 .meta {
   border-top: 1px dashed var(--line);
   margin-top: 14px;
@@ -406,7 +461,7 @@ section.alt { background: var(--bg); }
 .more:hover { color: var(--green-d); gap: 7px; }
 .stepno { font-size: 32px; font-weight: 800; color: var(--green); letter-spacing: -.5px; line-height: 1; margin-bottom: 6px; }
 
-/* ---------- SEO 圖文卡片（參考圖風格） ---------- */
+/* ---------- SEO 圖文卡片 ---------- */
 .seo-card {
   background: #fff;
   border: 1px solid var(--line);
@@ -456,27 +511,9 @@ section.alt { background: var(--bg); }
   flex-direction: column;
   flex: 1;
 }
-.seo-body h3 {
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--navy-dark);
-  margin: 0 0 10px;
-}
-.seo-body p {
-  font-size: 14.5px;
-  color: var(--grey);
-  margin: 0 0 16px;
-  line-height: 1.7;
-  flex: 1;
-}
-.seo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--sky-d);
-  font-weight: 800;
-  font-size: 14.5px;
-}
+.seo-body h3 { font-size: 19px; font-weight: 800; color: var(--navy-dark); margin: 0 0 10px; }
+.seo-body p { font-size: 14.5px; color: var(--grey); margin: 0 0 16px; line-height: 1.7; flex: 1; }
+.seo-link { display: inline-flex; align-items: center; gap: 5px; color: var(--sky-d); font-weight: 800; font-size: 14.5px; }
 .seo-link:hover { color: var(--green-d); gap: 8px; }
 
 /* ---------- 攻略文章卡 ---------- */
@@ -515,7 +552,7 @@ section.alt { background: var(--bg); }
   background: #fff;
   box-shadow: var(--shadow-sm);
 }
-table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14.5px; }
+table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 14.5px; }
 th {
   background: var(--navy);
   color: #fff;
@@ -528,9 +565,8 @@ th {
 td { padding: 15px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.5; }
 tbody tr { transition: background .15s; }
 tbody tr:hover { background: #F5F9FF; }
-td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
-tbody td:first-child { font-weight: 700; color: var(--navy-dark); }
+tbody td:first-child { font-weight: 700; color: var(--navy-dark); white-space: nowrap; }
 td.p { font-weight: 800; color: var(--navy); font-size: 18px; white-space: nowrap; }
 td.p small { font-weight: 500; color: var(--grey); font-size: 12.5px; }
 .badge {
@@ -637,7 +673,6 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
   line-height: 1.8;
 }
 
-/* 頁尾深色背景用白色 Logo */
 .footer-logo .logo-name b { color: #fff; }
 .footer-logo .logo-name .g { color: #4ADE80; }
 .footer-logo .logo-sub { color: #A9BCE0; }
