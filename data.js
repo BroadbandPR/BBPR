@@ -283,8 +283,11 @@ const seoCategories = [
     badge: '村屋／免拉線',
     title: '村屋／5G 家居寬頻',
     desc: '住村屋、唐樓或者舊樓冇光纖入屋？3HK 5G 家居寬頻低至 $88／月免拉線插電即用，另有網上行、HKBN 及 HGC 村屋 1000M／2000M／2500M 光纖入屋方案。',
-    img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
-    alt: '香港村屋光纖及 5G 家居寬頻方案',
+    splitImg: [
+      { src: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80', label: '村屋光纖', alt: '香港村屋寬頻' },
+      { src: 'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80', label: '5G Router', alt: '5G 家居寬頻路由器' }
+    ],
+    alt: '香港村屋光纖及 5G Router 家居寬頻方案',
     cta: '查看村屋／5G 寬頻計劃 →',
     href: '5g-village.html',
   },
@@ -300,9 +303,9 @@ const seoCategories = [
   {
     badge: '新盤限定',
     title: '新建屋苑入伙寬頻優惠',
-    desc: '新落成私樓、新居屋及公屋入伙，各大電訊商均會推出限時「新樓專享價」及免安裝費禮遇。現時 HGC 新入伙 2000M 光纖低至 $75／月並送 Wi-Fi 7 路由器。',
-    img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80',
-    alt: '香港新建屋苑及新入伙公居屋私樓寬頻優惠',
+    desc: '新落成公屋、居屋、簡約公屋及私樓入伙（包括裕興苑、雋東邨、啟盈苑、錦柏苑、麗玥苑等），各大電訊商均推出「新樓專享價」。HGC 新入伙 2000M 光纖低至 $75／月送 Wi-Fi 7 路由器。',
+    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+    alt: '香港新建公屋居屋起樓及新入伙屋苑寬頻優惠',
     cta: '查看新建屋苑入伙優惠 →',
     href: 'new-estates.html',
   },
@@ -328,6 +331,22 @@ const seoCategories = [
 
 // ---------- 新建屋苑入伙優惠 ----------
 const newEstates = {
+  estatesList: [
+    '裕興苑',
+    '雋東邨',
+    '啟盈苑',
+    '啟德世運道簡約公屋',
+    '錦柏苑',
+    '宏緻苑',
+    '盛緻苑',
+    '滿田邨',
+    '鴻鵠台',
+    '古雋邨',
+    '鳳凰嶺邨',
+    '馬鞍山恆光街簡約公屋',
+    '駱啟都會（樂啟樓／樂真樓／樂啟軒）',
+    '長沙灣麗玥苑',
+  ],
   featured: [
     { name: '啟德新發展區屋苑', district: '九龍東', type: '私樓／新居屋', offer: '多台已鋪設 2000M／2500M 光纖，享新樓豁免安裝費及路由器優惠', status: '接受預約' },
     { name: '日出康城最新期數', district: '將軍澳', type: '私人屋苑', offer: '入伙專享月費折扣，最快 3–5 個工作天完成光纖拉線', status: '熱烈登記' },

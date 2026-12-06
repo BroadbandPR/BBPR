@@ -144,8 +144,13 @@ const body = () => `
   ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
     children: `<div class="grid g3">${seoCategories.map((c) => `
       <article class="seo-card">
-        <div class="seo-img-wrap">
-          <img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="this.style.display='none'">
+        <div class="seo-img-wrap ${c.splitImg ? 'is-split' : ''}">
+          ${c.splitImg ? `
+            <div class="seo-split">
+              <div class="seo-split-half"><img src="${c.splitImg[0].src}" alt="${c.splitImg[0].alt}" loading="lazy"><span>${c.splitImg[0].label}</span></div>
+              <div class="seo-split-half"><img src="${c.splitImg[1].src}" alt="${c.splitImg[1].alt}" loading="lazy"><span>${c.splitImg[1].label}</span></div>
+            </div>
+          ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="this.style.display='none'">`}
           <span class="seo-badge">${c.badge}</span>
         </div>
         <div class="seo-body">
