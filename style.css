@@ -95,7 +95,7 @@ footer a{color:#8fc3ff}
 .seosec{background:#f6f8fb;padding-top:34px;padding-bottom:34px}
 .seogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .seocard{border:1px solid #e1e7ef;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:#16243c;display:flex;flex-direction:column}
-.seocard img{width:100%;height:auto;display:block}
+.seocard img{width:100%;height:auto;min-height:120px;aspect-ratio:16/9;object-fit:cover;background:#0f5fa8;display:block}
 .seocard .b{padding:12px 14px 14px}
 .seocard h3{margin:0 0 6px;font-size:16px}
 .seocard p{margin:0 0 8px;font-size:14px;color:#4a566b;line-height:1.55}
