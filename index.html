@@ -21,7 +21,11 @@
 <script src="app.js"></script>
 <script>
 const allHomePlans = Object.values(companyPlans).flatMap((c) => c.plans);
-const cheapest = allHomePlans.reduce((a, b) => (b.price < a.price ? b : a));
+const cheapest = allHomePlans.reduce((a, b) => {
+  const pa = a.avgPrice ?? a.price;
+  const pb = b.avgPrice ?? b.price;
+  return pb < pa ? b : a;
+});
 
 const homeFaqs = [
   { q: '香港家居寬頻最平幾多錢一個月？', a: `現時 HGC 環電公居屋 1000M 光纖月費低至 HK$${cheapest.price}（36 個月免安裝費）；香港寬頻 HKBN 指定屋苑 1000M 送月費後平均 $89.8；網上行 1000M 連 Wi-Fi 7 路由器 $108 起。` },
@@ -59,7 +63,7 @@ const plansByCompanyHtml = () => `
       spec4Label: '路由器／禮遇',
       filters: [
         { k: 'provider', label: '電訊公司', options: [...new Set(allHomePlans.map((p) => p.provider))] },
-        { k: 'type', label: '適用類型', options: [...new Set(allHomePlans.map((p) => p.type))] },
+        { k: 'types', label: '適用類型', options: HOME_TYPE_OPTIONS },
         { k: 'speed', label: '速度', options: [...new Set(allHomePlans.map((p) => p.speed))] },
         { k: 'contract', label: '合約期', options: [...new Set(allHomePlans.map((p) => p.contract))] }
       ],
@@ -74,7 +78,7 @@ const plansByCompanyHtml = () => `
         emptyLabel: info.name,
         spec4Label: '路由器／禮遇',
         filters: info.plans.length ? [
-          { k: 'type', label: '適用類型', options: [...new Set(info.plans.map((p) => p.type))] },
+          { k: 'types', label: '適用類型', options: HOME_TYPE_OPTIONS },
           { k: 'speed', label: '速度', options: [...new Set(info.plans.map((p) => p.speed))] },
           { k: 'contract', label: '合約期', options: [...new Set(info.plans.map((p) => p.contract))] }
         ] : [],
@@ -100,7 +104,7 @@ const body = () => `
     </div>
   </div>
 
-  ${section({ id: 'plans', alt: true, eyebrow: '按公司分類／全部比較', title: '最新家居寬頻計劃一覽', desc: '可選擇「所有計劃」一次過格價，或按電訊公司分類瀏覽。手機版直向卡片排版，無需左右拉動。',
+  ${section({ id: 'plans', alt: true, eyebrow: '按公司分類／全部比較', title: '最新家居寬頻計劃一覽', desc: '可選擇「所有計劃」一次過格價，或按電訊公司及 4 大屋苑類型快速篩選。',
     children: plansByCompanyHtml() })}
 
   ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',

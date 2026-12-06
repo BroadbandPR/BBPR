@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>香港寬頻格價及轉台攻略文章｜避伏指南、速度實測與搬屋教學 | BroadbandPriceRite</title>
-<meta name="description" content="香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇及村屋 5G 寬頻實用攻略文章。">
+<meta name="description" content="香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇、村屋 5G 寬頻及新建屋苑入伙實用攻略文章。">
 <link rel="canonical" href="https://broadbandpricerite.com/guides.html">
 <link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -16,28 +16,74 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
+function openArticle(id) {
+  const art = guideArticles.find((a) => a.id === id);
+  const box = document.getElementById('guidesContainer');
+  if (!art || !box) return;
+  window.location.hash = id;
+
+  box.innerHTML = `
+    <article class="article-reader">
+      <button type="button" class="btn-back" onclick="showArticleList()">← 返回攻略文章列表</button>
+      <div class="guide-row-meta">
+        <span class="badge">${escHtml(art.tag)}</span>
+        <span>發佈日期：${escHtml(art.date)}</span>
+        <span>${escHtml(art.readTime)}</span>
+      </div>
+      <h2 class="reader-title">${escHtml(art.title)}</h2>
+      <p class="reader-intro">${escHtml(art.intro)}</p>
+      ${art.sections.map((s) => `
+        <div class="reader-sec">
+          <h3>${escHtml(s.heading)}</h3>
+          <p>${escHtml(s.body)}</p>
+          ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+        </div>
+      `).join('')}
+      <div class="reader-footer">
+        <button type="button" class="btn-back" style="margin:0" onclick="showArticleList()">← 睇其他攻略文章</button>
+        ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', `你好，我睇完攻略《${art.title}》，想查詢寬頻報價。`)}
+      </div>
+    </article>
+  `;
+  const sec = document.getElementById('guidesSec');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+}
+
+function showArticleList() {
+  const box = document.getElementById('guidesContainer');
+  if (!box) return;
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+  box.innerHTML = `
+    <div class="guide-list">
+      ${guideArticles.map((a) => `
+        <button type="button" class="guide-row" onclick="openArticle('${a.id}')">
+          <div class="guide-row-main">
+            <div class="guide-row-meta">
+              <span class="badge">${escHtml(a.tag)}</span>
+              <span>${escHtml(a.date)}</span>
+            </div>
+            <div class="guide-row-title">${escHtml(a.title)}</div>
+          </div>
+          <span class="guide-row-arrow">閱讀全文 →</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
 const body = () => `
   <div class="hero sub-hero">
     <div class="container">
       <div class="hero-kicker">寬頻百科・慳錢避伏</div>
       <h1>香港寬頻<em>格價及轉台攻略文章</em></h1>
-      <p class="lead">整合香港人申請寬頻、合約續約、搬屋轉台及揀選路由器最常遇到嘅問題，用最貼地嘅角度幫你慳錢避伏。</p>
+      <p class="lead">點擊以下文章主題即可閱讀完整攻略，涵蓋格價貼士、網速實測、村屋 5G、無痛轉台及新樓裝修拉線指南。</p>
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: '精選指南', title: '最新寬頻實用攻略', desc: '持續更新香港固網及 5G 寬頻市場資訊與貼士。',
-    children: `<div class="grid g2">${guideArticles.map((a) => `
-      <article class="article-card">
-        <div class="article-meta">
-          <span class="badge">${a.tag}</span>
-          <span>更新：${a.date}</span>
-        </div>
-        <h3>${a.title}</h3>
-        <p>${a.summary}</p>
-        <ul class="article-points">
-          ${a.points.map((pt) => `<li>${pt}</li>`).join('')}
-        </ul>
-      </article>`).join('')}</div>` })}
+  ${section({ id: 'guidesSec', alt: true, eyebrow: '文章列表', title: '精選寬頻實用攻略', desc: '點擊任意文章標題閱讀詳細內容。',
+    children: `<div id="guidesContainer"></div>` })}
 `;
 
 renderPage({
@@ -46,6 +92,14 @@ renderPage({
   desc: '香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇及村屋 5G 寬頻實用攻略文章。',
   canonical: 'https://broadbandpricerite.com/guides.html',
   body,
+  afterRender: () => {
+    const hash = (window.location.hash || '').replace('#', '');
+    if (hash && guideArticles.some((a) => a.id === hash)) {
+      openArticle(hash);
+    } else {
+      showArticleList();
+    }
+  },
   cta: { title: '睇完攻略仲未決定到揀邊間？', desc: '直接 WhatsApp 講低你屋苑、現有合約到期日同預算，專人幫你度身格價。' }
 });
 </script>

@@ -73,16 +73,35 @@ function emptyPlanBox(label) {
   </div>`;
 }
 
-/* ---------- 響應式計劃卡片（電腦 2 欄 / 手機 1 欄，完全唔使左右拉，帶公司 Logo） ---------- */
+/* ---------- 響應式計劃卡片（支援平均月費放大＋原價縮細） ---------- */
 function renderPlanCard(r, opts = {}) {
   const brand = getBrand(r.provider);
   const spec4Label = opts.spec4Label || '路由器／禮遇';
   const spec4Val = r.router || r.ip || r.roam || '—';
   const titleText = r.title || `${r.speed || r.data || ''} ${r.type || ''}`.trim();
-  const priceHtml = (r.price !== null && r.price !== undefined)
-    ? `<div class="pc-price">HK$${r.price}<span>／月</span></div>`
-    : `<div class="pc-price tbd">WhatsApp 查詢報價</div>`;
-  const waMsg = `你好，我想查詢此計劃報價：\n公司：${r.provider || ''}\n計劃：${titleText}\n速度：${r.speed || r.data || ''}\n月費：${r.price ? `$${r.price}/月` : '查詢最新報價'}（${r.contract || ''}）`;
+
+  let priceBoxHtml = '';
+  if (r.avgPrice !== null && r.avgPrice !== undefined) {
+    priceBoxHtml = `
+      <div class="pc-price pc-price-avg"><em class="avg-tag">平均</em>HK$${r.avgPrice}<span>／月</span></div>
+      <div class="pc-orig">${escHtml(r.origLabel || `原價 HK$${r.price}／月`)}</div>
+    `;
+  } else if (r.price !== null && r.price !== undefined) {
+    priceBoxHtml = `
+      <div class="pc-price">HK$${r.price}<span>／月</span></div>
+      <small>參考月費・按地址核實</small>
+    `;
+  } else {
+    priceBoxHtml = `
+      <div class="pc-price tbd">WhatsApp 查詢報價</div>
+      <small>按實際地址提供最新優惠</small>
+    `;
+  }
+
+  const priceTextForWa = r.avgPrice
+    ? `平均 $${r.avgPrice}/月（原價 $${r.price}/月）`
+    : (r.price ? `$${r.price}/月` : '查詢最新報價');
+  const waMsg = `你好，我想查詢此計劃報價：\n公司：${r.provider || ''}\n計劃：${titleText}\n速度：${r.speed || r.data || ''}\n月費：${priceTextForWa}（${r.contract || ''}）`;
 
   return `<article class="plan-card">
     <div class="pc-head" style="background:${brand.color}">
@@ -93,8 +112,7 @@ function renderPlanCard(r, opts = {}) {
       ${r.type ? `<span class="pc-type">${escHtml(r.type)}</span>` : ''}
       <h3 class="pc-title">${escHtml(titleText)}</h3>
       <div class="pc-price-box">
-        ${priceHtml}
-        <small>參考月費・按地址核實</small>
+        ${priceBoxHtml}
       </div>
       <div class="pc-specs">
         <div class="pc-spec"><span>速度／數據</span><b>${escHtml(r.speed || r.data || '—')}</b></div>
@@ -131,7 +149,13 @@ function initPlanCards() {
     const read = () => {
       const f = {};
       box.querySelectorAll('select[data-fk]').forEach((s) => { if (s.value) f[s.dataset.fk] = s.value; });
-      const out = all.rows.filter((r) => Object.entries(f).every(([k, v]) => String(r[k]) === v));
+      const out = all.rows.filter((r) =>
+        Object.entries(f).every(([k, v]) => {
+          const val = r[k];
+          if (Array.isArray(val)) return val.includes(v);
+          return String(val) === v;
+        })
+      );
       body.innerHTML = out.length
         ? out.map((r) => renderPlanCard(r, all.opts || {})).join('')
         : `<div class="empty-plan" style="grid-column:1/-1"><h3>冇符合條件嘅計劃</h3><p>試下放寬上面嘅篩選條件，或者直接 WhatsApp 專員查詢。</p></div>`;
@@ -375,4 +399,5 @@ function renderPage(cfg) {
     + waLink('WhatsApp 聯絡', 'wa-float');
   initPlanCards();
   initAddressSuggest();
+  if (typeof cfg.afterRender === 'function') cfg.afterRender();
 }
