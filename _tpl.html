@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__T__</title>
+<meta name="description" content="__D__">
+<link rel="canonical" href="https://broadbandpricerite.com/__P__.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="estates.data.js"></script>
+<script src="core.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <a class="logo" href="index.html" style="font-weight:800;font-size:20px;color:#14304f;text-decoration:none">Broadband<span style="color:#1a8cff">PriceRite</span></a>
+    <nav style="display:flex;gap:12px;flex-wrap:wrap;font-size:14px">
+      <a href="index.html">首頁</a>
+      <a href="village5g.html">村屋／5G</a>
+      <a href="business.html">商業寬頻</a>
+      <a href="mobile.html">手機PLAN</a>
+      <a href="guide.html">攻略</a>
+    </nav>
+  </div>
+</header>
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <span class="pill">__PILL__</span>
+    <h1>__H1__</h1>
+    <p class="lead">以下係供應商公開推廣資料整理嘅參考計劃，未經供應商書面確認。揀好地址，WhatsApp 會自動帶埋地址同計劃名，我哋覆你實際報價同有冇覆蓋。</p>
+    <div class="cattabs" id="catBar"></div>
+    <div class="searchcard" style="max-width:720px">
+      <label for="homeAddr">屋苑或地址（可選）</label>
+      <div class="searchrow">
+        <div class="addrwrap">
+          <input id="homeAddr" type="text" autocomplete="off" placeholder="輸入屋苑名稱，例如太古、第一城、美孚…">
+          <ul class="addrlist" id="addrList"></ul>
+        </div>
+        <button class="btn primary" id="remember">記住地址</button>
+      </div>
+      <div class="fallback" id="fallback">搵唔到地址？<a id="fallbackLink" href="#">直接將呢個地址傳畀我哋查 →</a></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="addrbar" id="addrBar" style="display:none">
+      <span>報價地址：<b id="addrText"></b></span>
+      <button class="clear" id="clearAddr">清除地址</button>
+    </div>
+    <div class="tablebox">
+      <div class="count" id="count"></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>查詢</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">暫時冇符合條件嘅計劃。可以直接 WhatsApp 查詢。</div>
+    </div>
+    <p class="lead" style="margin-top:18px">__NOTE__</p>
+  </div>
+</section>
+<div id="footer"></div>
+<script>
+(function () {
+  var B = window.BPR;
+  var input = document.getElementById('homeAddr'), list = document.getElementById('addrList');
+  var fb = document.getElementById('fallback'), fbl = document.getElementById('fallbackLink');
+  var addr = B.getAddr();
+  B.categoryBar(document.getElementById('catBar'), '__CAT__');
+  function showAddr(){var bar=document.getElementById('addrBar');if(addr){bar.style.display='flex';document.getElementById('addrText').textContent=addr;}else bar.style.display='none';}
+  function setAddr(v){addr=v;B.setAddr(v);showAddr();tb.redraw();}
+  document.getElementById('clearAddr').addEventListener('click',function(){input.value='';setAddr('');});
+  document.getElementById('remember').addEventListener('click',function(){var q=input.value.trim();if(q.length>=2)setAddr(q);});
+  B.initAddr(input,list,setAddr);
+  input.addEventListener('input',function(){var q=input.value.trim();if(q.length>=2){fbl.textContent='直接將「'+q+'」傳畀我哋查報價 →';fbl.href=B.waLink(B.addrOnlyText(q,'__TOPIC__'));fb.classList.add('show');}else fb.classList.remove('show');});
+  if(addr){input.value=addr;showAddr();}
+  var tb = B.initTable({tbody:document.getElementById('tbody'),countEl:document.getElementById('count'),emptyEl:document.getElementById('empty'),providerId:'__PID__',showProvider:__SHOWP__,groupBySeg:__GROUPS__,addr:function(){return addr;}});
+  B.footer();
+})();
+</script>
+</body>
+</html>
+EOF
+cd /data/workspace/v12 && rm -f hkbn.html icable.html netvigator.html && python3 - <<'EOF'
+tpl=open('_tpl.html',encoding='utf8').read()
+def page(pill,h1,t,d,cat,topic,pid,showp,groups,note,out):
+    s=(tpl.replace('__PILL__',pill).replace('__H1__',h1).replace('__T__',t).replace('__D__',d)
+        .replace('__CAT__',cat).replace('__TOPIC__',topic).replace('__PID__',pid)
+        .replace('__SHOWP__',showp).replace('__GROUPS__',groups).replace('__NOTE__',note))
+    open(out,'w',encoding='utf8').write(s.replace('__P__',out[:-5]))
+hgc_note='HGC 計劃分四組：公屋／居屋專屬優惠、公屋／居屋／私樓通用、12 個月短約（不連 Router）、新建屋苑新入伙專屬。免安裝費原價 $680；2000M 私樓安裝費 $180；AX55 Pro 要每月加 $10。'
+page('HGC 環電','HGC 環電寬頻計劃及月費',
+ 'HGC 環電寬頻計劃及月費｜寬頻抵價通',
+ 'HGC 環電家居寬頻計劃月費一覽：1000M 由 $75、2000M 由 $119、2500M Wi-Fi 7 由 $139，公屋居屋免安裝費，另有 12 個月短約。帶地址 WhatsApp 核實覆蓋。',
+ 'home','家居寬頻','hgc','false','true',hgc_note,'hgc.html')
+for pid,name,zh in [('hkbn','HKBN','香港寬頻'),('netvigator','Netvigator','網上行'),('icable','i-CABLE','有線寬頻')]:
+    page('%s 計劃整理中' % name, '%s 寬頻計劃整理中' % name,
+     '%s 寬頻計劃及月費｜寬頻抵價通' % name,
+     '%s（%s）計劃資料整理中，稍後更新；你可以先帶地址 WhatsApp 查詢最新報價同覆蓋。' % (name,zh),
+     'home','家居寬頻',pid,'true','false',
+     '呢幾間供應商嘅計劃資料仲未整理好，會盡快更新。你可以直接 WhatsApp 俾地址，我哋人手查覆蓋同報價。',
+     pid+'.html')
+EOF
+rm -f _tpl.html; node /tmp/t.js 2>&1 | tail -8

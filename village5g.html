@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>村屋／5G 寬頻比較｜新界村屋覆蓋查詢、免拉線安裝｜寬頻抵價通</title>
+<meta name="description" content="新界村屋、獨立屋冇光纖到門點算？5G 家居寬頻唔使等拉線，幾日內裝好。輸入地址查 5G 覆蓋強度同月費，WhatsApp 人手核實，唔硬銷。">
+<link rel="canonical" href="https://broadbandpricerite.com/village5g.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="estates.data.js"></script>
+<script src="core.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"村屋可以申请光纤宽带吗？",
+  "acceptedAnswer":{"@type":"Answer","text":"可以，但要看村屋位置同附近有没有光纤线路。部分新界村屋需要另外排期拉线，工程时间较长、费用亦较高；如急住要用，5G 家居宽带通常几天内就可以开通。"}},
+ {"@type":"Question","name":"5G 家居寬頻網速夠唔夠用？",
+  "acceptedAnswer":{"@type":"Answer","text":"一般睇片、視像會議、網上學習都夠。實際速度受地址嘅 5G 訊號強度、天氣同同時使用人數影響，所以申請前一定要先查你個地址嘅覆蓋。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Broadband<span>PriceRite</span></a>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="village5g.html" class="on">村屋／5G</a>
+      <a href="business.html">商業寬頻</a>
+      <a href="mobile.html">手機PLAN</a>
+      <a href="guide.html">攻略</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <span class="pill">村屋／5G 寬頻</span>
+    <h1>村屋、獨立屋寬頻：先查覆蓋，再決定拉線定 5G</h1>
+    <p class="lead">新界村屋多數冇光纖到門，拉線要排期。5G 家居寬頻用接收器提供全屋上網，唔使等工程。<b>村屋同 5G 計劃報價按地址逐宗核實</b>，以下為家居光纖參考價，方便你比較。</p>
+
+    <div class="segwrap"><div class="cattabs" id="catBar"></div></div>
+
+    <div class="searchcard" style="max-width:720px">
+      <label for="addr">你嘅村屋／大廈／街道地址</label>
+      <div class="searchrow">
+        <div class="addrwrap">
+          <input id="addr" type="text" autocomplete="off" placeholder="例如：錦田、屏山、西貢…">
+          <ul class="addrlist" id="addrList"></ul>
+        </div>
+        <button class="btn primary" id="goBtn">查覆蓋 →</button>
+      </div>
+      <div class="hint">打村名、街道名或附近屋苑都得。標「✓ 政府核實」嘅建議嚟自政府地址搜尋服務。</div>
+      <div class="fallback" id="fallback">
+        搜尋框彈唔到？<a id="fallbackLink" href="#">直接將「」傳畀我哋查報價 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="addrbar" id="addrBar" style="display:none">
+      <span>查詢地址：<b id="addrText"></b></span>
+      <button class="clear" id="clearAddr">清除地址</button>
+    </div>
+
+    <div class="tablebox">
+      <div class="count" id="count"></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr>
+            <th>計劃</th><th>速度</th><th>參考月費</th><th>合約期</th><th>內容</th><th>查詢</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">暫時冇符合條件嘅計劃。</div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>村屋申請前要知三件事：</b>① 有冇光纖到門、要唔要拉線，決定左安裝時間同費用；
+      ② 5G 方案要睇地址嘅訊號強度，建議先試機再簽約；③ 獨立屋面積大，多數要加 Mesh 先全屋覆蓋。
+      以上三點，撳 WhatsApp 帶地址俾我哋，一次過覆你。
+    </div>
+  </div>
+</section>
+
+<section class="seosec">
+  <div class="wrap">
+    <span class="pill">相關</span>
+    <h2>睇完村屋／5G，仲可以睇</h2>
+    <div class="seogrid">
+      <a class="seocard" href="index.html">
+        <img src="img/public.svg" alt="公屋居屋私樓寬頻比較" width="480" height="270" loading="lazy">
+        <div class="b"><h3>公屋居屋私樓寬頻</h3><p>1000M 由 $75 起，公屋居屋免安裝費。</p><span class="more">睇家居計劃 →</span></div>
+      </a>
+      <a class="seocard" href="guide.html">
+        <img src="img/guide.svg" alt="寬頻攻略文章" width="480" height="270" loading="lazy">
+        <div class="b"><h3>攻略：村屋裝寬頻注意事項</h3><p>拉線、試機、Mesh 點揀，逐項寫清楚。</p><span class="more">睇攻略 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script>
+(function () {
+  var B = window.BPR;
+  var input = document.getElementById('addr');
+  var list  = document.getElementById('addrList');
+  var fb    = document.getElementById('fallback');
+  var fbl   = document.getElementById('fallbackLink');
+  var addr  = B.getAddr();
+
+  B.categoryBar(document.getElementById('catBar'), 'village');
+
+  function showAddr() {
+    var bar = document.getElementById('addrBar');
+    if (addr) { bar.style.display = 'flex'; document.getElementById('addrText').textContent = addr; }
+    else bar.style.display = 'none';
+  }
+  function setAddr(v) { addr = v; B.setAddr(v); showAddr(); tb.redraw(); }
+
+  document.getElementById('clearAddr').addEventListener('click', function () { input.value = ''; setAddr(''); });
+  B.initAddr(input, list, function (val) { setAddr(val); });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    if (q.length >= 2) {
+      fbl.textContent = '直接將「' + q + '」傳畀我哋查報價 →';
+      fbl.href = B.waLink(B.addrOnlyText(q, '村屋／5G 寬頻'));
+      fb.classList.add('show');
+    } else fb.classList.remove('show');
+  });
+
+  function go() {
+    var q = input.value.trim();
+    if (q && q.length >= 2) setAddr(q);
+    var a = document.createElement('a');
+    a.href = B.waLink(B.addrOnlyText(addr, '村屋／5G 寬頻'));
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+  document.getElementById('goBtn').addEventListener('click', go);
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && !list.classList.contains('open')) { ev.preventDefault(); go(); }
+  });
+
+  if (addr) input.value = addr;
+
+  var tb = B.initTable({
+    tbody: document.getElementById('tbody'),
+    countEl: document.getElementById('count'),
+    emptyEl: document.getElementById('empty'),
+    showProvider: true,
+    groupBySeg: true,
+    addr: function () { return addr; }
+  });
+
+  showAddr();
+  B.footer();
+})();
+</script>
+</body>
+</html>

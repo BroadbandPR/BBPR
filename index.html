@@ -3,13 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>寬頻抵價通 BroadbandPriceRite｜香港家居寬頻計劃比較、地址查覆蓋</title>
-<meta name="description" content="HKBN、HGC、Netvigator、i-CABLE 家居寬頻計劃月費、速度、合約期一覽。輸入地址即時搵最抵計劃，WhatsApp 查詢有冇覆蓋。">
+<title>家居寬頻計劃比較 2026｜公屋居屋私樓最抵月費｜寬頻抵價通</title>
+<meta name="description" content="HGC 環電家居寬頻月費一覽：1000M 低至 $75、2000M 低至 $119，公屋居屋免安裝費。輸入地址即時搵最抵計劃，WhatsApp 人手核實覆蓋，唔硬銷。">
+<link rel="canonical" href="https://broadbandpricerite.com/index.html">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 <script src="data.js"></script>
 <script src="estates.data.js"></script>
 <script src="core.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"公屋同居屋申請寬頻有冇特別優惠？",
+  "@answerCount":1,"acceptedAnswer":{"@type":"Answer","text":"有。公屋及居屋住戶可享 HGC 公居屋專屬優惠，1000M 光纖月費由 $99 起，豁免原價 $680 安裝費，可選單一 Router 或雙 Router Mesh 組合，亦可加 $10 加配家居電話。"}},
+ {"@type":"Question","name":"申請寬頻要幾耐先裝到？",
+  "acceptedAnswer":{"@type":"Answer","text":"私人屋苑如大廈已有光纖設施，一般 3 至 7 個工作天；村屋或新建屋苑需另排拉線及開通，時間較長，必須以供應商就地址核實為準。"}},
+ {"@type":"Question","name":"轉台會唔會斷網？",
+  "acceptedAnswer":{"@type":"Answer","text":"一般安排新線開通後才終止舊合約，可做到無縫轉台；如仍在舊合約期內，可能涉及提早終止費用，建議先帶地址查詢核實。"}},
+ {"@type":"Question","name":"村屋冇光纖入屋可以點算？",
+  "acceptedAnswer":{"@type":"Answer","text":"可考慮村屋 5G 家居寬頻，以 5G 接收器提供家居上網，毋須等光纖拉線，適合獨立屋、村屋及臨時住处。"}}
+]}
+</script>
 </head>
 <body>
 
@@ -18,31 +31,35 @@
     <a class="logo" href="index.html">Broadband<span>PriceRite</span></a>
     <nav>
       <a href="index.html" class="on">首頁</a>
-      <a href="hkbn.html">HKBN</a>
-      <a href="hgc.html">HGC</a>
-      <a href="netvigator.html">Netvigator</a>
-      <a href="icable.html">i-CABLE</a>
+      <a href="village5g.html">村屋／5G</a>
+      <a href="business.html">商業寬頻</a>
+      <a href="mobile.html">手機PLAN</a>
+      <a href="guide.html">攻略</a>
     </nav>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
-    <h1>輸入地址，即時搵最抵嘅寬頻計劃</h1>
-    <p class="sub">比較 HKBN、HGC、Netvigator、i-CABLE 嘅月費、速度同合約期。有冇覆蓋由我哋人手為你核實，唔使留電話，唔會收推銷冷 calls。</p>
+    <h1>輸入地址，即時搵最抵嘅家居寬頻</h1>
+    <p class="sub">公屋、居屋、私人屋苑光纖入屋計劃月費一覽。有冇覆蓋由我哋人手為你核實，唔使留電話，唔會收推銷冷 calls。</p>
+
+    <div class="segwrap">
+      <div class="cattabs" id="catBar"></div>
+    </div>
 
     <div class="searchcard">
-      <label for="homeAddr">你嘅屋苑／大廈／街道地址</label>
+      <label for="homeAddr">屋苑或地址（可選）</label>
       <div class="searchrow">
         <div class="addrwrap">
-          <input id="homeAddr" type="text" autocomplete="off" placeholder="例如：沙田第一城、美孚新邨、彌敦道…">
+          <input id="homeAddr" type="text" autocomplete="off" placeholder="輸入屋苑名稱，例如太古、第一城、美孚…">
           <ul class="addrlist" id="addrList"></ul>
         </div>
-        <button class="btn primary" id="searchBtn">搜尋計劃</button>
+        <button class="btn primary" id="searchBtn">睇計劃 →</button>
       </div>
       <div class="hint">打屋苑名、大廈名或街道都得，支援中文同英文。標「✓ 政府核實」嘅建議嚟自政府地址搜尋服務。</div>
       <div class="fallback" id="fallback">
-        揀唔到地址？唔緊要 — <a id="fallbackLink" href="#">直接將「」傳畀我哋查報價 →</a>
+        搵唔到地址？唔緊要 — <a id="fallbackLink" href="#">直接將「」傳畀我哋查報價 →</a>
       </div>
     </div>
   </div>
@@ -50,26 +67,34 @@
 
 <section>
   <div class="wrap">
-    <span class="pill">全港 4 間供應商　共 15 個計劃</span>
-    <h2>最抵計劃一覽</h2>
-    <p class="lead">以下係按公開資料整理嘅參考價，撳「WhatsApp 問有冇覆蓋」會帶住你嘅地址，我哋覆你有冇覆蓋同實際報價。</p>
+    <span class="pill">家居寬頻　共 16 個計劃</span>
+    <h2>全港屋苑家居寬頻價格｜新裝 / 轉台最抵優惠比較</h2>
+    <p class="lead">以下月費為供應商公開推廣資料整理嘅參考價，撳「WhatsApp 問有冇覆蓋」會帶住你嘅地址，我哋覆你實際報價同當期優惠。</p>
 
     <div class="filters">
+      <div class="fld"><label>房屋類型</label>
+        <select data-house>
+          <option value="all">全部計劃</option>
+          <option value="gov">公屋／居屋</option>
+          <option value="private">私人屋苑</option>
+          <option value="new">新建屋苑入伙</option>
+        </select>
+      </div>
       <div class="fld"><label>速度</label>
         <select data-speed>
           <option value="all">不限</option>
           <option value="s1">100–500M</option>
           <option value="s2">1000M</option>
-          <option value="s3">2500M 或以內</option>
-          <option value="s4">10G</option>
+          <option value="s3">2000–2500M</option>
+          <option value="s4">2.2G 或以上</option>
         </select>
       </div>
       <div class="fld"><label>合約期</label>
         <select data-contract>
           <option value="all">不限</option>
+          <option value="12">12 個月</option>
           <option value="24">24 個月</option>
-          <option value="30">30 個月</option>
-          <option value="36">36 個月</option>
+          <option value="36">36 個月或以上</option>
         </select>
       </div>
       <div class="fld"><label>排序</label>
@@ -81,7 +106,7 @@
         </select>
       </div>
       <div class="fld"><label>關鍵字</label>
-        <input type="text" data-q placeholder="搜計劃／供應商">
+        <input type="text" data-q placeholder="搜計劃／速度">
       </div>
       <button class="btn ghost" id="resetBtn">重置</button>
     </div>
@@ -103,18 +128,89 @@
       </div>
       <div class="empty" id="empty" style="display:none">冇符合條件嘅計劃，試下放寬篩選。</div>
     </div>
+
     <div class="note" style="margin-top:14px">
       <b>點解唔寫「邊間覆蓋你屋苑」？</b>同一條街唔同座數、唔同層數，光纖設施同當期優惠都可以唔同。
-      所以本站唔會用一个統一答案呃你 — 你撳 WhatsApp，我哋會就你個地址逐一核實再覆你。
+      所以本站唔會用一個統一答案呃你 — 你撳 WhatsApp，我哋會就你個地址逐一核實再覆你。
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEO 圖文區：計劃表之後 ===== -->
+<section class="seosec">
+  <div class="wrap">
+    <span class="pill">按需要揀</span>
+    <h2>六類寬頻需求，逐項睇清楚</h2>
+    <p class="lead">唔同房屋類型同用途，適用嘅計劃、安裝安排同申請資格都唔一樣。揀啱你嗰類，再帶地址查實際報價。</p>
+
+    <div class="seogrid">
+      <a class="seocard" href="index.html">
+        <img src="img/public.svg" alt="公屋居屋私樓寬頻比較：公屋、居屋及私人屋苑光纖入屋計劃月費一覽" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>公屋居屋私樓寬頻</h3>
+          <p>公屋及居屋住戶可享專屬優惠，1000M 月費由 $99 起並豁免 $680 安裝費，可加 $10 配家居電話；私人屋苑 1000M 由 $75 起，2000M 由 $129 起。大型屋苑光纖入屋一般 3–7 個工作天裝妥。</p>
+          <span class="more">睇家居寬頻計劃 →</span>
+        </div>
+      </a>
+
+      <a class="seocard" href="village5g.html">
+        <img src="img/village.svg" alt="村屋及5G寬頻：村屋覆蓋查詢與5G家居寬頻安裝" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>村屋／5G 寬頻</h3>
+          <p>新界村屋、獨立屋多數冇光纖到門，拉線時間長。5G 家居寬頻用接收器提供全屋上網，唔使等工程，幾日內可以用得；申請前必須先查你個地址嘅 5G 覆蓋強度。</p>
+          <span class="more">睇村屋／5G 計劃 →</span>
+        </div>
+      </a>
+
+      <a class="seocard" href="business.html">
+        <img src="img/business.svg" alt="商業寬頻：辦公室及店舖專用寬頻報價" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>商業寬頻</h3>
+          <p>辦公室、店舖、餐廳用嘅商業寬頻同家居計劃分開計，通常包固定 IP、服務時段保證（SLA）同商務支援。條款按行業、用線數量同地址逐宗報價，唔可以直接套用家居月費。</p>
+          <span class="more">睇商業寬頻 →</span>
+        </div>
+      </a>
+
+      <a class="seocard" href="newhome.html">
+        <img src="img/newhome.svg" alt="新建屋苑入伙優惠：新盤入伙寬頻優惠及安裝安排" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>新建屋苑入伙優惠</h3>
+          <p>新盤入伙期係優惠最多嘅時候：HGC 新入伙專屬 2000M 光纖月費 $75（36 個月）或 $99（24 個月），送 Wi-Fi 7 路由器，豁免安裝費，合約期內仲豁免一次搬遷費。入伙前 2–4 星期查詢最穩陣。</p>
+          <span class="more">睇新入伙優惠 →</span>
+        </div>
+      </a>
+
+      <a class="seocard" href="mobile.html">
+        <img src="img/mobile.svg" alt="手機plan比較：上台、續約及轉台月費計劃" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>手機 PLAN</h3>
+          <p>上台、續約、轉台嘅月費、本地數據、內地及海外漫遊用量都唔同，綁機同淨台計法亦兩樣。寬頻加手機一齊申請，部分供應商會有額外回贈，值得一次過問清楚。</p>
+          <span class="more">睇手機計劃 →</span>
+        </div>
+      </a>
+
+      <a class="seocard" href="guide.html">
+        <img src="img/guide.svg" alt="寬頻攻略文章：申請流程、轉台注意事項及常見陷阱" width="480" height="270" loading="lazy">
+        <div class="b">
+          <h3>攻略文章</h3>
+          <p>轉台會唔會斷網？1000M 係咪一定要？Router 同 Mesh 點揀？安裝費、行政費、提早終止費點樣睇？我哋把申請寬頻最常踩嘅坑逐篇寫清楚，睇完先決定，唔使驚被硬銷。</p>
+          <span class="more">睇全部攻略 →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <span class="pill">供應商</span>
-    <h2>四間供應商</h2>
-    <div class="cards" id="provCards"></div>
+    <span class="pill">常見問題</span>
+    <h2>申請寬頻最常問嘅四件事</h2>
+    <div class="cards">
+      <div class="card"><h3>公屋居屋有冇特別優惠？</h3><p>有。HGC 公居屋專屬計劃 1000M 由 $99 起，免 $680 安裝費，可加 $10 配家居電話；2500M 連 Wi-Fi 7 Mesh 由 $139 起。</p></div>
+      <div class="card"><h3>申請後幾耐裝到？</h3><p>大廈已有光纖設施一般 3–7 個工作天；村屋或新建屋苑要另排拉線，時間較長，以地址核實為準。</p></div>
+      <div class="card"><h3>轉台會唔會斷網？</h3><p>通常新線開通後先終止舊約，可做到無縫轉台；舊約期內提早終止可能收費，先問清楚再決定。</p></div>
+      <div class="card"><h3>點解要留地址？</h3><p>同一條街唔同座數、唔同層數，光纖設施同當期優惠都唔同。有地址先查到準確報價，亦唔會推介你用唔到嘅計劃。</p></div>
+    </div>
   </div>
 </section>
 
@@ -127,17 +223,10 @@
   var list  = document.getElementById('addrList');
   var fb    = document.getElementById('fallback');
   var fbl   = document.getElementById('fallbackLink');
+  var addr  = B.getAddr();
 
-  /* 供應商卡 */
-  document.getElementById('provCards').innerHTML = window.PROVIDERS.map(function (p) {
-    return '<a class="card" href="' + p.id + '.html" style="text-decoration:none;border-top:4px solid ' + p.accent + '">' +
-      '<h3>' + B.esc(p.name) + '　<span class="mini">' + B.esc(p.zh) + '</span></h3>' +
-      '<p>' + B.esc(p.blurb) + '</p>' +
-      '<div class="f">' + p.plans + ' 個計劃　查看 →</div></a>';
-  }).join('');
+  B.categoryBar(document.getElementById('catBar'), 'home');
 
-  /* 地址欄 */
-  var addr = B.getAddr();
   function showAddr() {
     var bar = document.getElementById('addrBar');
     if (addr) { bar.style.display = 'flex'; document.getElementById('addrText').textContent = addr; }
@@ -147,28 +236,26 @@
 
   document.getElementById('clearAddr').addEventListener('click', function () { input.value = ''; setAddr(''); });
 
-  /* 聯想 */
-  B.initAddr(input, list, function (val) { setAddr(val); });
+  B.initAddr(document.getElementById('homeAddr'), document.getElementById('addrList'), function (v) { setAddr(v); });
 
-  /* 後備：任何打咗嘅字都可以直接傳畀我哋 */
   input.addEventListener('input', function () {
     var q = input.value.trim();
     if (q.length >= 2) {
       fbl.textContent = '直接將「' + q + '」傳畀我哋查報價 →';
-      fbl.href = B.waLink(B.addrOnlyText(q));
+      fbl.href = B.waLink(B.addrOnlyText(q, '家居寬頻'));
       fb.classList.add('show');
     } else fb.classList.remove('show');
   });
 
-  /* 搜尋計劃制：揀最抵計劃，帶地址開 WhatsApp */
+  /* 睇計劃制：帶地址去最抵計劃 */
   function go() {
     var q = input.value.trim();
     if (q && q.length >= 2) setAddr(q);
-    var best = B.cheapest();
+    var best = B.cheapest('home');
     if (!best) return;
-    var url = B.waLink(B.enquiryText(addr, best));
     var a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.href = B.waLink(B.enquiryText(addr, best));
+    a.target = '_blank'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
   document.getElementById('searchBtn').addEventListener('click', go);
@@ -176,7 +263,8 @@
     if (ev.key === 'Enter' && !list.classList.contains('open')) { ev.preventDefault(); go(); }
   });
 
-  /* 表格 */
+  if (addr) input.value = addr;
+
   var tb = B.initTable({
     tbody: document.getElementById('tbody'),
     countEl: document.getElementById('count'),
@@ -184,8 +272,8 @@
     sortEl: document.getElementById('sortSel'),
     resetBtn: document.getElementById('resetBtn'),
     showProvider: true,
-    addr: function () { return addr; },
-    rowExtra: function () { return ''; }
+    groupBySeg: true,
+    addr: function () { return addr; }
   });
 
   showAddr();
