@@ -2,19 +2,15 @@
   "rewrites": [
     {
       "source": "/estates",
-      "destination": "/api/estate"
+      "destination": "/estates.html"
     },
     {
       "source": "/estates/",
-      "destination": "/api/estate"
+      "destination": "/estates.html"
     },
     {
-      "source": "/estates/index.html",
-      "destination": "/api/estate"
-    },
-    {
-      "source": "/estates/:slug",
-      "destination": "/api/estate?slug=:slug"
+      "source": "/estates/:slug*",
+      "destination": "/estates.html"
     }
   ]
 }
