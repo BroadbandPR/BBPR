@@ -711,7 +711,7 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
 .copy { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 32px; padding-top: 20px; color: #7E96C4; font-size: 12.5px; line-height: 1.8; }
 
 .footer-logo .logo-name b { color: #fff; }
-.footer-logo .logo-name .g { color: #4ADE80; }
+.footer-logo .logo-name .g { color: #38BDF8; }
 .footer-logo .logo-sub { color: #A9BCE0; }
 .footer-logo .mark { border-radius: 50%; }
 
@@ -742,14 +742,14 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
 .logo-txt { display: flex; flex-direction: column; line-height: 1.1; }
 .logo-name { font-size: 20px; font-weight: 800; letter-spacing: -.4px; white-space: nowrap; }
 .logo-name b { color: var(--navy); }
-.logo-name .g { color: var(--green); }
+.logo-name .g { color: #2563EB; }
 .logo-sub { font-size: 11.5px; font-weight: 500; color: #6B7683; letter-spacing: .3px; white-space: nowrap; margin-top: 2px; }
 
 .logo-mobile { display: none; align-items: center; gap: 8px; }
 .logo-mobile .mark { width: 33px; height: 33px; flex: none; }
 .logo-name-sm { font-size: 16.5px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; line-height: 1.1; }
 .logo-name-sm b { color: var(--navy); }
-.logo-name-sm .g { color: var(--green); }
+.logo-name-sm .g { color: #2563EB; }
 .logo-sub-sm { font-size: 10.5px; font-weight: 600; color: #6B7683; letter-spacing: .25px; white-space: nowrap; margin-top: 2px; line-height: 1.1; }
 
 /* ---------- Responsive ---------- */
@@ -1234,4 +1234,61 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
   .marquee-track { gap: 9px; animation-duration: 22s; }
   .marquee-item { height: 32px; padding: 5px 11px; border-radius: 8px; }
   .marquee-item img { height: 17px; max-width: 80px; }
+}
+
+
+/* Mobile 2x2 compact layout for 4 major broadband provider cards (fit in one screen) */
+@media (max-width: 768px) {
+  .providers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .providers-grid .card {
+    padding: 10px !important;
+    gap: 6px !important;
+    border-radius: 10px !important;
+  }
+  .providers-grid .card .tag {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    margin-bottom: 0 !important;
+  }
+  .providers-grid .card-co-row {
+    gap: 6px !important;
+  }
+  .providers-grid .card-co-row svg {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+  }
+  .providers-grid .card-co-row h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+  .providers-grid .card > p {
+    display: none !important;
+  }
+  .providers-grid .card .price {
+    font-size: 18px !important;
+    margin: 2px 0 !important;
+  }
+  .providers-grid .card .price.tbd {
+    font-size: 13px !important;
+  }
+  .providers-grid .card .price small {
+    font-size: 10px !important;
+    display: block;
+    line-height: 1.2;
+  }
+  .providers-grid .card .meta {
+    display: none !important;
+  }
+  .providers-grid .card .btn,
+  .providers-grid .card a.btn {
+    padding: 6px 8px !important;
+    font-size: 11.5px !important;
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+  }
 }

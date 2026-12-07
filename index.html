@@ -168,7 +168,7 @@ const body = () => `
       </article>`).join('')}</div>` })}
 
   ${section({ alt: true, eyebrow: '電訊公司專頁', title: '香港主要固網寬頻供應商', desc: '點擊進入個別電訊公司專頁，睇清該公司全部詳細計劃、條款及常見問題。',
-    children: `<div class="grid g4">${providers.map((p) => `
+    children: `<div class="grid g4 providers-grid">${providers.map((p) => `
       <div class="card tone-${p.tone}">
         ${p.highlight ? `<span class="tag">${p.highlight}</span>` : ''}
         <div class="card-co-row">${getBrand(p.name).logo}<h3>${p.name}</h3></div>
