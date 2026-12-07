@@ -157,7 +157,7 @@ const body = () => `
               <div class="seo-split-half"><img src="${c.splitImg[0].src}" alt="${c.splitImg[0].alt}" loading="lazy"><span>${c.splitImg[0].label}</span></div>
               <div class="seo-split-half"><img src="${c.splitImg[1].src}" alt="${c.splitImg[1].alt}" loading="lazy"><span>${c.splitImg[1].label}</span></div>
             </div>
-          ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="this.style.display='none'">`}
+          ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace(/\.jpg$/,'.jpeg');}else{this.style.display='none';}">`}
           <span class="seo-badge">${c.badge}</span>
         </div>
         <div class="seo-body">
