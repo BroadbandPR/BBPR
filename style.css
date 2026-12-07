@@ -1195,7 +1195,8 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
   display: flex;
   width: max-content;
   gap: 12px;
-  animation: marqueeScroll 28s linear infinite;
+  padding-right: 12px;
+  animation: marqueeScroll 55s linear infinite;
 }
 .logo-marquee:hover .marquee-track {
   animation-play-state: paused;
@@ -1231,7 +1232,7 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
 @media (max-width: 760px) {
   .logo-marquee { padding: 8px 0; }
   .logo-marquee::before, .logo-marquee::after { width: 24px; }
-  .marquee-track { gap: 9px; animation-duration: 22s; }
+  .marquee-track { gap: 9px; padding-right: 9px; animation-duration: 42s; }
   .marquee-item { height: 32px; padding: 5px 11px; border-radius: 8px; }
   .marquee-item img { height: 17px; max-width: 80px; }
 }
@@ -1517,7 +1518,103 @@ img.co-logo {
   }
   .mob-bnav-item.on { color: var(--sky-d); }
   .mob-bnav-item.wa {
-    background: var(--green);
-    color: #fff !important;
+    background: transparent;
+    color: var(--grey) !important;
   }
+  .mob-bnav-item.wa:active,
+  .mob-bnav-item.wa:hover {
+    color: var(--sky-d) !important;
+  }
+}
+
+
+/* ---------- 導航欄 WhatsApp 按鈕與其他導航連結完全一致（不加特別顏色） ---------- */
+header nav.main .btn-wa {
+  background: transparent;
+  color: var(--grey) !important;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: none;
+}
+header nav.main .btn-wa:hover {
+  background: var(--bg);
+  color: var(--navy) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 屋苑覆蓋索引保底免責細字 ---------- */
+.est-fine-print {
+  font-size: 12.5px;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+  line-height: 1.65;
+}
+
+/* ---------- 商業寬頻／村屋 5G 深度文章區塊 ---------- */
+.guide-editorial {
+  display: grid;
+  gap: 20px;
+}
+.ed-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+.ed-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy-dark);
+  margin: 0 0 12px;
+}
+.ed-card p {
+  font-size: 15px;
+  color: #334155;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+.ed-card p:last-child {
+  margin-bottom: 0;
+}
+.ed-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 9px;
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.75;
+}
+.ed-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.ed-compare-table th,
+.ed-compare-table td {
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+.ed-compare-table th {
+  background: #F1F5F9;
+  color: var(--navy-dark);
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .ed-card { padding: 20px 16px; }
+  .ed-card h3 { font-size: 18px; }
+  .ed-compare-table th, .ed-compare-table td { padding: 8px 9px; font-size: 13px; }
 }

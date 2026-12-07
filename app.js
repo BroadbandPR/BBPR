@@ -69,7 +69,7 @@ function logoMarquee() {
   const items = MARQUEE_LOGOS.map((l) =>
     `<a class="marquee-item" href="${l.href}" title="${escHtml(l.alt)}"><img src="${l.src}" alt="${escHtml(l.alt)}" loading="lazy"></a>`
   ).join('');
-  return `<div class="logo-marquee" aria-label="涵蓋香港主要電訊供應商"><div class="marquee-track">${items}${items}</div></div>`;
+  return `<div class="logo-marquee" aria-label="涵蓋香港主要電訊供應商"><div class="marquee-track">${items.repeat(6)}</div></div>`;
 }
 
 
