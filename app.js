@@ -74,7 +74,7 @@ function logoMarquee() {
 
 
 /* ---------- 優惠倒數／本月更新日期信任標籤 ---------- */
-function promoTrustBanner(customLabel = '電訊商街站／專線底價表・每日核實') {
+function promoTrustBanner(customLabel = '電訊商街站／專線參考優惠（實際以按地址核實為準）') {
   const now = new Date();
   const ym = `${now.getFullYear()}年${now.getMonth() + 1}月`;
   return `<div class="trust-bar" role="region" aria-label="最新優惠更新與倒數">
@@ -94,20 +94,22 @@ function initPromoCountdown() {
   if (!els.length) return;
   const tick = () => {
     const now = new Date();
-    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
+    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
     let diff = Math.max(0, endOfMonth.getTime() - now.getTime());
     const days = Math.floor(diff / 86400000);
     diff %= 86400000;
     const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
     diff %= 3600000;
     const mins = String(Math.floor(diff / 60000)).padStart(2, '0');
-    const text = `${days} 日 ${hrs} 小時 ${mins} 分`;
+    diff %= 60000;
+    const secs = String(Math.floor(diff / 1000)).padStart(2, '0');
+    const text = `${days} 日 ${hrs} 時 ${mins} 分 ${secs} 秒`;
     els.forEach((el) => { el.textContent = text; });
   };
   tick();
   if (!window.__promoTimerStarted) {
     window.__promoTimerStarted = true;
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
   }
 }
 
@@ -232,10 +234,10 @@ function mobileBottomNav(current) {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`
     },
     {
-      href: 'new-estates.html',
-      label: '新建屋苑',
-      match: ['new-estates.html'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg>`
+      href: 'business.html',
+      label: '商業寬頻',
+      match: ['business.html'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>`
     },
   ];
 

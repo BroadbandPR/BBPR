@@ -74,6 +74,64 @@ const villageTabsHtml = () => `
   `).join('')}
 `;
 
+const villageGuideHtml = () => `
+  <div class="guide-editorial">
+    <article class="ed-card">
+      <h3>一、村屋光纖寬頻覆蓋全攻略：點解同一條村隔幾間屋有光纖、你間屋冇？</h3>
+      <p>好多新界村屋住戶查詢寬頻時都會發現：「隔離屋裝到 1000M／2500M 光纖，點解我間屋顯示未有覆蓋？」其實村屋光纖唔似市區屋苑每座大廈都有獨立機房，而係依靠設於村口或燈柱附近嘅<strong>「戶外光纖分線箱（DP Box）」</strong>再拉線入屋，主要受以下三個工程條件限制：</p>
+      <ul class="ed-list">
+        <li><b>1. 光纖分線箱距離上限：</b>一般由村口光纖分線箱拉光纖入屋，有效拉線距離上限約為 <strong>150 至 300 米</strong>。如果村屋位置較入、遠離主路或中間隔住多排房屋，光纖線損耗過大或無燈柱借力，就未必能直接拉線。</li>
+        <li><b>2. 架空拉線 vs 地底管道工程：</b>傳統村屋多數採用「燈柱架空拉線」至村屋外牆，再沿外牆固定光纖線並於窗框或牆身鑽一個小孔入屋；部分較新嘅屋苑式村屋則設有地底電訊管道，但若管道淤塞或屬私人路段，亦需視乎工程可行性。</li>
+        <li><b>3. 路權與鄰居／村公所同意書：</b>若光纖線必須經過其他業主外牆、私人車路或村公所範圍，電訊商工程部通常會要求申請人先取得相關業主或村代表簽署同意書，否則工程可能被迫取消。</li>
+      </ul>
+    </article>
+
+    <article class="ed-card">
+      <h3>二、村屋光纖入屋 vs 5G 家居寬頻：點揀最唔會後悔？</h3>
+      <table class="ed-compare-table">
+        <thead>
+          <tr>
+            <th>考慮因素</th>
+            <th>村屋光纖入屋（網上行／HKBN／HGC）</th>
+            <th>5G 家居寬頻（3HK 5G）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>月費參考</b></td>
+            <td>約 $258 – $382／月</td>
+            <td>低至 $88／月（真無限 Wi-Fi 7 版 $168 起）</td>
+          </tr>
+          <tr>
+            <td><b>安裝與等候時間</b></td>
+            <td>需師傅上門拉線及鑽孔，排期約 1 至 3 星期</td>
+            <td>免拉線、免鑽牆，收機插電 5 分鐘即用</td>
+          </tr>
+          <tr>
+            <td><b>網速與穩定度</b></td>
+            <td>獨享光纖線路，Ping 值極低，打機及 4K 串流最穩</td>
+            <td>受屋企附近 5G 基地台接收影響，適合睇片、上網及一般 WFH</td>
+          </tr>
+          <tr>
+            <td><b>搬屋彈性</b></td>
+            <td>受合約綁定，新址無覆蓋或需付搬遷費</td>
+            <td>指定計劃合約期內無限次轉地址，租客搬屋成部機帶走即用</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="ed-card">
+      <h3>三、村屋 5G 路由器擺位及三層全屋覆蓋貼士</h3>
+      <ul class="ed-list">
+        <li><b>搵出全屋 5G 接收最強窗台：</b>5G 高頻訊號穿透村屋厚石屎牆能力較弱，切忌將 5G Router 塞入電視櫃底或樓梯轉角。建議先用手機喺唔同方向嘅窗邊測速，將 5G Router 擺喺下載速度最快嘅窗台位置，網速往往可提升 30% 以上。</li>
+        <li><b>三層村屋點樣做到每層都收滿格？</b>無論你裝村屋光纖定 5G 寬頻，單一部路由器好難穿過兩層石屎樓板。最佳做法係喺主路由器插一條 <strong>Cat 6 LAN 線</strong>沿樓梯或外牆走線去二樓／三樓，再接駁一對 <strong>Mesh Wi-Fi 路由器</strong>（例如 HGC 村屋 2G 連 Mesh 雙機組合），即可實現三層無縫漫遊唔斷線。</li>
+        <li><b>善用 3HK 7 日試用保障：</b>如果唔肯定屋企位置 5G 接收好唔好，可先登記 3HK 5G 家居寬頻實測 7 日，若速度未如理想可按條款退機取消合約，零風險試清接收再決定。</li>
+      </ul>
+    </article>
+  </div>
+`;
+
 const body = () => `
   <div class="hero sub-hero hero-bg-village">
     <div class="container">
@@ -84,7 +142,7 @@ const body = () => `
   </div>
 
   ${section({ id: 'plans', alt: true, eyebrow: '按公司分類／全部比較', title: '村屋光纖及 5G 寬頻最新計劃', desc: '手機版直向卡片顯示，無需左右滑動即可睇清月費、路由器及優惠。',
-    children: promoTrustBanner('村屋光纖及 5G 寬頻底價表・每日核實') + addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
+    children: promoTrustBanner('村屋光纖及 5G 寬頻參考報價') + addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
 
   ${section({ children: `<div class="split">
     <div>
@@ -102,6 +160,9 @@ const body = () => `
   </div>` })}
 
   ${section({ alt: true, children: quickCallbackForm('村屋光纖 / 5G 寬頻') })}
+
+  ${section({ alt: true, eyebrow: '村屋上網百科', title: '村屋光纖箱距離、拉線工程及 5G 實測全攻略', desc: '拆解村屋拉光纖門檻、業主同意書及三層村屋 Wi-Fi 覆蓋方案。',
+    children: villageGuideHtml() })}
 
   ${section({ eyebrow: '常見問題', title: '村屋／5G 寬頻常見問題', children: faq(village5g.faqs) })}
 `;

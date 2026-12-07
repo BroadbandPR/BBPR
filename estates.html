@@ -408,7 +408,7 @@
     <nav class="mob-bnav" aria-label="手機版快捷導航">
       <a class="mob-bnav-item" href="/plans.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg><span>家居寬頻</span></a>
       <a class="mob-bnav-item" href="/5g-village.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg><span>村屋/5G</span></a>
-      <a class="mob-bnav-item" href="/new-estates.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg><span>新建屋苑</span></a>
+      <a class="mob-bnav-item" href="/business.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span>商業寬頻</span></a>
       <a class="mob-bnav-item wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG}<span>WhatsApp報價</span></a>
     </nav>`;
   }
@@ -464,6 +464,7 @@
         </div>
       </div>
       <section class="alt"><div class="container">
+        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數或單位之實際光纖網絡覆蓋、月費及贈品優惠或有差異，本頁列出之方案僅供一般參考，最終適用計劃及收費須以專員按實際安裝地址系統核實為準。</p>
         <div class="dist-pills">${distPills}</div>
         <div id="dirContainer">${distSections}</div>
       </div></section>
@@ -597,6 +598,7 @@
           <h2>${esc(e.name)}（${esc(e.type)}）2026 寬頻計劃一覽</h2>
           <p>以下計劃均適用於${esc(e.district)}${esc(e.type)}屋苑，實際優惠以按「${esc(e.name)}」具體座數及單位核實為準。</p>
         </div>
+        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數或單位之實際光纖網絡覆蓋、月費及贈品優惠或有差異，本頁列出之方案僅供一般參考，最終適用計劃及收費須以專員按實際安裝地址系統核實為準。</p>
         <div class="plan-grid">${planCardsHtml}</div>
         <div class="note">資料更新至 ${SITE.updatedAt}。以上月費僅供參考，實際覆蓋、送月費回贈及路由器型號以供應商按「${esc(e.name)}」地址核實為準。</div>
       </div></section>

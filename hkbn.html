@@ -46,7 +46,7 @@ const body = () => `
   </div>
 
   ${section({ id: 'plans', alt: true, eyebrow: compInfo.name + ' 完整計劃', title: compInfo.name + ' 最新寬頻計劃一覽', desc: '可按屋苑類型、速度及合約期快速篩選。',
-    children: promoTrustBanner(compInfo.name + ' 最新報價表・每日核實') + addrBanner(compInfo.name) + planCards('comp', {
+    children: promoTrustBanner(compInfo.name + ' 最新參考優惠表') + addrBanner(compInfo.name) + planCards('comp', {
       rows: compInfo.plans,
       emptyLabel: compInfo.name,
       spec4Label: '路由器／禮遇',
