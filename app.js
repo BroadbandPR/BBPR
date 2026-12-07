@@ -48,7 +48,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
   </div>
   <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
   <div class="ft-col"><h4>電訊公司專頁</h4><a href="hgc.html">HGC 環電寬頻</a><a href="hkbn.html">香港寬頻 HKBN</a><a href="netvigator.html">網上行 Netvigator</a><a href="5g-village.html">3HK 5G 寬頻</a><a href="plans.html">全部家居計劃篩選</a></div>
-  <div class="ft-col"><h4>免責聲明</h4><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
+  <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港屋苑覆蓋索引</a><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
 </div></footer>`;
