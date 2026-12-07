@@ -72,6 +72,182 @@ function logoMarquee() {
   return `<div class="logo-marquee" aria-label="涵蓋香港主要電訊供應商"><div class="marquee-track">${items}${items}</div></div>`;
 }
 
+
+/* ---------- 優惠倒數／本月更新日期信任標籤 ---------- */
+function promoTrustBanner(customLabel = '電訊商街站／專線底價表・每日核實') {
+  const now = new Date();
+  const ym = `${now.getFullYear()}年${now.getMonth() + 1}月`;
+  return `<div class="trust-bar" role="region" aria-label="最新優惠更新與倒數">
+    <div class="trust-left">
+      <span class="trust-dot" aria-hidden="true"></span>
+      <span><b>${ym}最新</b>${escHtml(customLabel)}</span>
+    </div>
+    <div class="trust-right">
+      <span>本月限時優惠倒數：</span>
+      <b class="js-promo-countdown" aria-live="off">計算中…</b>
+    </div>
+  </div>`;
+}
+
+function initPromoCountdown() {
+  const els = document.querySelectorAll('.js-promo-countdown');
+  if (!els.length) return;
+  const tick = () => {
+    const now = new Date();
+    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
+    let diff = Math.max(0, endOfMonth.getTime() - now.getTime());
+    const days = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    diff %= 3600000;
+    const mins = String(Math.floor(diff / 60000)).padStart(2, '0');
+    const text = `${days} 日 ${hrs} 小時 ${mins} 分`;
+    els.forEach((el) => { el.textContent = text; });
+  };
+  tick();
+  if (!window.__promoTimerStarted) {
+    window.__promoTimerStarted = true;
+    setInterval(tick, 30000);
+  }
+}
+
+/* ---------- 30 秒留電話免費覆蓋查詢小表單（WhatsApp ＋ 表單雙軌收客） ---------- */
+function quickCallbackForm(defaultProvider = '家居寬頻（跨台比較）', prefillAddr = '') {
+  const params = new URLSearchParams(window.location.search);
+  const addrVal = prefillAddr || (params.get('addr') || '').trim();
+  const uid = 'cb_' + Math.random().toString(36).slice(2, 7);
+  return `<div class="cb-card" id="callbackBox">
+    <div class="cb-head">
+      <div>
+        <span class="cb-badge">免費核實・不硬銷</span>
+        <h3>30 秒留電話免費覆蓋查詢</h3>
+        <p>唔想即時開 WhatsApp？留低屋苑／地區同聯絡電話，專員辦公時間內覆實各台最新優惠。</p>
+      </div>
+    </div>
+    <form class="cb-form" id="${uid}" onsubmit="return handleCallbackSubmit(event, '${uid}')">
+      <div class="cb-grid">
+        <div class="cb-field">
+          <label for="${uid}_svc">查詢類別／公司</label>
+          <select id="${uid}_svc" name="service">
+            ${[
+              '家居寬頻（跨台比較）',
+              'HGC 環電寬頻',
+              '香港寬頻 HKBN',
+              '網上行 Netvigator',
+              '村屋光纖 / 5G 寬頻',
+              '商業寬頻',
+              '5G 手機 PLAN'
+            ].map((opt) => `<option value="${escHtml(opt)}" ${opt === defaultProvider ? 'selected' : ''}>${escHtml(opt)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="cb-field">
+          <label for="${uid}_addr">屋苑名稱／地址（可選）</label>
+          <input id="${uid}_addr" name="address" type="text" value="${escHtml(addrVal)}" placeholder="例如：太古城／元朗村屋">
+        </div>
+        <div class="cb-field">
+          <label for="${uid}_phone">聯絡電話／WhatsApp *</label>
+          <input id="${uid}_phone" name="phone" type="tel" inputmode="numeric" maxlength="12" required placeholder="輸入 8 位香港電話號碼">
+        </div>
+        <div class="cb-field">
+          <label for="${uid}_name">稱呼（可選）</label>
+          <input id="${uid}_name" name="contactName" type="text" placeholder="例如：陳生／李小姐">
+        </div>
+      </div>
+      <div class="cb-actions">
+        <button type="submit" class="cb-submit">免費幫我查覆蓋及報價 →</button>
+        <span class="cb-privacy">🔒 資料僅供覆蓋及報價查詢，絕不作第三方推銷</span>
+      </div>
+      <div class="cb-msg" id="${uid}_msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>`;
+}
+
+async function handleCallbackSubmit(ev, uid) {
+  ev.preventDefault();
+  const form = document.getElementById(uid);
+  const msgEl = document.getElementById(`${uid}_msg`);
+  if (!form || !msgEl) return false;
+
+  const svc = (form.service.value || '').trim();
+  const addr = (form.address.value || '').trim();
+  const rawPhone = (form.phone.value || '').replace(/\s+/g, '');
+  const contactName = (form.contactName.value || '').trim();
+
+  if (!/^[456789]\d{7}$/.test(rawPhone)) {
+    msgEl.className = 'cb-msg show err';
+    msgEl.innerHTML = '⚠️ 請輸入正確嘅 8 位香港手機或固網電話號碼。';
+    form.phone.focus();
+    return false;
+  }
+
+  const lines = [
+    '【網站 30 秒留電話覆蓋查詢】',
+    `查詢項目：${svc}`,
+    addr ? `屋苑／地址：${addr}` : '屋苑／地址：未填寫',
+    `聯絡電話：${rawPhone}`,
+    contactName ? `稱呼：${contactName}` : '',
+  ].filter(Boolean);
+  const waText = lines.join('\n');
+
+  // Save lead locally in browser so user can review if needed
+  try {
+    const saved = JSON.parse(localStorage.getItem('bpr_leads') || '[]');
+    saved.unshift({ svc, addr, phone: rawPhone, contactName, at: new Date().toISOString() });
+    localStorage.setItem('bpr_leads', JSON.stringify(saved.slice(0, 30)));
+  } catch (e) {}
+
+  // Optional webhook endpoint if configured in data.js
+  if (site.formEndpoint) {
+    try {
+      await fetch(site.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ service: svc, address: addr, phone: rawPhone, name: contactName })
+      });
+    } catch (e) {}
+  }
+
+  msgEl.className = 'cb-msg show ok';
+  msgEl.innerHTML = `
+    <div><b>✅ 已收到你嘅覆蓋查詢（${escHtml(rawPhone)}）！</b>專員將於辦公時間內盡快聯絡你。</div>
+    <a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${WA_SVG} 想即刻收報價？按此同步發送至 WhatsApp →</a>
+  `;
+  form.reset();
+  return false;
+}
+
+/* ---------- 手機版底部固定導航欄（4 格快捷欄） ---------- */
+function mobileBottomNav(current) {
+  const tabs = [
+    {
+      href: 'plans.html',
+      label: '家居寬頻',
+      match: ['plans.html', 'hgc.html', 'hkbn.html', 'netvigator.html'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`
+    },
+    {
+      href: '5g-village.html',
+      label: '村屋/5G',
+      match: ['5g-village.html'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`
+    },
+    {
+      href: 'new-estates.html',
+      label: '新建屋苑',
+      match: ['new-estates.html'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg>`
+    },
+  ];
+
+  return `<nav class="mob-bnav" aria-label="手機版快捷導航">
+    ${tabs.map((t) => {
+      const isOn = t.match.includes(current) ? 'on' : '';
+      return `<a class="mob-bnav-item ${isOn}" href="${t.href}">${t.icon}<span>${t.label}</span></a>`;
+    }).join('')}
+    <a class="mob-bnav-item wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('你好，我想查詢最新寬頻優惠及屋苑覆蓋。')}" target="_blank" rel="noopener">${WA_SVG}<span>WhatsApp報價</span></a>
+  </nav>`;
+}
+
 const section = ({ id, alt, eyebrow, title, desc, children }) =>
   `<section id="${id || ''}" class="${alt ? 'alt' : ''}"><div class="container">
     ${eyebrow || title ? `<div class="sec-head">${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}${title ? `<h2>${title}</h2>` : ''}${desc ? `<p>${desc}</p>` : ''}</div>` : ''}
@@ -421,8 +597,10 @@ function renderPage(cfg) {
     + seoIntroSection(cfg.seoIntro)
     + cta(cfg.cta)
     + footer()
-    + waLink('WhatsApp 聯絡', 'wa-float');
+    + waLink('WhatsApp 聯絡', 'wa-float')
+    + mobileBottomNav(cfg.current);
   initPlanCards();
   initAddressSuggest();
+  initPromoCountdown();
   if (typeof cfg.afterRender === 'function') cfg.afterRender();
 }

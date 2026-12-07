@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>香港寬頻攻略文章 2026｜寬頻格價避伏、轉台時間表、Wi-Fi 7 及村屋上網指南 | BroadbandPriceRite</title>
-<meta name="description" content="香港寬頻實用攻略：教你計算真實平均月費、比較 1000M 與 2500M 網速、零斷網轉台時間表、村屋 5G vs 光纖選擇及新樓裝修拉線貼士。">
+<title>香港寬頻攻略文章 2026｜HKBN續約加價、網上行Cut台流程、公屋寬頻轉名、村屋及5G寬頻 | BroadbandPriceRite</title>
+<meta name="description" content="2026 香港寬頻實用攻略大全：HKBN 續約加價談判貼士、網上行 Cut 台流程及 30 日通知期計算、公屋寬頻轉名與調遷、村屋光纖拉線覆蓋及 5G 家居寬頻深度評測。">
 <link rel="canonical" href="https://broadbandpricerite.com/guides.html">
 <link rel="icon" type="image/png" href="logo-icon.png?v=14">
-<meta name="keywords" content="寬頻攻略,寬頻轉台教學,寬頻續約攻略,1000M vs 2500M,Wi-Fi 7路由器推薦,村屋上網攻略,新樓寬頻拉線">
+<meta name="keywords" content="HKBN續約加價,網上行Cut台流程,公屋寬頻轉名,村屋寬頻,5G寬頻,寬頻攻略,寬頻轉台教學,1000M vs 2500M,Wi-Fi 7路由器">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/guides.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "香港寬頻格價及轉台攻略文章", "url": "https://broadbandpricerite.com/guides.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "香港寬頻格價、續約Cut台及村屋5G攻略文章", "url": "https://broadbandpricerite.com/guides.html"}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,9 +27,31 @@ function openArticle(id) {
   if (!art || !box) return;
   window.location.hash = id;
 
+  const relatedPagesHtml = (art.relatedLinks && art.relatedLinks.length)
+    ? `<div class="reader-related-box">
+        <h4>相關寬頻計劃直達</h4>
+        <div class="reader-related-links">
+          ${art.relatedLinks.map((l) => `<a class="co-pill" href="${l.href}"><span>${escHtml(l.label)} →</span></a>`).join('')}
+        </div>
+      </div>`
+    : '';
+
+  const relatedGuidesList = (art.relatedGuides || [])
+    .map((gid) => guideArticles.find((g) => g.id === gid))
+    .filter(Boolean);
+
+  const relatedGuidesHtml = relatedGuidesList.length
+    ? `<div class="reader-related-box">
+        <h4>延伸閱讀攻略</h4>
+        <div class="reader-related-guides">
+          ${relatedGuidesList.map((g) => `<button type="button" class="related-guide-btn" onclick="openArticle('${g.id}')"><span class="badge">${escHtml(g.tag)}</span><span>${escHtml(g.title)}</span><b>閱讀 →</b></button>`).join('')}
+        </div>
+      </div>`
+    : '';
+
   box.innerHTML = `
     <article class="article-reader">
-      <button type="button" class="btn-back" onclick="showArticleList()">← 返回攻略文章列表</button>
+      <button type="button" class="btn-back" onclick="showArticleList()">← 返回全部 ${guideArticles.length} 篇攻略文章</button>
       <div class="guide-row-meta">
         <span class="badge">${escHtml(art.tag)}</span>
         <span>發佈日期：${escHtml(art.date)}</span>
@@ -44,6 +66,8 @@ function openArticle(id) {
           ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
         </div>
       `).join('')}
+      ${relatedPagesHtml}
+      ${relatedGuidesHtml}
       <div class="reader-footer">
         <button type="button" class="btn-back" style="margin:0" onclick="showArticleList()">← 睇其他攻略文章</button>
         ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', `你好，我睇完攻略《${art.title}》，想查詢寬頻報價。`)}
@@ -68,6 +92,7 @@ function showArticleList() {
             <div class="guide-row-meta">
               <span class="badge">${escHtml(a.tag)}</span>
               <span>${escHtml(a.date)}</span>
+              <span>${escHtml(a.readTime)}</span>
             </div>
             <div class="guide-row-title">${escHtml(a.title)}</div>
           </div>
@@ -81,20 +106,20 @@ function showArticleList() {
 const body = () => `
   <div class="hero sub-hero hero-bg-guides">
     <div class="container">
-      <div class="hero-kicker">寬頻百科・慳錢避伏</div>
-      <h1>香港寬頻<em>格價及轉台攻略文章</em></h1>
-      <p class="lead">點擊以下文章主題即可閱讀完整攻略，涵蓋格價貼士、網速實測、村屋 5G、無痛轉台及新樓裝修拉線指南。</p>
+      <div class="hero-kicker">寬頻百科・續約 Cut 台・村屋 5G 實戰</div>
+      <h1>香港寬頻<em>格價、續約及 Cut 台攻略</em></h1>
+      <p class="lead">精選 ${guideArticles.length} 篇實用攻略，涵蓋 HKBN 續約加價談判、網上行 Cut 台流程與通知期、公屋寬頻轉名、村屋光纖拉線及 5G 寬頻深度評測。</p>
     </div>
   </div>
 
-  ${section({ id: 'guidesSec', alt: true, eyebrow: '文章列表', title: '精選寬頻實用攻略', desc: '點擊任意文章標題閱讀詳細內容。',
+  ${section({ id: 'guidesSec', alt: true, eyebrow: `共 ${guideArticles.length} 篇深度攻略`, title: '精選寬頻實用攻略文章', desc: '點擊任意文章標題閱讀完整攻略及相關計劃比較。',
     children: `<div id="guidesContainer"></div>` })}
 `;
 
 renderPage({
   current: 'guides.html',
-  title: '香港寬頻格價及轉台攻略文章｜避伏指南、速度實測與搬屋教學 | BroadbandPriceRite',
-  desc: '香港家居寬頻格價、續約轉台、1000M 與 2500M 比較、Wi-Fi 7 路由器選擇及村屋 5G 寬頻實用攻略文章。',
+  title: '香港寬頻攻略文章 2026｜HKBN續約加價、網上行Cut台流程、公屋寬頻轉名、村屋及5G寬頻 | BroadbandPriceRite',
+  desc: '2026 香港寬頻實用攻略：HKBN 續約加價、網上行 Cut 台流程、公屋寬頻轉名、村屋光纖及 5G 家居寬頻深度評測。',
   canonical: 'https://broadbandpricerite.com/guides.html',
   body,
   afterRender: () => {
@@ -105,8 +130,8 @@ renderPage({
       showArticleList();
     }
   },
-  seoIntro: {"title": "香港寬頻格價與轉台攻略文章簡介", "text": "本攻略專區持續更新香港人申請寬頻、合約續約、搬屋轉台及升級 Wi-Fi 7 路由器最常遇到嘅實用知識。透過拆解平均月費公式、隱藏條款、零斷網轉台時間表及村屋 5G 擺位貼士，幫你喺簽約前做足功課，慳錢又避伏。", "keywords": ["寬頻攻略", "寬頻轉台教學", "平均月費計法", "Wi-Fi 7路由器", "新樓裝修拉線"]},
-  cta: { title: '睇完攻略仲未決定到揀邊間？', desc: '直接 WhatsApp 講低你屋苑、現有合約到期日同預算，專人幫你度身格價。' }
+  seoIntro: {"title": "香港寬頻續約加價、Cut 台流程、公屋轉名及村屋 5G 攻略簡介", "text": "本攻略專區收錄香港寬頻用家最常搜尋嘅實戰指南，包括香港寬頻 HKBN 續約加價應對策略、網上行 Netvigator Cut 台流程與 30 日通知期計算、公屋寬頻轉名及調遷手續、新界村屋光纖拉線覆蓋查詢，以及 3HK 5G 家居寬頻速度與 FUP 評測，並直接連接各台最新報價頁方便即時比較。", "keywords": ["HKBN續約加價", "網上行Cut台流程", "公屋寬頻轉名", "村屋寬頻", "5G寬頻", "寬頻轉台教學"]},
+  cta: { title: '合約就快到期、準備 Cut 台定搬入村屋？', desc: '直接 WhatsApp 講低你屋苑或村屋地址同現有合約到期日，專人免費幫你格價。' }
 });
 </script>
 </body>

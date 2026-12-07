@@ -10,6 +10,7 @@ const site = {
   whatsapp: '85261234567', // TODO: 國際格式，唔好加空格同 +
   email: 'info@broadbandpricerite.com',
   updatedAt: '2026年12月',
+  formEndpoint: '', // 可選：填入 Formspree 或 Web3Forms 網址即可自動電郵接收表單查詢
 };
 
 // 首頁適用類型統一 4 大選項
@@ -356,12 +357,188 @@ const newEstates = {
   ],
 };
 
-// ---------- 寬頻攻略文章（詳細版：列表只顯示主題及日期，點擊進入全文） ----------
+// ---------- 寬頻攻略文章（10 篇高搜尋量長尾字專文＋內部互連） ----------
 const guideArticles = [
+  {
+    id: 'hkbn-renewal-price-hike',
+    tag: 'HKBN續約攻略',
+    date: '2026年12月7日',
+    readTime: '約 5 分鐘閱讀',
+    title: 'HKBN 續約加價點算？香港寬頻續約加價原因、談判挽留貼士與轉台慳錢實戰',
+    intro: '唔少香港寬頻（HKBN）舊客喺合約到期前 2 至 3 個月收到續約通知，發現原本 $98 嘅 1000M 計劃突然加價到 $138 甚至 $158，仲要冇送路由器或現金券。點解 HKBN 續約會加價？應該留台定轉台？以下教你實戰應對方法。',
+    sections: [
+      {
+        heading: '1. 點解香港寬頻 HKBN 續約通常比新客貴？',
+        body: '電訊商嘅市場推廣預算主要用於搶新客，所以新登記／轉台客往往可以拎到「送 2 至 3 個月月費（平均 $89.8）」、送 Wi-Fi 7 路由器或者 $1,000 惠康券；相反系統自動發出嘅第一輪續約報價多數按「標準續約價」計算，如果客人唔格價直接續約，就會變相交貴幾十蚊月費。',
+        bullets: [
+          '現時 HKBN 指定屋苑新客 1000M 送 3 個月後平均只需 $89.8／月',
+          '同屋苑轉用 HGC 環電（公居屋 $75 起）或網上行（$108 連 Wi-Fi 7）亦往往比舊台續約平一截',
+        ],
+      },
+      {
+        heading: '2. 收到 HKBN 續約加價通知後 3 步對策',
+        body: '千祈唔好等到合約最後幾日先處理，建議喺到期前 45 至 60 日按以下步驟格價：',
+        bullets: [
+          '第一步：先查詢你屋苑最新轉台底價（HGC、網上行或同住家人名義新登記優惠）作為格價籌碼',
+          '第二步：於合約到期前至少 30 日致電客戶服務部提出「預約終止服務」，通常正式交 Cut 台申請後 1 至 2 星期，挽留部（Retention）會致電提出較貼近市價嘅續約優惠',
+          '第三步：如果挽留價依然貴過轉台，直接預約新台師傅上門拉線（新舊線重疊幾日零斷網），並按時歸還舊 Modem',
+        ],
+      },
+      {
+        heading: '3. 續約定轉台前必計「總成本」',
+        body: '比較時記得計埋安裝費同贈品價值：如果轉台享有豁免 $680 安裝費，再加上送 Wi-Fi 7 路由器或超市現金券，兩年下來通常可慳 $1,000 至 $1,800。',
+      },
+    ],
+    relatedLinks: [
+      { label: '查看香港寬頻 HKBN 最新優惠計劃', href: 'hkbn.html' },
+      { label: '跨台比較 HGC / HKBN / 網上行月費', href: 'plans.html' },
+    ],
+    relatedGuides: ['switch-isp-timeline', 'compare-hidden-terms'],
+  },
+  {
+    id: 'netvigator-termination-guide',
+    tag: 'Cut台流程',
+    date: '2026年12月6日',
+    readTime: '約 5 分鐘閱讀',
+    title: '網上行 Cut 台流程全攻略 2026：終止合約步驟、30 日通知期計算及還機地址一覽',
+    intro: '準備由網上行（Netvigator）轉台或者搬屋終止服務？網上行 Cut 台有嚴格嘅「30 日通知期」規定，遲一日通知都可能要多畀一個月昂貴正價月費。本文整理最新網上行終止合約步驟、注意事項及交還設備貼士。',
+    sections: [
+      {
+        heading: '1. 網上行 Cut 台最重要規則：必須提早至少 30 日通知',
+        body: '根據 HKT 網上行服務條款，客戶必須於合約到期日（或擬終止服務日）前至少 30 日提交終止服務申請。舉個例：如果你張約喺 6 月 30 日到期，最遲必須喺 5 月 31 日或之前完成申請；如果 6 月 5 日先通知，服務就會延至 7 月 5 日先正式終止，中間 5 日會按無合約正價（往往高達 $298–$398／月按比例）收費！',
+        bullets: [
+          '最安全做法：合約到期前 35 至 45 日辦理 Cut 台登記',
+          '記得索取並保留「終止服務參考編號（Reference Number）」及短訊確認紀錄',
+        ],
+      },
+      {
+        heading: '2. 網上行終止合約 3 大辦理途徑',
+        body: '辦理終止服務時須由登記人本人核對香港身份證號碼、登記地址及聯絡電話：',
+        bullets: [
+          '網上／App 申請：登入 My HKT 帳戶或網上行網站「終止服務申請表」遞交，專員會於數個工作天內致電核實',
+          '電話熱線辦理：致電網上行客戶服務熱線 1000（接通後按指示轉接終止服務專線，繁忙時間可能需輪候 15–20 分鐘）',
+          '親臨門市：帶同登記人身份證前往指定 HKT 專門店填寫終止服務表格',
+        ],
+      },
+      {
+        heading: '3. 交還光纖 Modem 及路由器注意事項',
+        body: '服務正式終止後，一般須於 14 至 30 日內將光纖數據機（Modem）、火牛及（如屬租用性質）路由器交還指定 HKT 門市或還機中心。交還時務必領取印有設備編號嘅「還機收據」並拍照留底，避免日後產生遺失設備賠償爭議。',
+      },
+    ],
+    relatedLinks: [
+      { label: '查看網上行 Netvigator 2026 最新計劃', href: 'netvigator.html' },
+      { label: '比較全港轉台優惠（HGC $75 / HKBN 平均 $89.8）', href: 'plans.html' },
+    ],
+    relatedGuides: ['switch-isp-timeline', 'hkbn-renewal-price-hike'],
+  },
+  {
+    id: 'public-housing-broadband-transfer',
+    tag: '公屋寬頻攻略',
+    date: '2026年12月5日',
+    readTime: '約 4 分鐘閱讀',
+    title: '公屋寬頻轉名及調遷全攻略：戶主轉名手續、轉名定重新申請更著數？',
+    intro: '住公屋遇到家庭成員結婚搬走、原登記人移民、或者獲房署批准公屋調遷，屋企條寬頻應該點處理？係咪一定要搞「寬頻轉名」？定係直接 Cut 舊約再用新住戶名義重新申請更平？一文幫你計清楚。',
+    sections: [
+      {
+        heading: '1. 公屋寬頻「轉名」定「重新申請」更著數？',
+        body: '好多公屋住戶以為一定要花時間搞戶口轉名，其實首先要睇現有合約係咪就快到期：',
+        bullets: [
+          '情況 A（合約已到期或剩餘不足 2 個月）：強烈建議直接 Cut 舊約，再用另一位同住家人名義「新登記」！因為公屋新客可享全場最平優惠（例如 HGC 公居屋 1000M 低至 $75／月免安裝費、HKBN 平均 $89.8 送 Wi-Fi 7），比轉名保留舊約平得多',
+          '情況 B（合約仲有大半年以上）：先辦理「服務轉名（Transfer of Ownership）」，避免提前解約被罰剩餘月份月費',
+        ],
+      },
+      {
+        heading: '2. 辦理寬頻轉名需要準備咩文件？',
+        body: '大部分電訊商辦理轉名時，會要求原登記人同新登記人一齊填寫轉名申請表，並提供以下資料（部分電訊商或收取約 $100–$200 行政費）：',
+        bullets: [
+          '原登記人及新登記人之香港身份證副本',
+          '最近 3 個月內發出嘅公屋租約或水電煤住址證明',
+          '新登記人之自動轉帳／信用卡付款授權（如需更改付款方式）',
+        ],
+      },
+      {
+        heading: '3. 公屋調遷／新入伙新邨（如雋東邨、滿田邨、簡約公屋）貼士',
+        body: '如果獲派新落成公屋或簡約公屋，記得提前查詢新邨嘅「新入伙專屬優惠」——例如 HGC 新建屋苑專屬 2000M 光纖低至 $75／月並送 Wi-Fi 7 路由器及合約期內免費搬遷一次，性價比極高。',
+      },
+    ],
+    relatedLinks: [
+      { label: '查看公屋／居屋寬頻優惠比較', href: 'plans.html' },
+      { label: '查看新建屋苑及簡約公屋入伙優惠', href: 'new-estates.html' },
+    ],
+    relatedGuides: ['new-estate-broadband-guide', 'switch-isp-timeline'],
+  },
+  {
+    id: 'village-house-fiber-installation',
+    tag: '村屋光纖攻略',
+    date: '2026年12月4日',
+    readTime: '約 5 分鐘閱讀',
+    title: '村屋寬頻入屋覆蓋與拉線全攻略：新界村屋光纖拉線時間、入村費及三台計劃比較',
+    intro: '新界村屋（元朗、錦田、大埔、西貢、屯門、沙田村屋等）裝光纖寬頻，同市區屋苑最大分別在於「拉線工程」同「覆蓋差異」。點解隔籬屋拉到光纖，自己間屋未必拉到？村屋光纖拉線要等幾耐？申請前必睇以下攻略。',
+    sections: [
+      {
+        heading: '1. 點解同一條村，唔同屋號光纖覆蓋會唔同？',
+        body: '村屋光纖主幹通常沿車路或村公所附近鋪設光纖分線箱（FDH）。如果距離分線箱超過指定米數、中間隔住私人地段唔批准掘路／搭線，或者舊式村屋無預留入屋喉管，工程師就要視察外牆明線走位先可以確認能否安裝。',
+        bullets: [
+          '申請前第一步：提供準確村名、屋號及門牌，我哋免費幫你同時核實網上行、HKBN 及 HGC 三台覆蓋',
+          '如涉及外牆鑽孔入屋，租客記得預先徵得業主同意',
+        ],
+      },
+      {
+        heading: '2. 2026 三大電訊商村屋光纖計劃點揀好？',
+        body: '現時有提供村屋獨享光纖嘅主要供應商各有優勢：',
+        bullets: [
+          '香港寬頻 HKBN 村屋光纖：指定村屋 2500M 特價低至 $258／月（免安裝費），另有 200M 至 1000M 豁免 3 個月月費方案，享八成速度保證',
+          '網上行 Netvigator 村屋光纖：特選村屋 1000M 獨享光纖 $278／月（免安裝費），海外連線穩定，打機及在家工作首選',
+          'HGC 環電村屋光纖：提供 1G 及 2G 村屋方案（$319 起），可配旗艦 Wi-Fi 7 或雙機 Mesh 系統，適合三層村屋全屋覆蓋',
+        ],
+      },
+      {
+        heading: '3. 如果村屋暫時無光纖覆蓋點算？',
+        body: '如果村屋偏遠暫時未有光纖到戶，或者唔想等 2 至 3 星期拉線工程，可以直接選用 3HK 5G 家居寬頻（低至 $88／月免拉線插電即用），仲包 7 日試用保障。',
+      },
+    ],
+    relatedLinks: [
+      { label: '立即比較村屋光纖及 5G 寬頻計劃', href: '5g-village.html' },
+      { label: '閱讀 5G 家居寬頻深度評測', href: 'guides.html#5g-home-broadband-review' },
+    ],
+    relatedGuides: ['5g-home-broadband-review', 'village-5g-vs-fiber'],
+  },
+  {
+    id: '5g-home-broadband-review',
+    tag: '5G寬頻評測',
+    date: '2026年12月3日',
+    readTime: '約 5 分鐘閱讀',
+    title: '5G 家居寬頻深度評測 2026：3HK 5G 免拉線速度實測、FUP 限制及 7 日試用技巧',
+    intro: '近年 5G 家居寬頻成為村屋、唐樓、劏房及短期租客嘅熱門選擇，最平低至 $88／月就免拉線插電上網。但 5G 寬頻究竟實測有幾快？FUP 數據用爆之後會唔會慢到睇唔到片？本文為你詳細拆解。',
+    sections: [
+      {
+        heading: '1. 5G 家居寬頻實測網速與延遲表現',
+        body: '喺一般市區及接收良好嘅村屋窗邊位置，5G 家居寬頻下載速度普遍可達 150Mbps 至 500Mbps，上載約 30Mbps 至 80Mbps，足夠同時支援 2 至 3 部裝置播放 4K YouTube／Netflix、視像開會及日常上網。不過因為透過無線電波傳輸，打 FPS 競技遊戲嘅 Ping 值（約 20–40ms）會比光纖入屋（約 2–5ms）略高。',
+      },
+      {
+        heading: '2. 識揀「FUP 數據上限」定「真無限」計劃',
+        body: '揀 5G 家居寬頻前，一定要留意計劃包含幾多全速 5G 數據（FUP）：',
+        bullets: [
+          '3HK 5G $88（48個月）／$118（30個月）：每月首 300GB 全速 5G 數據，其後 4.5G 最高 100Mbps 無限任用——100Mbps 其實依然夠睇高清影片，一般 1–2 人家庭好難用爆',
+          '3HK 5G $118（48個月，500GB 版）：每月首 500GB 全速 5G，並免費送 Wi-Fi 6 Router（完約毋須歸還）',
+          '3HK 5G Wi-Fi 7 真無限版（$168／$178）：完全無 FUP 數據上限、不降速，適合每日大量下載或 3–4 人家庭',
+        ],
+      },
+      {
+        heading: '3. 善用「7 日試用保障」黃金測試法',
+        body: '3HK 5G 家居寬頻設有 7 日試用保障。拎部 5G Router 返屋企之後，第一日就要喺晚上 8 點至 11 點（全屋苑最多人上網嘅黃金時段）擺喺唔同窗台測速，確認接收穩定先保留使用；如果發現屋企位置處於訊號盲點，7 日內即可按條款退機取消，零風險試清楚。',
+      },
+    ],
+    relatedLinks: [
+      { label: '查看 3HK 5G 家居寬頻所有月費計劃', href: '5g-village.html' },
+      { label: '比較村屋光纖入屋計劃', href: '5g-village.html' },
+    ],
+    relatedGuides: ['village-house-fiber-installation', 'village-5g-vs-fiber'],
+  },
   {
     id: 'compare-hidden-terms',
     tag: '格價必讀',
-    date: '2026年12月5日',
+    date: '2026年12月2日',
     readTime: '約 5 分鐘閱讀',
     title: '香港家居寬頻點揀最抵？比較月費以外必睇 4 大隱藏條款與計價教學',
     intro: '好多香港人揀寬頻時，第一眼只會睇廣告上最大隻字嘅「每月幾多錢」。但實際簽約之後，先發現原來要畀幾百蚊安裝費、路由器完約要還機、或者中途搬屋要罰錢。想真正揀到性價比最高嘅寬頻計劃，必須學會計「真實平均月費」同檢查以下四大條款。',
@@ -392,11 +569,16 @@ const guideArticles = [
         body: '由於大廈機房租金、拉線成本同屋苑競爭程度唔同，同一間電訊商喺公屋、居屋同私樓嘅定價往往有別。部分屋苑更屬於電訊商「特選推廣屋苑」，可以享有比官網更平嘅街站／專線優惠價，所以申請前一定要用實際地址核實。',
       },
     ],
+    relatedLinks: [
+      { label: '一頁跨台篩選全港家居寬頻計劃', href: 'plans.html' },
+      { label: '進入 HGC 環電寬頻優惠專頁', href: 'hgc.html' },
+    ],
+    relatedGuides: ['hkbn-renewal-price-hike', 'speed-1000m-vs-2500m'],
   },
   {
     id: 'speed-1000m-vs-2500m',
     tag: '速度實測',
-    date: '2026年12月2日',
+    date: '2026年11月30日',
     readTime: '約 6 分鐘閱讀',
     title: '1000M、2000M 定 2500M 夠用？香港家庭網速實測與 Wi-Fi 7 路由器配搭全攻略',
     intro: '近年香港 2000M 同 2500M 光纖寬頻月費越嚟越親民，同 1000M 差距好多時只係幾十蚊。但唔少用家升級 2500M 之後，用手機測速依然只有 500–800Mbps，究竟係寬頻慢，定係屋企硬件未配合？一文幫你徹底搞清。',
@@ -424,6 +606,11 @@ const guideArticles = [
         body: 'Wi-Fi 7 最大優勢係支援 MLO（多重連接模式），可以同時用兩個頻段傳送數據，不但速度更高，打機延遲（Ping 值）亦更低、更抗干擾。喺香港呢類高密度屋苑（隔籬左右幾十個 Wi-Fi 訊號互相干擾），換一部支援 Wi-Fi 7 嘅路由器，就算用緊 1000M 寬頻都會覺得連線穩定好多。',
       },
     ],
+    relatedLinks: [
+      { label: '查看 2500M + Wi-Fi 7 寬頻計劃比較', href: 'plans.html' },
+      { label: '查看 HGC 2500M Wi-Fi 7 Mesh 組合', href: 'hgc.html' },
+    ],
+    relatedGuides: ['compare-hidden-terms', 'new-estate-broadband-guide'],
   },
   {
     id: 'village-5g-vs-fiber',
@@ -450,6 +637,10 @@ const guideArticles = [
         body: '如果你係租客、預計住 1–2 年、或者屋企只係普通睇片上網，揀 3HK 5G 寬頻（$88 300GB 或 $118 500GB）最慳錢；如果你係自住三層村屋、屋企多人打機或做剪片工作，就可以先經我哋免費核實你間屋有冇 HKBN（$258 起）、網上行（$278）或 HGC 村屋光纖覆蓋。',
       },
     ],
+    relatedLinks: [
+      { label: '比較所有村屋光纖及 5G 寬頻計劃', href: '5g-village.html' },
+    ],
+    relatedGuides: ['village-house-fiber-installation', '5g-home-broadband-review'],
   },
   {
     id: 'switch-isp-timeline',
@@ -478,6 +669,11 @@ const guideArticles = [
         body: '如果屋企用緊舊台送嘅電郵信箱或者家居電話號碼，記得提早備份電郵，並喺申請新台時同時辦理「攜號轉台（固網電話轉台）」，唔好直接取消舊台，否則舊電話號碼會被收回。',
       },
     ],
+    relatedLinks: [
+      { label: '查看全港轉台優惠比較', href: 'plans.html' },
+      { label: '閱讀網上行 Cut 台流程詳解', href: 'guides.html#netvigator-termination-guide' },
+    ],
+    relatedGuides: ['hkbn-renewal-price-hike', 'netvigator-termination-guide'],
   },
   {
     id: 'new-estate-broadband-guide',
@@ -501,6 +697,11 @@ const guideArticles = [
         ],
       },
     ],
+    relatedLinks: [
+      { label: '查看新建屋苑及簡約公屋入伙優惠', href: 'new-estates.html' },
+      { label: '閱讀公屋寬頻轉名及調遷攻略', href: 'guides.html#public-housing-broadband-transfer' },
+    ],
+    relatedGuides: ['public-housing-broadband-transfer', 'speed-1000m-vs-2500m'],
   },
 ];
 

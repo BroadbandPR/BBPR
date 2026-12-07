@@ -404,7 +404,13 @@
     <div class="copy">© ${new Date().getFullYear()} ${SITE.name}（${SITE.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${SITE.updatedAt}。</div>
     </div></footer>
 
-    <a class="wa-float" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 聯絡</a>`;
+    <a class="wa-float" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 聯絡</a>
+    <nav class="mob-bnav" aria-label="手機版快捷導航">
+      <a class="mob-bnav-item" href="/plans.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg><span>家居寬頻</span></a>
+      <a class="mob-bnav-item" href="/5g-village.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg><span>村屋/5G</span></a>
+      <a class="mob-bnav-item" href="/new-estates.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg><span>新建屋苑</span></a>
+      <a class="mob-bnav-item wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG}<span>WhatsApp報價</span></a>
+    </nav>`;
   }
 
   function renderDirectory(estates) {

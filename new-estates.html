@@ -35,7 +35,7 @@ const body = () => `
   </div>
 
   ${section({ alt: true, eyebrow: 'HGC 環電入伙專屬', title: '新建屋苑新入伙專屬 2000M 光纖計劃', desc: '全線豁免安裝費、送 Wi-Fi 7 路由器，合約期內更豁免搬遷費一次。',
-    children: addrBanner('新建屋苑入伙優惠') + planCards('ne', {
+    children: promoTrustBanner('新建屋苑入伙專屬優惠・名額有限') + addrBanner('新建屋苑入伙優惠') + planCards('ne', {
       rows: newEstates.plans,
       emptyLabel: '新建屋苑入伙優惠',
       spec4Label: '贈品／路由器',
@@ -59,7 +59,9 @@ const body = () => `
       </div>
     ` })}
 
-  ${section({ alt: true, eyebrow: '熱門新入伙區域', title: '重點新盤及屋苑覆蓋進度', desc: '如果你嘅新屋苑未列出，直接 WhatsApp 屋苑名稱即可免費幫你查最新拉線進度。',
+  ${section({ alt: true, children: quickCallbackForm('家居寬頻（跨台比較）') })}
+
+  ${section({ eyebrow: '熱門新入伙區域', title: '重點新盤及屋苑覆蓋進度', desc: '如果你嘅新屋苑未列出，直接 WhatsApp 屋苑名稱即可免費幫你查最新拉線進度。',
     children: `<div class="grid g2">${newEstates.featured.map((e) => `
       <div class="card tone-green">
         <span class="tag">${e.district}・${e.type}</span>

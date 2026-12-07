@@ -84,7 +84,7 @@ const body = () => `
   </div>
 
   ${section({ id: 'plans', alt: true, eyebrow: '按公司分類／全部比較', title: '村屋光纖及 5G 寬頻最新計劃', desc: '手機版直向卡片顯示，無需左右滑動即可睇清月費、路由器及優惠。',
-    children: addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
+    children: promoTrustBanner('村屋光纖及 5G 寬頻底價表・每日核實') + addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
 
   ${section({ children: `<div class="split">
     <div>
@@ -101,7 +101,9 @@ const body = () => `
     </div>
   </div>` })}
 
-  ${section({ alt: true, eyebrow: '常見問題', title: '村屋／5G 寬頻常見問題', children: faq(village5g.faqs) })}
+  ${section({ alt: true, children: quickCallbackForm('村屋光纖 / 5G 寬頻') })}
+
+  ${section({ eyebrow: '常見問題', title: '村屋／5G 寬頻常見問題', children: faq(village5g.faqs) })}
 `;
 
 renderPage({

@@ -1336,3 +1336,188 @@ img.co-logo {
     padding: 2px 4px !important;
   }
 }
+
+
+/* ---------- 優惠倒數／本月更新日期信任標籤 ---------- */
+.trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, #ECFDF5 0%, #EFF6FF 100%);
+  border: 1px solid #BCE3CC;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: var(--navy-dark);
+}
+.trust-left { display: flex; align-items: center; gap: 8px; }
+.trust-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(18, 161, 80, 0.18);
+  flex: none;
+}
+.trust-right { display: flex; align-items: center; gap: 6px; color: #334155; }
+.trust-right b {
+  background: var(--navy);
+  color: #fff;
+  font-size: 12.5px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 30 秒留電話免費覆蓋查詢小表單 ---------- */
+.cb-card {
+  background: linear-gradient(135deg, #071D40 0%, #0B2A5B 65%, #123B7A 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-md);
+}
+.cb-badge {
+  display: inline-block;
+  background: rgba(74, 222, 128, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #86EFAC;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.cb-head h3 { font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 6px; }
+.cb-head p { font-size: 14.5px; color: #CBD9EE; margin: 0 0 18px; }
+.cb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cb-field { display: flex; flex-direction: column; gap: 5px; }
+.cb-field label { font-size: 12.5px; font-weight: 700; color: #BAE6FD; }
+.cb-field input,
+.cb-field select {
+  width: 100%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 14.5px;
+  font-family: inherit;
+  outline: none;
+}
+.cb-field input:focus,
+.cb-field select:focus { border-color: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+.cb-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.cb-submit {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 24px;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 6px 18px rgba(18, 161, 80, 0.35);
+}
+.cb-submit:hover { background: var(--green-d); transform: translateY(-1px); }
+.cb-privacy { font-size: 12.5px; color: #A9BCE0; }
+.cb-msg { display: none; margin-top: 14px; border-radius: 12px; padding: 12px 15px; font-size: 14px; }
+.cb-msg.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.cb-msg.err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+.cb-msg.ok { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+
+/* ---------- 攻略文章內部互連區塊 ---------- */
+.reader-related-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.reader-related-box h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy-dark);
+  margin: 0 0 10px;
+}
+.reader-related-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.reader-related-guides { display: grid; gap: 8px; }
+.related-guide-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy-dark);
+  cursor: pointer;
+  font-family: inherit;
+}
+.related-guide-btn b { margin-left: auto; color: var(--sky-d); font-size: 13px; white-space: nowrap; }
+.related-guide-btn:hover { border-color: var(--sky); background: #F0F9FF; }
+
+/* ---------- 手機版底部固定 4 格導航欄 ---------- */
+.mob-bnav { display: none; }
+
+@media (max-width: 960px) {
+  .cb-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  body { padding-bottom: 66px; }
+  .wa-float { display: none !important; }
+  .cb-card { padding: 20px 16px; }
+  .cb-head h3 { font-size: 19px; }
+  .cb-grid { grid-template-columns: 1fr; }
+  .cb-submit { width: 100%; }
+  .trust-bar { padding: 9px 12px; font-size: 12.5px; }
+  .mob-bnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(7, 29, 64, 0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mob-bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--grey);
+    padding: 4px 2px;
+  }
+  .mob-bnav-item.on { color: var(--sky-d); }
+  .mob-bnav-item.wa {
+    background: var(--green);
+    color: #fff !important;
+  }
+}

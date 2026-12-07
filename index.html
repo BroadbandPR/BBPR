@@ -133,6 +133,7 @@ const body = () => `
 
   ${section({ id: 'featured', alt: true, eyebrow: '本月精選王牌', title: '最受歡迎家居寬頻優惠', desc: '為你精選各大電訊商最抵入門及極速方案。想睇齊全部計劃或按屋苑類型篩選，可按下方按鈕進入完整比較頁或各公司專頁。',
     children: `
+      ${promoTrustBanner()}
       <div class="feat-grid">${featuredPicks.map(renderFeaturedCard).join('')}</div>
       <div class="route-bar">
         <div class="route-bar-main">
@@ -147,6 +148,8 @@ const body = () => `
         </div>
       </div>
     ` })}
+
+  ${section({ id: 'callback', children: quickCallbackForm('家居寬頻（跨台比較）') })}
 
   ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
     children: `<div class="grid g3">${seoCategories.map((c) => `
