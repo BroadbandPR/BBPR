@@ -283,10 +283,7 @@ const seoCategories = [
     badge: '村屋／免拉線',
     title: '村屋／5G 家居寬頻',
     desc: '住村屋、唐樓或者舊樓冇光纖入屋？3HK 5G 家居寬頻低至 $88／月免拉線插電即用，另有網上行、HKBN 及 HGC 村屋 1000M／2000M／2500M 光纖入屋方案。',
-    splitImg: [
-      { src: 'img-village.jpg', label: '村屋光纖', alt: '香港村屋寬頻' },
-      { src: 'img-5g-router.jpg', label: '5G Router', alt: '5G 家居寬頻路由器' }
-    ],
+    img: 'img-village.jpg',
     alt: '香港村屋光纖及 5G Router 家居寬頻方案',
     cta: '查看村屋／5G 寬頻計劃 →',
     href: '5g-village.html',
