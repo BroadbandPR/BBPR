@@ -1125,3 +1125,113 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
   .plan-grid, .filter-layout .plan-grid { grid-template-columns: 1fr; }
   .estate-seo-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- SEO 頁面簡介區塊 ---------- */
+.seo-intro-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+.seo-intro-box h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy-dark);
+  margin: 0 0 10px;
+}
+.seo-intro-box p {
+  font-size: 14.5px;
+  color: var(--grey);
+  line-height: 1.8;
+  margin: 0 0 14px;
+}
+.seo-kw-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.seo-kw {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #EEF4FC;
+  border: 1px solid #D6E4F7;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .seo-intro-box { padding: 18px 16px; }
+  .seo-intro-box h2 { font-size: 18px; }
+}
+
+/* ---------- 精簡公司 Logo 流動光管 (Marquee) ---------- */
+.logo-marquee {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+}
+.logo-marquee::before,
+.logo-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.logo-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0) 100%);
+}
+.logo-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #fff 0%, rgba(255,255,255,0) 100%);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: marqueeScroll 28s linear infinite;
+}
+.logo-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid #E8EEF5;
+  border-radius: 9px;
+  box-shadow: 0 1px 4px rgba(11, 42, 91, 0.04);
+  flex: none;
+  transition: border-color .18s, transform .18s;
+}
+.marquee-item:hover {
+  border-color: var(--sky);
+  transform: translateY(-1px);
+}
+.marquee-item img {
+  height: 20px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  display: block;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (max-width: 760px) {
+  .logo-marquee { padding: 8px 0; }
+  .logo-marquee::before, .logo-marquee::after { width: 24px; }
+  .marquee-track { gap: 9px; animation-duration: 22s; }
+  .marquee-item { height: 32px; padding: 5px 11px; border-radius: 8px; }
+  .marquee-item img { height: 17px; max-width: 80px; }
+}

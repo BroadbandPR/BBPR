@@ -53,10 +53,39 @@ const footer = () => `<footer><div class="container"><div class="ft">
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
 </div></footer>`;
 
+
+const MARQUEE_LOGOS = [
+  { src: 'logo-hkbn.png', alt: '香港寬頻 HKBN', href: 'hkbn.html' },
+  { src: 'logo-netvigator.png', alt: '網上行 Netvigator', href: 'netvigator.html' },
+  { src: 'logo-hgc.png', alt: 'HGC 環電寬頻', href: 'hgc.html' },
+  { src: 'logo-icable.png', alt: '有線寬頻 i-CABLE', href: 'plans.html' },
+  { src: 'logo-3hk.png', alt: '3HK 5G 家居寬頻', href: '5g-village.html' },
+  { src: 'logo-smartone.png', alt: 'SmarTone', href: 'mobile.html' },
+  { src: 'logo-csl.png', alt: 'csl.', href: 'mobile.html' },
+  { src: 'logo-cmhk.png', alt: '中國移動香港 CMHK', href: 'mobile.html' },
+];
+
+function logoMarquee() {
+  const items = MARQUEE_LOGOS.map((l) =>
+    `<a class="marquee-item" href="${l.href}" title="${escHtml(l.alt)}"><img src="${l.src}" alt="${escHtml(l.alt)}" loading="lazy"></a>`
+  ).join('');
+  return `<div class="logo-marquee" aria-label="涵蓋香港主要電訊供應商"><div class="marquee-track">${items}${items}</div></div>`;
+}
+
 const section = ({ id, alt, eyebrow, title, desc, children }) =>
   `<section id="${id || ''}" class="${alt ? 'alt' : ''}"><div class="container">
     ${eyebrow || title ? `<div class="sec-head">${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}${title ? `<h2>${title}</h2>` : ''}${desc ? `<p>${desc}</p>` : ''}</div>` : ''}
     ${children}</div></section>`;
+
+
+const seoIntroSection = (info) => {
+  if (!info) return '';
+  return `<section class="alt"><div class="container"><div class="seo-intro-box">
+    <h2>${escHtml(info.title)}</h2>
+    <p>${escHtml(info.text)}</p>
+    ${info.keywords && info.keywords.length ? `<div class="seo-kw-list">${info.keywords.map((k) => `<span class="seo-kw"># ${escHtml(k)}</span>`).join('')}</div>` : ''}
+  </div></div></section>`;
+};
 
 const cta = (o = {}) => `<div class="cta"><div class="container">
   <h2>${o.title || '想知你屋苑或公司有冇更平嘅報價？'}</h2>
@@ -389,6 +418,7 @@ function renderPage(cfg) {
 
   document.getElementById('app').innerHTML = header(cfg.current)
     + cfg.body()
+    + seoIntroSection(cfg.seoIntro)
     + cta(cfg.cta)
     + footer()
     + waLink('WhatsApp 聯絡', 'wa-float');
