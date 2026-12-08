@@ -135,7 +135,7 @@ const companyPlans = {
     plans: [
       { provider: '香港寬頻 HKBN', title: '1000M 光纖送 3 個月 + Wi-Fi 7', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '1000M', avgPrice: 89.8, price: 98, origLabel: '原價 HK$98／月（送 3 個月月費）', contract: '36 個月', install: '豁免安裝費', router: '送 TP-Link Wi-Fi 7 BE220', note: '享八成速度保證，送 3 個月月費後平均 $89.8／月', tag: '平均$89.8' },
       { provider: '香港寬頻 HKBN', title: '1000M 光纖送 2 個月（短約）', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '1000M', avgPrice: 89.8, price: 98, origLabel: '原價 HK$98／月（送 2 個月月費）', contract: '24 個月', install: '豁免安裝費', router: '—', note: '24 個月短約，送 2 個月月費後平均 $89.8／月', tag: '短約平均$89.8' },
-      { provider: '香港寬頻 HKBN', title: '2500M 極速光纖豁免 3 個月', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '2500M', avgPrice: 129.5, price: 148, origLabel: '原價 HK$148／月（豁免 3 個月月費）', contract: '24 個月', install: '豁免安裝費', router: '送 TP-Link BE230 Wi-Fi 7 + 家居電話', note: '豁免 3 個月月費後平均 $129.5／月，多裝置及打機首選', tag: '平均$129.5' },
+      { provider: '香港寬頻 HKBN', title: '2500M 極速光纖豁免 3 個月', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '2500M', avgPrice: 129, price: 148, origLabel: '原價 HK$148／月（豁免 3 個月月費・平均約 $129）', contract: '24 個月', install: '豁免安裝費', router: '送 TP-Link BE230 Wi-Fi 7 + 家居電話', note: '豁免 3 個月月費後平均約 $129／月，多裝置及打機首選', tag: '平均$129' },
       { provider: '香港寬頻 HKBN', title: '1000M 光纖送 $1000 惠康券', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '1000M', avgPrice: 95, price: 123, origLabel: '原價 HK$123／月（扣 $1000 惠康券後平均）', contract: '36 個月', install: '豁免安裝費', router: '送 $1000 惠康券 + Wi-Fi 7 BE220', note: '扣除 $1000 惠康現金券後實際平均月費約 $95', tag: '送$1000券' },
       { provider: '香港寬頻 HKBN', title: '1000M Mesh Wi-Fi 7 組合', type: '指定屋苑', types: ['公屋/居屋', '私樓'], speed: '1000M', price: 128, contract: '36 個月', install: '豁免安裝費', router: '送 TP-Link BE25 × 2 (Wi-Fi 7 Mesh)', note: '兩件套裝覆蓋逾 1000 呎，解決大單位及多房死角', tag: 'Mesh 兩件裝' },
       { provider: '香港寬頻 HKBN', title: '娛樂組合一：2×1000M 雙線光纖 + Disney+／愛奇藝 + myTV SUPER', type: '娛樂組合', types: ['公屋/居屋', '私樓', '娛樂組合'], speed: '2×1000M（雙線）', price: 129, contract: '24 個月', install: '豁免安裝費', router: '12個月 Disney+ 或 24個月愛奇藝（二選一）+ 12個月 myTV SUPER', note: '2×1000M 雙線寬頻，送 12 個月 myTV SUPER，另加 12 個月 Disney+ 或 24 個月愛奇藝二選一（平均月費 $129）', tag: '雙線娛樂組合' },
@@ -153,7 +153,7 @@ const companyPlans = {
       { provider: '網上行 Netvigator', title: '1000M 獨享光纖入屋連路由器（私樓）', type: '私樓', types: ['私樓'], speed: '1000M', price: 108, contract: '36 個月', install: '免安裝費', router: 'Huawei BE3 Wi-Fi 7 路由器', note: '包 Now TV 探索或國際新聞組合、豁免搬遷費、家居電話線服務、可加購每月 $68 換購指定家電', tag: '送Wi-Fi 7' },
       { provider: '網上行 Netvigator', title: '1000M 獨享光纖入屋連 Disney+（公屋/居屋）', type: '公屋/居屋', types: ['公屋/居屋'], speed: '1000M', price: 128, contract: '36 個月', install: '免安裝費', router: '租用 Linksys EA9350 Wi-Fi 6', note: '包 12 個月 Disney+、搬遷費津貼 $1,000、Now TV 探索或國際新聞組合、可加 $38 升級機頂盒', tag: '連Disney+' },
       { provider: '網上行 Netvigator', title: '1000M 獨享光纖入屋連 Disney+（私樓）', type: '私樓', types: ['私樓'], speed: '1000M', price: 128, contract: '36 個月', install: '免安裝費', router: '租用 Linksys EA9350 Wi-Fi 6', note: '包 12 個月 Disney+、免搬遷費、Now TV 探索或國際新聞組合、可加 $38 升級機頂盒', tag: '連Disney+' },
-      { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋（公屋/居屋）', type: '公屋/居屋', types: ['公屋/居屋'], speed: '2500M', price: 156, contract: '36 個月', install: '免安裝費', router: '按電訊商安排', note: '包 Now TV 基本台及二選一組合、家居電話線服務、免搬遷費、+$68 換購精美家電', tag: '高速2500M' },
+      { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋（公屋/居屋）', type: '公屋/居屋', types: ['公屋/居屋'], speed: '2500M', price: 149, contract: '36 個月', install: '免安裝費', router: '按電訊商安排', note: '包 Now TV 基本台及二選一組合、家居電話線服務、免搬遷費、+$68 換購精美家電', tag: '高速2500M' },
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋連 Disney+（公屋/居屋）', type: '公屋/居屋', types: ['公屋/居屋'], speed: '2500M', price: 158, contract: '36 個月', install: '免安裝費', router: '租用 Huawei V281S Wi-Fi 7', note: '包 12 個月 Disney+、家居固網電話、搬遷費津貼 $1,000、Now TV 組合、可加 $38 升級機頂盒', tag: '2500M+Disney+' },
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋（私樓）', type: '私樓', types: ['私樓'], speed: '2500M', price: 176, contract: '36 個月', install: '免安裝費', router: '按供應商安排', note: '包 Now TV 探索或國際新聞組合、家居電話線服務、免搬遷費、+$68 換購精美家電', tag: '高速2500M' },
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋連 Disney+（私樓）', type: '私樓', types: ['私樓'], speed: '2500M', price: 178, contract: '36 個月', install: '免安裝費', router: '租用 Huawei V281S Wi-Fi 7', note: '包 12 個月 Disney+、Now TV 探索或國際新聞組合、豁免搬遷費、可加購每月 $68 換購指定家電', tag: '2500M+Disney+' },
@@ -365,8 +365,98 @@ const newEstates = {
   ],
 };
 
-// ---------- 寬頻攻略文章索引（共 18 篇獨立 SEO 專頁） ----------
+// ---------- 寬頻攻略文章索引（共 27 篇獨立 SEO 專頁） ----------
 const guideArticles = [
+  {
+    "slug": "article-5g-vs-fiber-gaming-2026",
+    "legacyId": "5g-vs-fiber-gaming-2026",
+    "category": "公居屋、新樓與村屋 5G",
+    "tag": "5G打機與實測",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "5G 家居寬頻好唔好？2026 5G Wi-Fi 打機延遲（Ping/Jitter）、優缺點與光纖入屋對比全解析",
+    "summary": "5G 家居寬頻（5G Wi-Fi）最大優點係免拉線、插電即用、搬屋可帶走及打破村屋／唐樓光纖限制（月費低至 $88 起）；但由於經無線電波傳送，室內速度（約 100–500Mbps）及打機延遲（Ping 值約 20–50ms）會受牆壁阻隔、天氣及基站繁忙度影響。手遊及日常煲劇完全勝任，硬核 PC 射擊競技玩家則建議優先選光纖入屋。"
+  },
+  {
+    "slug": "article-hkbn-vs-hgc-2026",
+    "legacyId": "hkbn-vs-hgc-2026",
+    "category": "格價避伏與合約條款",
+    "tag": "HKBN vs HGC",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "香港寬頻 HKBN vs HGC 環電 2026 大比拼：月費、平均價、Wi-Fi 7 路由器及合約彈性全面對比",
+    "summary": "2026 年香港寬頻（HKBN）與 HGC 環電各有鮮明優勢：追求最低公居屋入門價（1000M $75）、12 個月超短約（$109–$179）或新建屋苑 2000M $75 連華為 Wi-Fi 7 一體機首選 HGC；重視八成速度保證、送月費平均 $89.8（1000M）／平均 $129（2500M）、$1,000 惠康券或 Disney+／Netflix／myTV SUPER 娛樂組合則首選 HKBN。"
+  },
+  {
+    "slug": "article-fiber-isp-comparison-2026",
+    "legacyId": "fiber-isp-comparison-2026",
+    "category": "格價避伏與合約條款",
+    "tag": "四大電訊商比較",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "2026 光纖寬頻上網邊間好？HKBN、HGC、網上行 Netvigator 及有線寬頻 i-CABLE 四大供應商全面比較",
+    "summary": "2026 年香港四大固網光纖供應商各有清晰定位：公居屋追求全場最低月費首選有線寬頻 i-CABLE（1000M $68 起）或 HGC 環電（1000M $75 起）；追求平均月費抵玩兼送 Wi-Fi 7／娛樂組合選香港寬頻 HKBN（1000M 平均 $89.8／2500M 平均 $129）；重視海外打機低延遲及全港最高覆蓋選網上行 Netvigator（1000M $108 連 Huawei Wi-Fi 7／2500M $149 起）。"
+  },
+  {
+    "slug": "article-hkbn-review-2026",
+    "legacyId": "hkbn-review-2026",
+    "category": "格價避伏與合約條款",
+    "tag": "供應商實評",
+    "date": "2026年12月8日",
+    "readTime": "約 5 分鐘閱讀",
+    "title": "香港寬頻好唔好？2026 HKBN 服務評價、八成速度保證、優缺點分析與最新計劃全覽",
+    "summary": "香港寬頻（HKBN）擁有覆蓋全港逾 230 萬住戶嘅自建光纖入屋（FTTH）網絡，2026 年最大賣點係送月費後平均月費極具競爭力（1000M 平均 $89.8、2500M 短約平均 $129）、全線豁免安裝費、設有「八成速度保證」及 365 天彈性生效日期；缺點則是優惠僅限指定屋苑，以及舊客合約到期前須主動格價避免續約加價。"
+  },
+  {
+    "slug": "article-5g-4-providers-2026",
+    "legacyId": "5g-4-providers-2026",
+    "category": "公居屋、新樓與村屋 5G",
+    "tag": "2026 5G全比較",
+    "date": "2026年12月8日",
+    "readTime": "約 8 分鐘閱讀",
+    "title": "2026 香港 5G 家居寬頻（5G Wi-Fi）四大供應商終極比較｜3HK vs CSL vs SmarTone vs CMHK 最新月費表",
+    "summary": "2026 年香港 5G 家居寬頻（5G Wi-Fi）由 3HK、CSL、SmarTone 及 CMHK 四大電訊商提供，全部免拉線插電即用。追求最低月費、Router 完約免還及無限轉地址首選 3HK（$88 起＋7 日試用）；需要 12 個月超短約或淨 SIM 選 SmarTone（$98／$188 起）；入門租用 Wi-Fi 7 選 CMHK（$88 起）；重視市區穩定及門市自取優惠選 CSL（$108 起）。"
+  },
+  {
+    "slug": "article-2500m-showdown-2026",
+    "legacyId": "2500m-showdown-2026",
+    "category": "網速實測與 Wi-Fi 7 設備",
+    "tag": "2500M大比拼",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "2026 香港 2500M 光纖寬頻大比拼：HKBN 平均 $129、HGC $139、網上行 $149 邊間最抵？",
+    "summary": "2026 年 2500M 極速光纖月費已大幅回落至貼近傳統 1000M 水平：香港寬頻 HKBN 24 個月短約豁免 3 個月後平均只需 $129／月（送 TP-Link BE230 Wi-Fi 7）；HGC 環電 36 個月 $139／月（送 TP-Link Deco BE25 Wi-Fi 7 Mesh 系統）；網上行 Netvigator 36 個月 $149／月起（包 Now TV 組合及免搬遷費）。"
+  },
+  {
+    "slug": "article-hgc-review-2026",
+    "legacyId": "hgc-review-2026",
+    "category": "格價避伏與合約條款",
+    "tag": "供應商實評",
+    "date": "2026年12月8日",
+    "readTime": "約 5 分鐘閱讀",
+    "title": "HGC 寬頻好唔好？2026 HGC 環電寬頻真實評價、優缺點分析與最新計劃全覽",
+    "summary": "HGC 環電寬頻（前稱和記寬頻）擁有獨立自家光纖入屋網絡，2026 年最大優勢係性價比極高（公居屋 1000M $75 起、私樓包機 $89、2500M 連 Wi-Fi 7 Mesh $139、新建屋苑 2000M $75）兼設罕見 12 個月短約，熱線接通及維修效率亦顯著提升；缺點係不設實體門市及部分包機合約期為 39 個月。"
+  },
+  {
+    "slug": "article-2026-new-estate-guide",
+    "legacyId": "2026-new-estate-guide",
+    "category": "公居屋、新樓與村屋 5G",
+    "tag": "2026新入伙攻略",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "2026 新入伙寬頻指南：裕興苑、雋東邨、啟盈苑、宏緻苑等新居屋及簡約公屋「先安裝、後生效」全攻略",
+    "summary": "2026 年香港迎來多個大型新公屋、新居屋及簡約公屋入伙潮（包括裕興苑、雋東邨、啟盈苑、啟德世運道簡約公屋、錦柏苑、宏緻苑、滿田邨、古雋邨、鳳凰嶺邨及麗玥苑等）。電訊商為搶新客推出歷史低價（如 HGC 新入伙 2000M $75／月連 Wi-Fi 7 一體機及免搬遷費），並支援「先安裝、後生效」，裝修期先拉線、正式入伙先開始計月費。"
+  },
+  {
+    "slug": "article-hgc-huawei-wifi7-all-in-one",
+    "legacyId": "hgc-huawei-wifi7-all-in-one",
+    "category": "網速實測與 Wi-Fi 7 設備",
+    "tag": "設備實測",
+    "date": "2026年12月8日",
+    "readTime": "約 6 分鐘閱讀",
+    "title": "HGC 新入伙 2000M 寬頻送華為 Wi-Fi 7 一體機評測：光貓路由二合一 5 大優勢與弱電箱實測",
+    "summary": "HGC 新建屋苑 2000M 光纖計劃（$75／月免安裝費）配備華為新一代「光纖數據機（ONT）＋ Wi-Fi 7 路由器」二合一網關，將傳統兩部機簡化為一部機、只需一個電插座，極度適合空間緊絀嘅新居屋及公屋弱電箱。連接機身 2.5GE 網口有線實測下載可達 ~1,900+ Mbps、Ping 值僅 3–5ms。"
+  },
   {
     "slug": "article-hkbn-renewal",
     "legacyId": "hkbn-renewal-price-hike",
@@ -511,11 +601,11 @@ const guideArticles = [
     "slug": "article-village-fiber-guide",
     "legacyId": "village-house-fiber-installation",
     "category": "公居屋、新樓與村屋 5G",
-    "tag": "村屋光纖攻略",
-    "date": "2026年12月4日",
-    "readTime": "約 5 分鐘閱讀",
-    "title": "村屋寬頻入屋覆蓋與拉線全攻略：光纖箱距離上限、架空拉線及業主同意書",
-    "summary": "村屋光纖由村口戶外光纖分線箱（DP Box）拉線入屋，有效距離上限一般為 150 至 300 米，多數採用燈柱架空拉線至外牆再鑽小孔入屋。若拉線須經過鄰居外牆或私人路段，須先取得相關業主或村公所同意書。"
+    "tag": "村屋光纖工程",
+    "date": "2026年12月8日",
+    "readTime": "約 7 分鐘閱讀",
+    "title": "村屋光纖寬頻覆蓋全攻略 2026｜光纖分線箱距離、地底暗喉／飛線／滿 Port 工程做法詳解",
+    "summary": "即使同一條村已有電訊商光纖主幹（「有網絡」），亦唔代表每間村屋都能直接安裝（「有覆蓋」）。關鍵取決於村屋與戶外光纖分線箱（DP Box）嘅距離（50米內通常免額外費、50–100米視乎環境、超過100米或須數百至數千元工程報價），以及地底暗喉是否淤塞、經過他人土地或私家路路權、光纖箱有冇「滿 Port」四大工程條件。"
   },
   {
     "slug": "article-5g-broadband-review",

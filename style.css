@@ -1771,3 +1771,5 @@ header nav.main .btn-wa:hover {
   .guide-hub-grid { grid-template-columns: 1fr; }
   .guide-hub-card { padding: 18px 16px; }
 }
+
+.reader-table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 16px; -webkit-overflow-scrolling: touch; }
