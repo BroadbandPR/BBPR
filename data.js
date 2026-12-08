@@ -38,7 +38,7 @@ const serviceTypes = [
     id: 'business',
     label: '商業寬頻',
     icon: 'office',
-    desc: '比較 HGC、HKBN 企業及 HKT 商業光纖，支援固定 IP、對稱上下載及商業級 SLA 保障。',
+    desc: '比較 HGC（$118起）、HKBN 企業（$138起）及 HKT 商業光纖（$238起），支援固定 IP、Wi-Fi 7 及商業級 SLA 保障。',
     href: 'business.html',
     page: 'business.html',
   },
@@ -143,6 +143,7 @@ const companyPlans = {
       { provider: '香港寬頻 HKBN', title: '娛樂組合三：1000M 光纖 + Wi-Fi 7 + 5G手機Plan + OTT娛樂3選1', type: '娛樂組合', types: ['公屋/居屋', '私樓', '娛樂組合'], speed: '1000M + 5G手機Plan', price: 199, contract: '24 個月', install: '豁免安裝費', router: 'TP-Link Wi-Fi 7 BE220 + Disney+ / HBO Max / Netflix 3選1（24個月）', note: '一個月費包齊 1000M 光纖、TP-Link BE220 Wi-Fi 7 Router、5G 手機計劃及 OTT 娛樂 3 選 1（Disney+ / HBO Max / Netflix 各 24 個月）', tag: '全能4合1組合' },
       { provider: '香港寬頻 HKBN', title: '娛樂組合四：1000M 光纖 + KKBOX 個人計劃（24個月）', type: '娛樂組合', types: ['公屋/居屋', '私樓', '娛樂組合'], speed: '1000M', price: 139, contract: '24 個月', install: '豁免安裝費', router: 'KKBOX 個人計劃（24個月）', note: '1000M 光纖寬頻連 24 個月 KKBOX 個人無損音樂計劃，豁免安裝費', tag: '連KKBOX 24個月' },
       { provider: '香港寬頻 HKBN', title: '娛樂組合五：1000M 光纖 + WeTV（24個月）', type: '娛樂組合', types: ['公屋/居屋', '私樓', '娛樂組合'], speed: '1000M', price: 129, contract: '24 個月', install: '豁免安裝費', router: 'WeTV（24個月）', note: '1000M 光纖寬頻連 24 個月 WeTV 影視會籍，豁免安裝費', tag: '連WeTV 24個月' },
+      { provider: '香港寬頻 HKBN', title: '新建屋苑入伙優惠：2×1000M 雙連接光纖（36個月）', type: '新建屋苑', types: ['新建屋苑'], speed: '2×1000M (雙連接)', price: 75, contract: '36 個月', install: '豁免（價值 $680）', router: '送 TP-Link Archer BE220 Wi-Fi 7 + 12個月 myTV SUPER + 家居電話', note: '新入伙專屬！包主線＋1000M雙連接副線（共2×1000M）、TP-Link BE220 Wi-Fi 7 路由器、12個月 myTV SUPER 基本版（智能電視版）、36個月家居電話及最多 365 日延遲生效日', tag: 'HKBN入伙$75' },
     ],
   },
   netvigator: {
@@ -157,6 +158,7 @@ const companyPlans = {
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋連 Disney+（公屋/居屋）', type: '公屋/居屋', types: ['公屋/居屋'], speed: '2500M', price: 158, contract: '36 個月', install: '免安裝費', router: '租用 Huawei V281S Wi-Fi 7', note: '包 12 個月 Disney+、家居固網電話、搬遷費津貼 $1,000、Now TV 組合、可加 $38 升級機頂盒', tag: '2500M+Disney+' },
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋（私樓）', type: '私樓', types: ['私樓'], speed: '2500M', price: 176, contract: '36 個月', install: '免安裝費', router: '按供應商安排', note: '包 Now TV 探索或國際新聞組合、家居電話線服務、免搬遷費、+$68 換購精美家電', tag: '高速2500M' },
       { provider: '網上行 Netvigator', title: '2500M 獨享光纖入屋連 Disney+（私樓）', type: '私樓', types: ['私樓'], speed: '2500M', price: 178, contract: '36 個月', install: '免安裝費', router: '租用 Huawei V281S Wi-Fi 7', note: '包 12 個月 Disney+、Now TV 探索或國際新聞組合、豁免搬遷費、可加購每月 $68 換購指定家電', tag: '2500M+Disney+' },
+      { provider: '網上行 Netvigator', title: '新建屋苑入伙優惠：1000M 獨享光纖連路由器（36個月）', type: '新建屋苑', types: ['新建屋苑'], speed: '1000M', price: 78, contract: '36 個月', install: '免安裝費', router: '送 Wi-Fi 路由器', note: '新建屋苑新入伙專屬 1000M 獨享光纖優惠，豁免安裝費並包 Wi-Fi 路由器', tag: '網上行入伙$78' },
     ],
   },
   icable: {
@@ -246,24 +248,20 @@ const businessCompanies = {
   },
   hkbn_biz: {
     name: '香港寬頻 HKBN 企業方案',
-    note: '全港唯一三重光纖網絡備援（HKBN + 新世界 + 滙港），設企業級 SLA。可加配商業直線 $40／月（包來電顯示及飛線）或 IP Phone $78／月。',
+    note: '全港唯一三重光纖網絡備援（HKBN + 新世界 + 滙港），24 個月合約期。5000M Wi-Fi 計劃免安裝費並送 $500 麥當勞現金券；2500M 計劃包 Wi-Fi 7 Router ×1。',
     plans: [
-      { provider: '香港寬頻 HKBN', title: '商業 500M 企業光纖', type: '商業寬頻', speed: '500M', price: 138, contract: '24 個月', install: '$300', router: '流動 IP（可選固定 IP）', note: '500M 級別高性價比企業方案', tag: '' },
-      { provider: '香港寬頻 HKBN', title: '商業 1000M 企業光纖', type: '商業寬頻', speed: '1000M', price: 186, contract: '24 個月', install: '$300', router: '流動 IP（可選固定 IP）', note: '1000M 企業光纖熱賣平均月費', tag: '熱賣' },
-      { provider: '香港寬頻 HKBN', title: '商業 2500M 企業光纖', type: '商業寬頻', speed: '2500M', price: 261, contract: '24 個月', install: '$300', router: '流動 IP（可選固定 IP）', note: '適合設計公司、多員工視像及雲端上載', tag: '' },
-      { provider: '香港寬頻 HKBN', title: '商業 5000M 企業光纖', type: '商業寬頻', speed: '5000M', price: 439, contract: '24 個月', install: '免費', router: '流動 IP（可選固定 IP）', note: '豁免安裝費，大型辦公室高速首選', tag: '免安裝費' },
-      { provider: '香港寬頻 HKBN', title: '商業 10000M 企業光纖', type: '商業寬頻', speed: '10000M (10G)', price: 798, contract: '24 個月', install: '標準企業安裝', router: '固定 IP', note: '10G 旗艦企業專線，高併發傳輸適用', tag: '10G旗艦' },
+      { provider: '香港寬頻 HKBN', title: '商業寬頻 500M 浮動 IP 計劃', type: '商業寬頻', speed: '500M', price: 138, contract: '24 個月', install: '$300 安裝費用', router: '浮動 IP', note: '平均月費 $138（24個月合約期），$300 安裝費用，適合小型工作室及商舖', tag: '入門$138' },
+      { provider: '香港寬頻 HKBN', title: '商業寬頻 1000M 浮動 IP 計劃', type: '商業寬頻', speed: '1000M', price: 168, contract: '24 個月', install: '$300 安裝費用', router: '浮動 IP', note: '平均月費 $168（24個月合約期），$300 安裝費用，中小企辦公室主流之選', tag: '熱賣$168' },
+      { provider: '香港寬頻 HKBN', title: '商業寬頻 2500M 浮動 IP 計劃', type: '商業寬頻', speed: '2500M', price: 228, contract: '24 個月', install: '$300 安裝費用', router: '浮動 IP・Wi-Fi 7 Router ×1', note: '平均月費 $228（24個月合約期），包 Wi-Fi 7 Router ×1，$300 安裝費用', tag: '包Wi-Fi 7' },
+      { provider: '香港寬頻 HKBN', title: '商業寬頻 5000M 浮動 IP Wi-Fi 計劃', type: '商業寬頻', speed: '5000M', price: 439, contract: '24 個月', install: '免安裝費用', router: '浮動 IP・Wi-Fi 計劃・送 $500 麥當勞現金券', note: '平均月費 $439（24個月合約期），免安裝費用，附送 $500 麥當勞現金券', tag: '送$500麥當勞券' },
     ],
   },
   hkt_biz: {
     name: 'HKT 網上行商業光纖',
-    note: '覆蓋全港 99.9% 工商大廈及舊式工廈，設 SLA 99.99% 保障及企業支援熱線。每個固定 IP 地址每月 +$50。',
+    note: '覆蓋全港工商大廈及舊式工廈，支援 24／36 個月彈性合約期。可加 $50／月升級 Fixed IP 固定 IP；1000M 可加 $30／月連 Wi-Fi 6 Router，2500M 可加 $60／月連 Wi-Fi 7 AI Firewall Router。',
     plans: [
-      { provider: '網上行 Netvigator', title: 'HKT 商業 300M 光纖', type: '商業寬頻', speed: '300M', price: 268, contract: '24 個月', install: '$0（基本安裝）', router: '可加 $50/月升級固定 IP', note: '覆蓋最廣，商舖及工廈穩陣之選', tag: '' },
-      { provider: '網上行 Netvigator', title: 'HKT 商業 1000M 光纖', type: '商業寬頻', speed: '1000M', price: 368, contract: '24 個月', install: '$0（基本安裝）', router: '可加 $50/月升級固定 IP', note: '全港工商大廈高覆蓋 1000M 專線', tag: '穩陣之選' },
-      { provider: '網上行 Netvigator', title: 'HKT 綜合業務套餐（1000M + 電話 + 傳真）', type: '商業套餐', speed: '1000M', price: 510, contract: '24 個月', install: '$0（基本安裝）', router: '包寬頻電話 ×2、固網直線 ×1、傳真線 ×1', note: '一站式辦公室上網連電話傳真方案', tag: '全包套餐' },
-      { provider: '網上行 Netvigator', title: 'HKT 商業 2500M 光纖', type: '商業寬頻', speed: '2500M', price: 578, contract: '24 個月', install: '$0（基本安裝）', router: '可加 $50/月升級固定 IP', note: '企業高速 2.5G 光纖方案', tag: '' },
-      { provider: '網上行 Netvigator', title: 'HKT 商業 10000M 光纖', type: '商業寬頻', speed: '10000M (10G)', price: 798, contract: '24 個月', install: '標準企業安裝', router: '固定 IP・企業支援熱線', note: '10G 極速商業光纖專線', tag: '10G旗艦' },
+      { provider: '網上行 Netvigator', title: '1000M Dynamic IP 光纖寬頻', type: '商業寬頻', speed: '1000M', price: 238, contract: '24 / 36 個月', install: '按商業地址核實', router: 'Dynamic IP（可加 $50 升級 Fixed IP／可加 $30 連 Wi-Fi 6 Router）', note: '最平月費 $238 起（24/36個月合約期），可加 $50 升級 Fixed IP，可加 $30 連 Wi-Fi 6 Router', tag: '$238起' },
+      { provider: '網上行 Netvigator', title: '2500M Dynamic IP 光纖寬頻', type: '商業寬頻', speed: '2500M', price: 268, contract: '24 / 36 個月', install: '按商業地址核實', router: 'Dynamic IP（可加 $50 升級 Fixed IP／可加 $60 連 Wi-Fi 7 AI Firewall Router）', note: '最平月費 $268 起（24/36個月合約期），可加 $50 升級 Fixed IP，可加 $60 連 Wi-Fi 7 AI Firewall Router', tag: 'Wi-Fi 7 AI防火牆可選' },
     ],
   },
 };
@@ -360,13 +358,25 @@ const newEstates = {
     { name: '屯門／元朗新落成屋苑', district: '新界西', type: '私樓／新居屋', offer: '2000M 入伙限定價，合約期內豁免搬遷費一次', status: '接受預約' },
   ],
   plans: [
-    { provider: 'HGC 環電', title: '新建屋苑專屬 2000M 光纖（36個月）', type: '新建屋苑', speed: '2000M (2G)', price: 75, contract: '36 個月', install: '豁免', router: '送 Wi-Fi 7 路由器', note: '合約期內豁免搬遷費一次', tag: '入伙限定' },
+    { provider: '香港寬頻 HKBN', title: '新建屋苑入伙優惠：2×1000M 雙連接光纖（36個月）', type: '新建屋苑', speed: '2×1000M (雙連接)', price: 75, contract: '36 個月', install: '豁免（價值 $680）', router: '送 TP-Link Archer BE220 Wi-Fi 7 + 12個月 myTV SUPER + 家居電話', note: '包主線＋1000M雙連接副線（共2×1000M）、TP-Link BE220 Wi-Fi 7 路由器、12個月 myTV SUPER 基本版（智能電視版）、36個月家居電話及最多 365 日延遲生效日', tag: 'HKBN入伙$75' },
+    { provider: '網上行 Netvigator', title: '新建屋苑入伙優惠：1000M 獨享光纖連路由器（36個月）', type: '新建屋苑', speed: '1000M', price: 78, contract: '36 個月', install: '免安裝費', router: '送 Wi-Fi 路由器', note: '新建屋苑新入伙專屬 1000M 獨享光纖優惠，豁免安裝費並包 Wi-Fi 路由器', tag: '網上行入伙$78' },
+    { provider: 'HGC 環電', title: '新建屋苑專屬 2000M 光纖（36個月）', type: '新建屋苑', speed: '2000M (2G)', price: 75, contract: '36 個月', install: '豁免', router: '送 Wi-Fi 7 路由器', note: '合約期內豁免搬遷費一次', tag: 'HGC入伙$75' },
     { provider: 'HGC 環電', title: '新建屋苑專屬 2000M 光纖（24個月）', type: '新建屋苑', speed: '2000M (2G)', price: 99, contract: '24 個月', install: '豁免', router: '送 Wi-Fi 7 路由器', note: '合約期內豁免搬遷費一次', tag: '短約入伙' },
   ],
 };
 
-// ---------- 寬頻攻略文章索引（共 27 篇獨立 SEO 專頁） ----------
+// ---------- 寬頻攻略文章索引（共 28 篇獨立 SEO 專頁） ----------
 const guideArticles = [
+  {
+    "slug": "article-hkbn-vs-hkt-business-2026",
+    "legacyId": "hkbn-vs-hkt-business-2026",
+    "category": "娛樂組合、商業與手機",
+    "tag": "商業寬頻大比拼",
+    "date": "2026年12月8日",
+    "readTime": "約 7 分鐘閱讀",
+    "title": "香港寬頻 HKBN vs 網上行 HKT 商業寬頻 2026 大比拼｜最新月費詳情、固定 IP 及 Wi-Fi 7 AI 防火牆全解析",
+    "summary": "2026 年香港寬頻（HKBN）與網上行（HKT）商業寬頻各有鮮明優勢：HKBN 24 個月企業方案性價比極高，500M 平均 $138、1000M 平均 $168、2500M 平均 $228 包 Wi-Fi 7 Router ×1、5000M 平均 $439 免安裝費兼送 $500 麥當勞現金券；HKT 網上行 1000M $238 起、2500M $268 起（24／36 個月），覆蓋全港舊式工廈及商舖，並可加 $50 升級 Fixed IP 或加 $60 配 Wi-Fi 7 AI Firewall Router。"
+  },
   {
     "slug": "article-5g-vs-fiber-gaming-2026",
     "legacyId": "5g-vs-fiber-gaming-2026",
@@ -444,8 +454,8 @@ const guideArticles = [
     "tag": "2026新入伙攻略",
     "date": "2026年12月8日",
     "readTime": "約 6 分鐘閱讀",
-    "title": "2026 新入伙寬頻指南：裕興苑、雋東邨、啟盈苑、宏緻苑等新居屋及簡約公屋「先安裝、後生效」全攻略",
-    "summary": "2026 年香港迎來多個大型新公屋、新居屋及簡約公屋入伙潮（包括裕興苑、雋東邨、啟盈苑、啟德世運道簡約公屋、錦柏苑、宏緻苑、滿田邨、古雋邨、鳳凰嶺邨及麗玥苑等）。電訊商為搶新客推出歷史低價（如 HGC 新入伙 2000M $75／月連 Wi-Fi 7 一體機及免搬遷費），並支援「先安裝、後生效」，裝修期先拉線、正式入伙先開始計月費。"
+    "title": "2026 新入伙寬頻指南：HKBN $75 2×1000M、網上行 $78、HGC $75 三大新樓優惠與「先安裝、後生效」全攻略",
+    "summary": "2026 年三大電訊商齊推新建屋苑入伙破底價：香港寬頻 HKBN $75／月（36 個月 2×1000M 雙連接＋TP-Link BE220 Wi-Fi 7＋12 個月 myTV SUPER＋家居電話＋最多 365 日延遲生效）、網上行 Netvigator $78／月（36 個月 1000M＋Wi-Fi Router）、HGC 環電 $75／月（36 個月 2000M＋Wi-Fi 7 一體機），全部免 $680 安裝費並支援「先安裝、後生效」。"
   },
   {
     "slug": "article-hgc-huawei-wifi7-all-in-one",
@@ -632,10 +642,10 @@ const guideArticles = [
     "legacyId": "business-broadband-guide",
     "category": "娛樂組合、商業與手機",
     "tag": "商業寬頻攻略",
-    "date": "2026年12月7日",
-    "readTime": "約 5 分鐘閱讀",
-    "title": "2026 香港商業寬頻比較指南：寫字樓、商舖及工廈點揀固定 IP 與 SLA 專線",
-    "summary": "商業地址（寫字樓、商舖、工廈）必須申請商業寬頻，最大優勢係支援固定 IP（Static IP）作 VPN／CCTV／伺服器連線、企業級對稱路由及 99.9%–99.99% SLA 優先搶修保障。入門預算首選 HGC（$118 起），重視防斷網備援選 HKBN（$138 起），傳統工廈選 HKT（$268 起）。"
+    "date": "2026年12月8日",
+    "readTime": "約 7 分鐘閱讀",
+    "title": "2026 香港商業寬頻終極指南：寫字樓、商舖 POS 及工廈拉線、固定 IP 與 SLA 專線全解析",
+    "summary": "商業地址（寫字樓、商舖、餐廳 POS、工廈）必須申請商業寬頻，核心優勢在於支援固定 IP（Fixed IP）作 VPN／CCTV／伺服器連線、企業級路由優先權、商業固網電話整合及 SLA 優先搶修保障。2026 入門首選 HGC（$118 起免基本安裝）或 HKBN（500M $138／1000M $168／2500M $228 包 Wi-Fi 7），重視工廈覆蓋及防火牆選 HKT（1000M $238 起／2500M $268 起）。"
   }
 ];
 

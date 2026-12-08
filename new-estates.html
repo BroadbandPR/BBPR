@@ -34,12 +34,12 @@ const body = () => `
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: 'HGC 環電入伙專屬', title: '新建屋苑新入伙專屬 2000M 光纖計劃', desc: '全線豁免安裝費、送 Wi-Fi 7 路由器，合約期內更豁免搬遷費一次。',
+  ${section({ alt: true, eyebrow: '三大電訊商入伙專屬', title: '新建屋苑新入伙專屬光纖計劃（HKBN / 網上行 / HGC）', desc: '涵蓋香港寬頻 HKBN $75（2×1000M＋Wi-Fi 7＋myTV SUPER）、網上行 $78（1000M＋Router）及 HGC $75（2000M＋Wi-Fi 7），全線豁免安裝費。',
     children: promoTrustBanner('新建屋苑入伙專屬優惠・名額有限') + addrBanner('新建屋苑入伙優惠') + planCards('ne', {
       rows: newEstates.plans,
       emptyLabel: '新建屋苑入伙優惠',
       spec4Label: '贈品／路由器',
-      filters: [],
+      filters: [{ k: 'provider', label: '電訊公司', options: [...new Set(newEstates.plans.map((p) => p.provider))] }],
       note: `資料更新至 ${site.updatedAt}。新入伙屋苑優惠只適用於指定新落成屋苑，請經 WhatsApp 提供屋苑名稱核實資格。`
     }) })}
 
@@ -77,7 +77,7 @@ const body = () => `
 renderPage({
   current: 'new-estates.html',
   title: '新建屋苑入伙寬頻優惠 2026｜新居屋、新盤私樓早鳥報價 | BroadbandPriceRite',
-  desc: '全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。HGC 環電新入伙 2000M 光纖低至 $75 並送 Wi-Fi 7 路由器。',
+  desc: '全港新建屋苑、新入伙私樓、新居屋及新公屋寬頻入伙優惠一覽。HKBN 新入伙 2×1000M $75 連 Wi-Fi 7 及 myTV SUPER、網上行 1000M $78 連 Router、HGC 2000M $75 連 Wi-Fi 7，全線免安裝費。',
   canonical: 'https://broadbandpricerite.com/new-estates.html',
   body,
   seoIntro: {"title": "全港新建屋苑、新居屋及簡約公屋入伙寬頻簡介", "text": "本頁專為 2026 年準備收樓入伙嘅新公屋、新居屋、簡約公屋及私人屋苑業主與住戶而設，涵蓋裕興苑、雋東邨、啟盈苑、啟德世運道簡約公屋、錦柏苑、宏緻苑、盛緻苑、滿田邨、鴻鵠台、古雋邨、鳳凰嶺邨、馬鞍山恆光街簡約公屋、駱啟都會（樂啟樓／樂真樓／樂啟軒）及長沙灣麗玥苑等重點屋苑。提早查詢大廈光纖機房進度，即可鎖定新樓專屬 2000M 低至 $75 入伙優惠並免安裝費。", "keywords": ["新建屋苑寬頻優惠", "新入伙寬頻", "新居屋寬頻", "簡約公屋寬頻", "新樓光纖拉線"]},
