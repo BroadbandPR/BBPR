@@ -4,7 +4,6 @@ const NAV = [
   { href: 'plans.html', label: '家居寬頻' },
   { href: '5g-village.html', label: '村屋/5G' },
   { href: 'business.html', label: '商業寬頻' },
-  { href: 'new-estates.html', label: '新建屋苑' },
   { href: 'guides.html', label: '攻略文章' },
   { href: 'mobile.html', label: '手機PLAN' },
 ];
@@ -46,7 +45,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
     <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp：${site.phone}</a>
     <a href="mailto:${site.email}">${site.email}</a>
   </div>
-  <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
+  <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}<a href="new-estates.html">新建屋苑入伙優惠</a></div>
   <div class="ft-col"><h4>電訊公司專頁</h4><a href="hgc.html">HGC 環電寬頻</a><a href="hkbn.html">香港寬頻 HKBN</a><a href="netvigator.html">網上行 Netvigator</a><a href="icable.html">有線寬頻 i-CABLE</a><a href="5g-village.html">3HK 5G 寬頻</a><a href="plans.html">全部家居計劃篩選</a></div>
   <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港地址及屋苑寬頻查詢</a><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
@@ -476,10 +475,28 @@ function pickAddress(addr) {
   if (list) list.classList.remove('show');
 }
 
+const NEW_INTAKE_KEYWORDS = [
+  '裕興苑', '雋東邨', '啟盈苑', '啟德世運道', '簡約公屋', '錦柏苑',
+  '宏緻苑', '盛緻苑', '滿田邨', '鴻鵠台', '古雋邨', '鳳凰嶺邨',
+  '恆光街', '駱啟都會', '樂啟樓', '樂真樓', '樂啟軒', '麗玥苑', '長沙灣麗玥苑'
+];
+
+function isNewIntakeAddress(addr) {
+  if (!addr) return false;
+  if (Array.isArray(window.HK_ESTATES)) {
+    const exact = window.HK_ESTATES.find((e) => e.type === '新建屋苑' && (addr.includes(e.name) || (e.en && addr.toLowerCase().includes(e.en.toLowerCase()))));
+    if (exact) return true;
+  }
+  return NEW_INTAKE_KEYWORDS.some((kw) => addr.includes(kw));
+}
+
 function goToPlans() {
   const svc = serviceTypes.find((s) => s.id === activeServiceId) || serviceTypes[0];
   const addr = (document.getElementById('estateInput')?.value || '').trim();
-  const target = svc.id === 'home' ? 'plans.html' : svc.page;
+  let target = svc.id === 'home' ? 'plans.html' : svc.page;
+  if (svc.id === 'home' && isNewIntakeAddress(addr)) {
+    target = 'new-estates.html';
+  }
   const url = addr ? `${target}?addr=${encodeURIComponent(addr)}` : target;
   window.location.href = url;
 }
@@ -546,29 +563,60 @@ function initAddressSuggest() {
   input.addEventListener('input', () => {
     const q = input.value.trim();
     clearTimeout(timer);
-    if (q.length < 2) {
+    const hasCJK = /[\u4e00-\u9fff]/.test(q);
+    if (!q || (!hasCJK && q.length < 2)) {
       list.classList.remove('show');
       list.innerHTML = '';
       return;
     }
 
-    list.innerHTML = `<div class="suggest-msg">正在搜尋全港地址⋯</div>`;
-    list.classList.add('show');
+    // 1. Instant 0ms local match from window.HK_ESTATES (1,700+ HK estates & addresses)
+    const ql = q.toLowerCase();
+    const localMatches = Array.isArray(window.HK_ESTATES)
+      ? window.HK_ESTATES.filter((e) =>
+          e.name.toLowerCase().includes(ql) ||
+          (e.en && e.en.toLowerCase().includes(ql)) ||
+          e.subdistrict.toLowerCase().includes(ql)
+        ).slice(0, 8).map((e) => ({
+          main: e.name,
+          sub: `${e.district} · ${e.subdistrict} · ${e.type}${e.en ? ' (' + e.en + ')' : ''}`,
+          value: e.name
+        }))
+      : [];
+
+    if (localMatches.length) {
+      list.innerHTML = localMatches.map((it) => `
+        <button type="button" class="suggest-item" data-addr="${escHtml(it.value)}">
+          <span class="suggest-main">${escHtml(it.main)}</span>
+          <span class="suggest-sub">${escHtml(it.sub)}</span>
+        </button>
+      `).join('');
+      list.querySelectorAll('.suggest-item').forEach((btn) => {
+        btn.addEventListener('click', () => pickAddress(btn.dataset.addr));
+      });
+      list.classList.add('show');
+    } else {
+      list.innerHTML = `<div class="suggest-msg">正在搜尋全港地址⋯</div>`;
+      list.classList.add('show');
+    }
 
     timer = setTimeout(async () => {
+      if (localMatches.length >= 5) return;
       if (controller) controller.abort();
       controller = new AbortController();
 
       try {
-        let items = [];
+        let items = [...localMatches];
+        let remote = [];
         try {
-          items = await fetchPhotonHK(q, controller.signal);
+          remote = await fetchPhotonHK(q, controller.signal);
         } catch (e) {
           if (e.name === 'AbortError') throw e;
         }
-        if (!items.length) {
-          items = await fetchNominatimHK(q, controller.signal);
+        if (!remote.length) {
+          remote = await fetchNominatimHK(q, controller.signal);
         }
+        items = items.concat(remote);
 
         const unique = [];
         const seen = new Set();
