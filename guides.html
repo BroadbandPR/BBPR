@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://broadbandpricerite.com/guides.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "香港寬頻攻略百科 2026", "url": "https://broadbandpricerite.com/guides.html"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const GUIDE_CATEGORIES = [
   '全部',
@@ -59,10 +60,13 @@ function renderGuideCards() {
     return;
   }
 
+  const en = isEn();
   box.innerHTML = `
     <div class="guide-hub-grid">
-      ${filtered.map((a) => `
-        <a class="guide-hub-card" href="${a.slug}.html">
+      ${filtered.map((rawA) => {
+        const a = en ? txGuideArt(rawA) : rawA;
+        return `
+        <a class="guide-hub-card" href="${withLangUrl(a.slug + '.html')}">
           <div class="guide-hub-top">
             <span class="guide-cat-pill">${escHtml(a.category)}</span>
             <span class="badge">${escHtml(a.tag)}</span>
@@ -71,13 +75,38 @@ function renderGuideCards() {
           <p>${escHtml(a.summary)}</p>
           <div class="guide-hub-foot">
             <span>${escHtml(a.date)}・${escHtml(a.readTime)}</span>
-            <b>閱讀全文 →</b>
+            <b>${en ? 'Read Guide →' : '閱讀全文 →'}</b>
           </div>
         </a>
-      `).join('')}
+      `;
+      }).join('')}
     </div>
   `;
 }
+
+const bodyEn = () => `
+  <div class="hero sub-hero hero-bg-guides">
+    <div class="container">
+      <div class="hero-kicker">5 Categories · ${guideArticles.length} In-Depth Broadband Guides</div>
+      <h1>Hong Kong Broadband <em>Comparison, Renewal & Termination Guides</em></h1>
+      <p class="lead">Browse ${guideArticles.length} practical Hong Kong broadband guides organized into 5 categories — covering renewal negotiation, 30-day termination notices, Wi-Fi 7 routers, and village 5G.</p>
+      <div style="margin-top:18px;max-width:540px">
+        <input id="guideSearchInput" type="search" class="dir-search" style="width:100%;padding:13px 16px;border-radius:12px;border:0;font-size:15.5px;font-family:inherit;outline:none;box-shadow:0 8px 24px rgba(0,0,0,.18)" placeholder="Search guides (e.g. HKBN renewal, termination, Wi-Fi 7, village, 5G)..." oninput="renderGuideCards()">
+      </div>
+    </div>
+  </div>
+
+  ${section({ id: 'guidesSec', alt: true, eyebrow: 'Browse by Topic', title: 'Categorized Broadband Knowledge Hub', desc: 'Each guide is a dedicated page with a TL;DR summary and FAQs.',
+    children: `
+      <div class="cat-tabs" role="tablist" aria-label="Guide Categories">
+        ${GUIDE_CATEGORIES.map((c) => {
+          const count = c === '全部' ? guideArticles.length : guideArticles.filter((a) => a.category === c).length;
+          return `<button type="button" class="cat-tab ${c === activeGuideCat ? 'active' : ''}" data-cat="${escHtml(c)}" onclick="selectGuideCategory('${escHtml(c)}')"><span>${escHtml(txGuideCat(c))}</span><small>${count}</small></button>`;
+        }).join('')}
+      </div>
+      <div id="guidesContainer"></div>
+    ` })}
+`;
 
 const body = () => `
   <div class="hero sub-hero hero-bg-guides">
@@ -109,6 +138,10 @@ renderPage({
   desc: '2026 香港寬頻攻略百科（共 28 篇分類指南）：涵蓋 HKBN 續約加價、網上行 Cut 台流程、平均月費計法、Wi-Fi 7 路由器、公屋寬頻轉名、村屋光纖拉線及 5G 寬頻評測。',
   canonical: 'https://broadbandpricerite.com/guides.html',
   body,
+  bodyEn,
+  titleEn: 'Hong Kong Broadband Guides 2026 | Renewal, Termination, Wi-Fi 7 & Village 5G | BroadbandPriceRite',
+  descEn: '28 categorized Hong Kong broadband guides covering HKBN renewal, Netvigator termination, Wi-Fi 7 routers, public housing & village 5G.',
+  ctaEn: { title: 'Still Deciding Which Carrier Fits Best?', desc: 'Message your estate name, contract expiry date & budget on WhatsApp.' },
   afterRender: () => {
     // Support legacy #hash redirect to new standalone article URL
     const hash = (window.location.hash || '').replace('#', '').trim();

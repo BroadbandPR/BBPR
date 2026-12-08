@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://broadbandpricerite.com/plans.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "全港家居寬頻計劃篩選比較 2026", "url": "https://broadbandpricerite.com/plans.html"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const allPlans = Object.values(companyPlans).flatMap((c) => c.plans);
 const providerNames = [...new Set(allPlans.map((p) => p.provider))];
@@ -35,6 +36,7 @@ function getEffectivePrice(p) {
 }
 
 function applySidebarFilters() {
+  const en = isEn();
   const selProviders = [...document.querySelectorAll('input[name="f_provider"]:checked')].map((i) => i.value);
   const selTypes = [...document.querySelectorAll('input[name="f_type"]:checked')].map((i) => i.value);
   const selSpeeds = [...document.querySelectorAll('input[name="f_speed"]:checked')].map((i) => i.value);
@@ -67,20 +69,26 @@ function applySidebarFilters() {
   const grid = document.getElementById('plansGrid');
   if (!grid) return;
   grid.innerHTML = out.length
-    ? out.map((r) => renderPlanCard(r, { spec4Label: '路由器／禮遇' })).join('')
-    : `<div class="empty-plan" style="grid-column:1/-1"><h3>暫無符合篩選條件嘅計劃</h3><p>請放寬左邊嘅篩選條件，或直接 WhatsApp 專員查詢最新地址報價。</p></div>`;
+    ? out.map((r) => renderPlanCard(r, { spec4Label: en ? 'Router / Perks' : '路由器／禮遇' })).join('')
+    : `<div class="empty-plan" style="grid-column:1/-1"><h3>${en ? 'No matching plans found' : '暫無符合篩選條件嘅計劃'}</h3><p>${en ? 'Please adjust the filters on the left or contact our verified staff on WhatsApp.' : '請放寬左邊嘅篩選條件，或直接 WhatsApp 專員查詢最新地址報價。'}</p></div>`;
 }
 
-const body = () => `
+const body = () => {
+  const en = isEn();
+  return `
   <div class="hero sub-hero hero-bg-plans">
     <div class="container">
-      <div class="hero-kicker">跨台格價・即時多選篩選</div>
-      <h1>全港家居寬頻<em>計劃篩選比較</em></h1>
-      <p class="lead">按供應商、屋苑類型、網速及月費預算自由組合篩選，一次過比較 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator 最新計劃。</p>
+      <div class="hero-kicker">${en ? 'Cross-Carrier Comparison · Instant Multi-Filter' : '跨台格價・即時多選篩選'}</div>
+      <h1>${en ? 'Hong Kong Home Broadband <em>Plan Comparison</em>' : '全港家居寬頻<em>計劃篩選比較</em>'}</h1>
+      <p class="lead">${en
+        ? 'Filter and compare 2026 plans across HGC, HKBN, Netvigator & i-CABLE by property type, speed, and monthly budget.'
+        : '按供應商、屋苑類型、網速及月費預算自由組合篩選，一次過比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator 及有線寬頻 i-CABLE 最新計劃。'}</p>
+      ${verifiedStaffBadge('hero')}
       <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
-        <a class="co-pill" href="hgc.html">${getBrand('HGC').logo}<span>HGC 專頁</span></a>
-        <a class="co-pill" href="hkbn.html">${getBrand('HKBN').logo}<span>HKBN 專頁</span></a>
-        <a class="co-pill" href="netvigator.html">${getBrand('Netvigator').logo}<span>網上行專頁</span></a>
+        <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand('HGC').logo}<span>${en ? 'HGC Page' : 'HGC 專頁'}</span></a>
+        <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand('HKBN').logo}<span>${en ? 'HKBN Page' : 'HKBN 專頁'}</span></a>
+        <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand('Netvigator').logo}<span>${en ? 'Netvigator Page' : '網上行專頁'}</span></a>
+        <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand('i-CABLE').logo}<span>${en ? 'i-CABLE Page' : '有線寬頻專頁'}</span></a>
       </div>
     </div>
   </div>
@@ -88,86 +96,91 @@ const body = () => `
   ${section({ alt: true, children: `
     ${promoTrustBanner()}
     ${addrBanner('家居寬頻')}
-    <button type="button" class="mobile-filter-toggle" onclick="document.getElementById('filterSidebar').classList.toggle('open')">⚙ 展開／收起篩選條件</button>
+    <button type="button" class="mobile-filter-toggle" onclick="document.getElementById('filterSidebar').classList.toggle('open')">${en ? '⚙ Show / Hide Filters' : '⚙ 展開／收起篩選條件'}</button>
     <div class="filter-layout">
-      <aside class="filter-sidebar" id="filterSidebar" aria-label="計劃篩選條件">
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="${en ? 'Plan Filters' : '計劃篩選條件'}">
         <div class="fs-group">
           <div class="fs-head">
-            <h3>供應商</h3>
+            <h3>${en ? 'Provider' : '供應商'}</h3>
             <div class="fs-mini-btns">
-              <button type="button" onclick="toggleGroup('f_provider', true)">全選</button>
-              <button type="button" onclick="toggleGroup('f_provider', false)">清空</button>
+              <button type="button" onclick="toggleGroup('f_provider', true)">${en ? 'All' : '全選'}</button>
+              <button type="button" onclick="toggleGroup('f_provider', false)">${en ? 'Clear' : '清空'}</button>
             </div>
           </div>
           <div class="fs-list">
-            ${providerNames.map((n) => `<label class="fs-check"><input type="checkbox" name="f_provider" value="${escHtml(n)}" checked onchange="applySidebarFilters()"><span>${escHtml(n)}</span></label>`).join('')}
+            ${providerNames.map((n) => `<label class="fs-check"><input type="checkbox" name="f_provider" value="${escHtml(n)}" checked onchange="applySidebarFilters()"><span>${escHtml(en ? txProvider(n) : n)}</span></label>`).join('')}
           </div>
         </div>
 
         <div class="fs-group">
           <div class="fs-head">
-            <h3>屋苑類型／分類</h3>
+            <h3>${en ? 'Property Type / Category' : '屋苑類型／分類'}</h3>
             <div class="fs-mini-btns">
-              <button type="button" onclick="toggleGroup('f_type', true)">全選</button>
-              <button type="button" onclick="toggleGroup('f_type', false)">清空</button>
+              <button type="button" onclick="toggleGroup('f_type', true)">${en ? 'All' : '全選'}</button>
+              <button type="button" onclick="toggleGroup('f_type', false)">${en ? 'Clear' : '清空'}</button>
             </div>
           </div>
           <div class="fs-list">
-            ${HOME_TYPE_OPTIONS.map((t) => `<label class="fs-check"><input type="checkbox" name="f_type" value="${escHtml(t)}" checked onchange="applySidebarFilters()"><span>${escHtml(t)}</span></label>`).join('')}
+            ${HOME_TYPE_OPTIONS.map((t) => `<label class="fs-check"><input type="checkbox" name="f_type" value="${escHtml(t)}" checked onchange="applySidebarFilters()"><span>${escHtml(en ? txVal(t) : t)}</span></label>`).join('')}
           </div>
         </div>
 
         <div class="fs-group">
           <div class="fs-head">
-            <h3>速度</h3>
+            <h3>${en ? 'Speed' : '速度'}</h3>
             <div class="fs-mini-btns">
-              <button type="button" onclick="toggleGroup('f_speed', true)">全選</button>
-              <button type="button" onclick="toggleGroup('f_speed', false)">清空</button>
+              <button type="button" onclick="toggleGroup('f_speed', true)">${en ? 'All' : '全選'}</button>
+              <button type="button" onclick="toggleGroup('f_speed', false)">${en ? 'Clear' : '清空'}</button>
             </div>
           </div>
           <div class="fs-list">
-            ${speedNames.map((s) => `<label class="fs-check"><input type="checkbox" name="f_speed" value="${escHtml(s)}" checked onchange="applySidebarFilters()"><span>${escHtml(s)}</span></label>`).join('')}
+            ${speedNames.map((s) => `<label class="fs-check"><input type="checkbox" name="f_speed" value="${escHtml(s)}" checked onchange="applySidebarFilters()"><span>${escHtml(en ? txVal(s) : s)}</span></label>`).join('')}
           </div>
         </div>
 
         <div class="fs-group">
-          <div class="fs-head"><h3>月費範圍</h3></div>
+          <div class="fs-head"><h3>${en ? 'Monthly Budget' : '月費範圍'}</h3></div>
           <div class="fs-list">
-            <label class="fs-check"><input type="radio" name="f_price" value="all" checked onchange="applySidebarFilters()"><span>全部月費</span></label>
-            <label class="fs-check"><input type="radio" name="f_price" value="u100" onchange="applySidebarFilters()"><span>HK$100 以下</span></label>
-            <label class="fs-check"><input type="radio" name="f_price" value="100_150" onchange="applySidebarFilters()"><span>HK$100 至 HK$150</span></label>
-            <label class="fs-check"><input type="radio" name="f_price" value="o150" onchange="applySidebarFilters()"><span>HK$150 以上</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="all" checked onchange="applySidebarFilters()"><span>${en ? 'All Monthly Fees' : '全部月費'}</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="u100" onchange="applySidebarFilters()"><span>${en ? 'Under HK$100' : 'HK$100 以下'}</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="100_150" onchange="applySidebarFilters()"><span>${en ? 'HK$100 – HK$150' : 'HK$100 至 HK$150'}</span></label>
+            <label class="fs-check"><input type="radio" name="f_price" value="o150" onchange="applySidebarFilters()"><span>${en ? 'Over HK$150' : 'HK$150 以上'}</span></label>
           </div>
         </div>
       </aside>
 
       <div>
         <div class="plans-toolbar">
-          <div class="plans-count">搵到 <b id="matchCount">${allPlans.length}</b> 個符合條件嘅計劃</div>
-          <select id="sortSelect" class="plans-sort" aria-label="排序方式" onchange="applySidebarFilters()">
-            <option value="price_asc">排序：月費由低至高</option>
-            <option value="price_desc">排序：月費由高至低</option>
-            <option value="default">排序：按公司分組</option>
+          <div class="plans-count">${en ? `Found <b id="matchCount">${allPlans.length}</b> matching plans` : `搵到 <b id="matchCount">${allPlans.length}</b> 個符合條件嘅計劃`}</div>
+          <select id="sortSelect" class="plans-sort" aria-label="${en ? 'Sort By' : '排序方式'}" onchange="applySidebarFilters()">
+            <option value="price_asc">${en ? 'Sort: Price Low to High' : '排序：月費由低至高'}</option>
+            <option value="price_desc">${en ? 'Sort: Price High to Low' : '排序：月費由高至低'}</option>
+            <option value="default">${en ? 'Sort: Group by Provider' : '排序：按公司分組'}</option>
           </select>
         </div>
         <div class="plan-grid" id="plansGrid"></div>
-        <div class="note">資料更新至 ${site.updatedAt}。以上月費僅供參考，實際覆蓋及優惠以按地址核實為準。</div>
+        <div class="note">${en ? 'Updated Dec 2026. Listed monthly fees are for reference; actual coverage and offers are subject to address verification.' : `資料更新至 ${site.updatedAt}。以上月費僅供參考，實際覆蓋及優惠以按地址核實為準。`}</div>
       </div>
     </div>
   ` })}
 
   ${section({ children: quickCallbackForm('家居寬頻（跨台比較）') })}
 `;
+};
 
 renderPage({
   current: 'plans.html',
   title: '全港家居寬頻計劃篩選比較 2026｜HGC、HKBN、網上行跨台格價 | BroadbandPriceRite',
+  titleEn: 'Compare All Hong Kong Home Fibre Plans 2026 | HGC, HKBN, Netvigator & i-CABLE | BroadbandPriceRite',
   desc: '一頁篩選比較全港家居寬頻計劃，按公司、屋苑類型、速度及月費範圍即時格價。',
+  descEn: 'Filter and compare all 2026 Hong Kong home broadband plans by carrier, housing type, speed and monthly budget.',
   canonical: 'https://broadbandpricerite.com/plans.html',
   body,
   afterRender: () => applySidebarFilters(),
-  seoIntro: {"title": "全港家居寬頻計劃跨台篩選簡介", "text": "本頁匯集全港主要固網供應商嘅家居寬頻上網計劃，支援按電訊公司、屋苑類型（公屋／居屋、私樓、12 個月短約、新建屋苑）、光纖速度（100M 至 2500M）及月費預算即時篩選及排序。你可以直接比較真實平均月費、安裝費安排及附送路由器型號，快速鎖定最啱自己屋苑嘅光纖入屋方案。", "keywords": ["全港寬頻比較", "公屋居屋寬頻", "私樓寬頻", "12個月短約寬頻", "1000M光纖", "2500M寬頻"]},
-  cta: {}
+  seoIntro: {"title": "全港家居寬頻計劃跨台篩選簡介", "text": "本頁匯集全港主要固網供應商嘅家居寬頻上網計劃，支援按電訊公司、屋苑類型（公屋／居屋、私樓、12 個月短約、新建屋苑、娛樂組合）、光纖速度（100M 至 2500M）及月費預算即時篩選及排序。你可以直接比較真實平均月費、安裝費安排及附送路由器型號，快速鎖定最啱自己屋苑嘅光纖入屋方案。", "keywords": ["全港寬頻比較", "公屋居屋寬頻", "私樓寬頻", "12個月短約寬頻", "1000M光纖", "2500M寬頻"]},
+  seoIntroEn: {"title": "About Cross-Carrier Home Broadband Comparison", "text": "Filter and compare 2026 residential fibre broadband offers across HGC, HKBN, Netvigator, and i-CABLE by property type (Public/HOS, Private, 12-Month Short Term, New Intake, Entertainment Bundles), speed (100M to 2500M), and effective monthly fee.", "keywords": ["HK Home Fibre Comparison", "Public Housing Broadband", "Private Estate Fibre", "2500M Broadband HK"]},
+  cta: {},
+  ctaEn: {}
 });
 </script>
 </body>

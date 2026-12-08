@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://broadbandpricerite.com/5g-village.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "村屋寬頻及 5G 家居寬頻比較 2026", "url": "https://broadbandpricerite.com/5g-village.html"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const vEntries = Object.entries(village5gCompanies);
 const allVillagePlans = vEntries.flatMap(([, info]) => info.plans);
@@ -132,6 +133,65 @@ const villageGuideHtml = () => `
   </div>
 `;
 
+const bodyEn = () => `
+  <div class="hero sub-hero hero-bg-village">
+    <div class="container">
+      <div class="hero-kicker">Village Fibre · Plug & Play 5G · 7-Day Trial</div>
+      <h1>Village House & 5G Home Broadband <em>Comparison</em></h1>
+      <p class="lead">Compare 3HK 5G plug-and-play broadband (from $88/mo, zero cabling) alongside Netvigator, HKBN & HGC village fibre-to-the-home plans.</p>
+      ${verifiedStaffBadge('hero')}
+    </div>
+  </div>
+
+  ${section({ id: 'plans', alt: true, eyebrow: 'Filter by Provider / All Plans', title: 'Latest Village Fibre & 5G Broadband Plans', desc: 'Tap any carrier tab below to inspect monthly fees, router perks and trial terms.',
+    children: promoTrustBanner('Village Fibre & 5G Reference Offers') + addrBanner('Village / 5G Broadband') + `
+      <div class="comp-tabs" role="tablist">
+        <button type="button" class="comp-tab active" data-comp="all" onclick="switchCompanyTab('all')"><span>All Plans</span><span class="comp-count">${allVillagePlans.length}</span></button>
+        ${vEntries.map(([id, info]) => `<button type="button" class="comp-tab" data-comp="${id}" onclick="switchCompanyTab('${id}')">${getBrand(info.name).logo}<span>${txProvider(info.name)}</span><span class="comp-count">${info.plans.length}</span></button>`).join('')}
+      </div>
+      <div class="comp-panel active" data-comp="all">
+        ${planCards('v_all', {
+          rows: allVillagePlans,
+          spec4Label: 'Router / Perks',
+          filters: [
+            { k: 'provider', label: 'Provider', options: [...new Set(allVillagePlans.map((p) => p.provider))] },
+            { k: 'type', label: 'Type', options: [...new Set(allVillagePlans.map((p) => p.type))] },
+            { k: 'contract', label: 'Contract', options: [...new Set(allVillagePlans.map((p) => p.contract))] }
+          ],
+          note: 'Updated Dec 2026. Covers 3HK 5G plug-and-play broadband and Netvigator, HKBN & HGC village fibre plans; subject to exact village address check.'
+        })}
+      </div>
+      ${vEntries.map(([id, info]) => `<div class="comp-panel" data-comp="${id}">${planCards(`v_${id}`, { rows: info.plans, emptyLabel: info.name, spec4Label: 'Router / Perks', filters: [{ k: 'contract', label: 'Contract', options: [...new Set(info.plans.map((p) => p.contract))] }], note: txFreeText(info.note) })}</div>`).join('')}
+    ` })}
+
+  ${section({ children: `<div class="split">
+    <div>
+      <span class="eyebrow">How to Choose</span>
+      <h2>Village Fibre vs 5G Home Broadband</h2>
+      <p class="lead">Whether your village house has fibre ducts or not, we help you find a fast, reliable connection.</p>
+      <ul class="checklist">
+        <li><span class="ic">✓</span><span>3HK 5G Broadband requires zero cabling (plug & play from $88/mo), includes a 7-day trial guarantee & unlimited address moves</span></li>
+        <li><span class="ic">✓</span><span>Where village fibre is available, compare Netvigator (1000M $278), HKBN (2500M special from $258) & HGC (1G/2G village fibre)</span></li>
+        <li><span class="ic">✓</span><span>Message us your village name & house number for a free fibre DP Box distance and 5G signal check</span></li>
+      </ul>
+    </div>
+    <div class="side">
+      <h3>Free Village Fibre & 5G Coverage Check</h3>
+      <p>Send us your village name and house number — our verified direct staff will check which carriers have fibre coverage or recommend the best 5G plan.</p>
+      ${waLink('WhatsApp for Village Coverage Check', 'btn-wa', 'Hi, I would like to check village fibre / 5G broadband coverage for my address.')}
+      ${verifiedStaffBadge('side')}
+      <small>Free Check · No Hard Sell</small>
+    </div>
+  </div>` })}
+
+  ${section({ alt: true, children: quickCallbackForm('村屋光纖 / 5G 寬頻') })}
+
+  ${section({ eyebrow: 'FAQ', title: 'Village & 5G Broadband FAQs', children: faq([
+    { q: 'Should I choose Village Fibre or 5G Home Broadband?', a: 'If your village house has fibre coverage and multiple family members game or stream 4K simultaneously, choose Netvigator, HKBN or HGC village fibre. If there is no fibre, you want instant setup without drilling, or you are renting, 3HK 5G ($88+) is plug-and-play and portable.' },
+    { q: 'How does 3HK 5G's 7-day trial guarantee work?', a: 'Test the 5G router at home for 7 days. If indoor reception or speed does not meet expectations, you can return the router and cancel under trial terms.' }
+  ]) })}
+`;
+
 const body = () => `
   <div class="hero sub-hero hero-bg-village">
     <div class="container">
@@ -174,6 +234,10 @@ renderPage({
   desc: '按公司分類比較 3HK 5G 家居寬頻、網上行、HKBN 及 HGC 環電村屋光纖計劃。',
   canonical: 'https://broadbandpricerite.com/5g-village.html',
   body,
+  bodyEn,
+  titleEn: 'Village House & 5G Home Broadband Comparison 2026 | 3HK 5G & Village Fibre | BroadbandPriceRite',
+  descEn: 'Compare 2026 3HK 5G plug-and-play broadband ($88+) and Netvigator, HKBN & HGC village fibre plans.',
+  ctaEn: { title: 'Unsure Whether Your Village House Has Fibre or Good 5G Reception?', desc: 'Message us your village address on WhatsApp for a free coverage check.' },
   seoIntro: {"title": "香港村屋光纖與免拉線 5G 家居寬頻簡介", "text": "住新界村屋、離島或市區唐樓最頭痛就係寬頻覆蓋問題。本頁一次過比較兩大村屋上網方案：第一，免拉線寬頻最平低至 $88／月嘅 3HK 5G 家居寬頻（插電即用、支援 7 日試用保障及無限次轉地址）；第二，適合高網速及低延遲打機需求嘅網上行、香港寬頻 HKBN 及 HGC 村屋光纖入屋計劃。申請前可免費查詢村屋寬頻覆蓋，揀出最穩陣方案。", "keywords": ["村屋光纖", "村屋寬頻覆蓋", "免拉線寬頻最平", "5G家居寬頻", "唐樓寬頻", "3HK 5G寬頻"]},
   cta: { title: '唔確定你間村屋有冇光纖定收邊個台 5G？', desc: 'WhatsApp 講低地址，免費幫你核實光纖覆蓋並比較最抵方案。' }
 });

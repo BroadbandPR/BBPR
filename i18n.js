@@ -1,0 +1,560 @@
+/* 全站 中 / EN 雙語切換引擎 */
+(function () {
+  function detectInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'zh') {
+        localStorage.setItem('bpr_lang', qLang);
+        return qLang;
+      }
+      const saved = (localStorage.getItem('bpr_lang') || '').toLowerCase();
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (e) {}
+    return 'zh';
+  }
+
+  window.__BPR_LANG = detectInitialLang();
+  document.documentElement.lang = window.__BPR_LANG === 'en' ? 'en-HK' : 'zh-HK';
+
+  window.isEn = function () {
+    return window.__BPR_LANG === 'en';
+  };
+
+  window.t = function (zh, en) {
+    return window.__BPR_LANG === 'en' ? en : zh;
+  };
+
+  window.withLangUrl = function (href) {
+    if (!href || /^https?:|^mailto:|^tel:|^#/.test(href)) return href;
+    if (!window.isEn()) return href;
+    const [baseAndQuery, hash] = href.split('#');
+    const [path, query] = baseAndQuery.split('?');
+    const params = new URLSearchParams(query || '');
+    params.set('lang', 'en');
+    return `${path}?${params.toString()}${hash ? '#' + hash : ''}`;
+  };
+
+  window.setLang = function (lang) {
+    const next = lang === 'en' ? 'en' : 'zh';
+    if (window.__BPR_LANG === next) return;
+    window.__BPR_LANG = next;
+    document.documentElement.lang = next === 'en' ? 'en-HK' : 'zh-HK';
+    try {
+      localStorage.setItem('bpr_lang', next);
+      const url = new URL(window.location.href);
+      if (next === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      history.replaceState(null, '', url.pathname + (url.search ? url.search : '') + url.hash);
+    } catch (e) {}
+    if (typeof window.__rerenderPage === 'function') {
+      window.__rerenderPage();
+    } else {
+      window.location.reload();
+    }
+  };
+
+  window.langSwitchHtml = function () {
+    const en = window.isEn();
+    return `<div class="lang-switch" role="group" aria-label="Language switch 語言切換">
+      <button type="button" class="lang-opt ${!en ? 'active' : ''}" onclick="setLang('zh')" aria-pressed="${!en}">中</button>
+      <button type="button" class="lang-opt ${en ? 'active' : ''}" onclick="setLang('en')" aria-pressed="${en}">EN</button>
+    </div>`;
+  };
+
+  // --- Provider Names ---
+  const PROVIDER_EN = {
+    'HGC 環電': 'HGC Broadband',
+    'HGC 環電寬頻': 'HGC Broadband',
+    'HGC 環電村屋光纖': 'HGC Village Fibre',
+    'HGC 環電商業寬頻': 'HGC Business Fibre',
+    '香港寬頻 HKBN': 'HKBN',
+    '香港寬頻 HKBN 村屋光纖': 'HKBN Village Fibre',
+    '香港寬頻 HKBN 企業方案': 'HKBN Enterprise',
+    '網上行 Netvigator': 'Netvigator (HKT)',
+    '網上行 Netvigator 村屋光纖': 'Netvigator Village Fibre',
+    'HKT 網上行商業光纖': 'HKT Business Fibre',
+    '有線寬頻 i-CABLE': 'i-CABLE Broadband',
+    '3HK 5G': '3HK 5G',
+    '3HK 5G 家居寬頻': '3HK 5G Home Broadband',
+  };
+
+  window.txProvider = function (name) {
+    if (!window.isEn()) return name;
+    return PROVIDER_EN[name] || name;
+  };
+
+  // --- Property Types & Filter Values ---
+  const VALUE_EN = {
+    '公屋/居屋': 'Public / HOS',
+    '私樓': 'Private',
+    '公屋/居屋・私樓': 'Public / HOS · Private',
+    '指定屋苑': 'Selected Estates',
+    '12個月短約': '12-Mo Short Term',
+    '新建屋苑': 'New Intake',
+    '娛樂組合': 'Entertainment Bundle',
+    '5G 免拉線': '5G Plug & Play',
+    '村屋光纖': 'Village Fibre',
+    '商業寬頻': 'Business Fibre',
+    '商業套餐': 'Business Combo',
+    '12 個月': '12 Months',
+    '24 個月': '24 Months',
+    '27 個月': '27 Months',
+    '30 個月': '30 Months',
+    '36 個月': '36 Months',
+    '39 個月': '39 Months',
+    '48 個月': '48 Months',
+    '24 / 36 個月': '24 / 36 Months',
+    '免安裝費': 'Install Fee Waived',
+    '豁免安裝費': 'Install Fee Waived',
+    '免費': 'Free',
+    '豁免': 'Waived',
+    '豁免（價值 $680）': 'Waived ($680 value)',
+    '豁免基本安裝': 'Basic Install Waived',
+    '$0（基本安裝）': '$0 (Basic Install)',
+    '免安裝費用': 'Install Fee Waived',
+    '$300 安裝費用': '$300 Install Fee',
+    '免拉線': 'No Cabling Needed',
+    '按地址核實': 'Check by Address',
+    '按商業地址核實': 'Check by Business Address',
+    '預繳 $300': '$300 Prepayment',
+    '預繳 $600': '$600 Prepayment',
+    '標準企業安裝': 'Standard Enterprise Install',
+  };
+
+  window.txVal = function (val) {
+    if (!window.isEn() || val === null || val === undefined) return val;
+    const s = String(val);
+    if (VALUE_EN[s]) return VALUE_EN[s];
+    return s
+      .replace(/(\d+)\s*個月/g, '$1 Months')
+      .replace(/首\s*(\d+GB)\s*全速/g, 'First $1 Full Speed')
+      .replace(/5G 全速真無限/g, 'True Unlimited 5G')
+      .replace(/（雙線）/g, ' (Dual-Line)')
+      .replace(/\(雙連接\)/g, ' (Dual-Line)')
+      .replace(/手機Plan/g, 'Mobile Plan')
+      .replace(/下(\d+M)\/上(\d+M)/g, 'Down $1 / Up $2');
+  };
+
+  // --- Phrase-based Translator for Titles, Routers, Notes & Tags ---
+  const EXACT_TEXT_EN = {
+    // Tags
+    '最平': 'Lowest Price',
+    '包機之選': 'Router Included',
+    'Wi-Fi 7': 'Wi-Fi 7',
+    'Mesh 雙機': 'Dual Mesh',
+    '極速推薦': 'Top Speed Pick',
+    '短約': 'Short Term',
+    '入伙限定': 'New Intake Deal',
+    '短約入伙': '24-Mo New Intake',
+    '平均$89.8': 'Avg $89.8',
+    '短約平均$89.8': '24-Mo Avg $89.8',
+    '平均$129': 'Avg $129',
+    '送$1000券': '+$1,000 Voucher',
+    'Mesh 兩件裝': '2-Pack Mesh',
+    '雙線娛樂組合': 'Dual-Line Bundle',
+    '平均$118+Wi-Fi 7': 'Avg $118 + Wi-Fi 7',
+    '全能4合1組合': 'All-in-1 Quad Bundle',
+    '連KKBOX 24個月': '+24-Mo KKBOX',
+    '連WeTV 24個月': '+24-Mo WeTV',
+    'HKBN入伙$75': 'HKBN New Intake $75',
+    '送Wi-Fi 7': 'Free Wi-Fi 7',
+    '連Disney+': '+Disney+',
+    '高速2500M': 'Ultra 2500M',
+    '2500M+Disney+': '2500M + Disney+',
+    '網上行入伙$78': 'Netvigator Intake $78',
+    '公居屋最平$68': 'Public/HOS $68',
+    '公居屋精選': 'Public/HOS Pick',
+    '極速2000M': 'Ultra 2000M',
+    '最平$88': 'From $88',
+    '500GB送機': '500GB + Free Router',
+    '真無限Wi-Fi 7': 'True Unlimited Wi-Fi 7',
+    '真無限短約': 'Unlimited 30-Mo',
+    '村屋1000M': 'Village 1000M',
+    '特價推薦': 'Special Offer',
+    '平均$264': 'Avg $264',
+    '平均$292': 'Avg $292',
+    '平均$336': 'Avg $336',
+    '2G純寬頻': '2G Broadband Only',
+    '送myTV SUPER': '+myTV SUPER',
+    '旗艦Wi-Fi 7': 'Flagship Wi-Fi 7',
+    '多層村屋Mesh': 'Multi-Floor Mesh',
+    '最平$118': 'From $118',
+    '熱賣': 'Popular',
+    '極速2G': 'Ultra 2G',
+    '入門$138': 'Starter $138',
+    '熱賣$168': 'Popular $168',
+    '包Wi-Fi 7': '+Wi-Fi 7 Router',
+    '送$500麥當勞券': '+$500 McDonald\'s Voucher',
+    '$238起': 'From $238',
+    'Wi-Fi 7 AI防火牆可選': 'Wi-Fi 7 AI Firewall Opt.',
+
+    // Plan Titles
+    '1000M 光纖入屋計劃': '1000M Fibre-to-the-Home Plan',
+    '1000M 光纖入屋 + Wi-Fi 6': '1000M Fibre + Wi-Fi 6 Router',
+    '1000M 光纖入屋短約': '1000M Fibre (24-Mo Short Term)',
+    '1000M 光纖 + BE22 Router': '1000M Fibre + BE22 Router',
+    '1000M 光纖 + BE22 Router (短約)': '1000M Fibre + BE22 Router (24-Mo)',
+    '1000M 光纖 + 2部 BE22 Mesh': '1000M Fibre + 2× BE22 Mesh',
+    '1000M 光纖 + 2部 BE22 Mesh (短約)': '1000M Fibre + 2× BE22 Mesh (24-Mo)',
+    '2000M 光纖入屋（公居屋）': '2000M Fibre (Public / HOS)',
+    '2000M 光纖入屋（私樓）': '2000M Fibre (Private)',
+    '2500M 極速光纖 + Wi-Fi 7 Mesh': '2500M Ultra Fibre + Wi-Fi 7 Mesh',
+    '2500M 極速光纖 + Wi-Fi 7 Mesh (短約)': '2500M Ultra Fibre + Wi-Fi 7 Mesh (24-Mo)',
+    '100M 入門組合（12個月短約）': '100M Starter Fibre (12-Mo Short Term)',
+    '1000M 皇牌光纖（12個月短約）': '1000M Flagship Fibre (12-Mo Short Term)',
+    '2.2G 專利分流（12個月短約）': '2.2G Dedicated Split Fibre (12-Mo)',
+    '2000M 光纖專線（12個月短約）': '2000M Dedicated Fibre (12-Mo)',
+    '新建屋苑專屬 2000M 光纖（36個月）': 'New Intake Exclusive 2000M Fibre (36-Mo)',
+    '新建屋苑專屬 2000M 光纖（24個月）': 'New Intake Exclusive 2000M Fibre (24-Mo)',
+    '1000M 光纖送 3 個月 + Wi-Fi 7': '1000M Fibre (3 Mos Free) + Wi-Fi 7',
+    '1000M 光纖送 2 個月（短約）': '1000M Fibre (2 Mos Free · 24-Mo)',
+    '2500M 極速光纖豁免 3 個月': '2500M Ultra Fibre (3 Mos Waived)',
+    '1000M 光纖送 $1000 惠康券': '1000M Fibre + $1,000 Wellcome Voucher',
+    '1000M Mesh Wi-Fi 7 組合': '1000M Mesh Wi-Fi 7 Bundle',
+    '娛樂組合一：2×1000M 雙線光纖 + Disney+／愛奇藝 + myTV SUPER': 'Bundle 1: 2×1000M Dual Fibre + Disney+/iQIYI + myTV SUPER',
+    '娛樂組合二：1000M 光纖 + Wi-Fi 7 + myTV SUPER + Disney+': 'Bundle 2: 1000M Fibre + Wi-Fi 7 + myTV SUPER + Disney+',
+    '娛樂組合三：1000M 光纖 + Wi-Fi 7 + 5G手機Plan + OTT娛樂3選1': 'Bundle 3: 1000M Fibre + Wi-Fi 7 + 5G Mobile + OTT 3-Pick-1',
+    '娛樂組合四：1000M 光纖 + KKBOX 個人計劃（24個月）': 'Bundle 4: 1000M Fibre + KKBOX Individual (24-Mo)',
+    '娛樂組合五：1000M 光纖 + WeTV（24個月）': 'Bundle 5: 1000M Fibre + WeTV (24-Mo)',
+    '新建屋苑入伙優惠：2×1000M 雙連接光纖（36個月）': 'New Intake Deal: 2×1000M Dual-Line Fibre (36-Mo)',
+    '1000M 獨享光纖入屋連路由器（公屋/居屋）': '1000M Dedicated Fibre + Router (Public / HOS)',
+    '1000M 獨享光纖入屋連路由器（私樓）': '1000M Dedicated Fibre + Router (Private)',
+    '1000M 獨享光纖入屋連 Disney+（公屋/居屋）': '1000M Dedicated Fibre + Disney+ (Public / HOS)',
+    '1000M 獨享光纖入屋連 Disney+（私樓）': '1000M Dedicated Fibre + Disney+ (Private)',
+    '2500M 獨享光纖入屋（公屋/居屋）': '2500M Dedicated Fibre (Public / HOS)',
+    '2500M 獨享光纖入屋連 Disney+（公屋/居屋）': '2500M Dedicated Fibre + Disney+ (Public / HOS)',
+    '2500M 獨享光纖入屋（私樓）': '2500M Dedicated Fibre (Private)',
+    '2500M 獨享光纖入屋連 Disney+（私樓）': '2500M Dedicated Fibre + Disney+ (Private)',
+    '新建屋苑入伙優惠：1000M 獨享光纖連路由器（36個月）': 'New Intake Deal: 1000M Dedicated Fibre + Router (36-Mo)',
+    '1000M 光纖寬頻（48個月）': '1000M Fibre Broadband (48-Mo)',
+    '1000M 光纖寬頻（36個月）': '1000M Fibre Broadband (36-Mo)',
+    '2000M 光纖寬頻（36個月）': '2000M Fibre Broadband (36-Mo)',
+    '5G 家居寬頻（低月費首選）': '5G Home Broadband (Best Value)',
+    '5G 家居寬頻（短約入門）': '5G Home Broadband (30-Mo Short Term)',
+    '5G 家居寬頻（500GB 大數據）': '5G Home Broadband (500GB High Data)',
+    '5G Wi-Fi 7 真無限極速版': '5G Wi-Fi 7 True Unlimited',
+    '5G Wi-Fi 7 真無限（短約）': '5G Wi-Fi 7 True Unlimited (30-Mo)',
+    '特選村屋 1000M 獨享光纖入屋（24個月）': 'Selected Village 1000M Dedicated Fibre (24-Mo)',
+    '特選村屋 1000M 獨享光纖入屋（36個月）': 'Selected Village 1000M Dedicated Fibre (36-Mo)',
+    '特選村屋 2500M 獨享光纖入屋（24個月）': 'Selected Village 2500M Dedicated Fibre (24-Mo)',
+    '特選村屋 2500M 獨享光纖入屋（36個月）': 'Selected Village 2500M Dedicated Fibre (36-Mo)',
+    '指定村屋 2500M 超快光纖特價': 'Selected Village 2500M Ultra Fibre Special',
+    '村屋 200M 極速光纖入屋': 'Village 200M Fibre-to-the-Home',
+    '村屋 500M 極速光纖入屋': 'Village 500M Fibre-to-the-Home',
+    '村屋 1000M 極速光纖入屋': 'Village 1000M Fibre-to-the-Home',
+    '村屋 2500M 超快光纖 + Wi-Fi 7': 'Village 2500M Ultra Fibre + Wi-Fi 7',
+    '村屋 1G 基本連電話': 'Village 1G Basic + Home Tel',
+    '村屋 1G 連路由器＋電話': 'Village 1G + Router & Home Tel',
+    '村屋 2G 純寬頻': 'Village 2G Pure Broadband',
+    '村屋 2G 連 myTV SUPER': 'Village 2G + myTV SUPER',
+    '村屋 2G 連 Wi-Fi 6＋電話': 'Village 2G + Wi-Fi 6 & Home Tel',
+    '村屋 2G 連 Wi-Fi 7 旗艦＋電話': 'Village 2G + Flagship Wi-Fi 7 & Tel',
+    '村屋 2G 連 Mesh 雙機＋電話': 'Village 2G + Dual Mesh & Home Tel',
+    '商業 100M 光纖寬頻': 'Business 100M Fibre Broadband',
+    '商業 300M 光纖寬頻': 'Business 300M Fibre Broadband',
+    '商業 500M 光纖寬頻': 'Business 500M Fibre Broadband',
+    '商業 1000M 光纖寬頻': 'Business 1000M Fibre Broadband',
+    '商業 2000M 光纖寬頻': 'Business 2000M Fibre Broadband',
+    '商業寬頻 500M 浮動 IP 計劃': 'Business 500M Dynamic IP Plan',
+    '商業寬頻 1000M 浮動 IP 計劃': 'Business 1000M Dynamic IP Plan',
+    '商業寬頻 2500M 浮動 IP 計劃': 'Business 2500M Dynamic IP Plan',
+    '商業寬頻 5000M 浮動 IP Wi-Fi 計劃': 'Business 5000M Dynamic IP Wi-Fi Plan',
+    '1000M Dynamic IP 光纖寬頻': '1000M Dynamic IP Fibre Broadband',
+    '2500M Dynamic IP 光纖寬頻': '2500M Dynamic IP Fibre Broadband',
+  };
+
+  window.txFreeText = function (txt) {
+    if (!window.isEn() || !txt) return txt;
+    const s = String(txt);
+    if (EXACT_TEXT_EN[s]) return EXACT_TEXT_EN[s];
+
+    return s
+      .replace(/原價 HK\$(\d+)／月（送 (\d+) 個月月費）/g, 'Orig. HK$$1/mo ($2 mos free)')
+      .replace(/原價 HK\$(\d+)／月（豁免 (\d+) 個月月費・平均約 \$(\d+)）/g, 'Orig. HK$$1/mo ($2 mos waived · Avg ~$$3)')
+      .replace(/原價 HK\$(\d+)／月（扣 \$(\d+) 惠康券後平均）/g, 'Orig. HK$$1/mo (Avg after $$2 Wellcome voucher)')
+      .replace(/原價 HK\$(\d+)／月（送 (\d+) 個月月費・平均 \$(\d+)）/g, 'Orig. HK$$1/mo ($2 mos free · Avg $$3)')
+      .replace(/原價 HK\$(\d+)／月（免 (\d+) 個月月費）/g, 'Orig. HK$$1/mo ($2 mos free)')
+      .replace(/無附加路由器/g, 'No router included')
+      .replace(/不包路由器/g, 'Router not included')
+      .replace(/按電訊商安排/g, 'Subject to carrier arrangement')
+      .replace(/按供應商安排/g, 'Subject to provider arrangement')
+      .replace(/免費送 Wi-Fi 6 Router（完約毋須歸還）/g, 'Free Wi-Fi 6 Router (Keep after contract)')
+      .replace(/免費借用 Wi-Fi 6 Router（完約需歸還）/g, 'Free Wi-Fi 6 Router Loan (Return on termination)')
+      .replace(/免租機費借用 Wi-Fi 7 Router/g, 'Free Wi-Fi 7 Router Loan ($0 rental)')
+      .replace(/送 TP-Link Wi-Fi 7 BE220/g, 'Free TP-Link Wi-Fi 7 BE220')
+      .replace(/送 TP-Link BE230 Wi-Fi 7 \+ 家居電話/g, 'Free TP-Link BE230 Wi-Fi 7 + Home Tel')
+      .replace(/送 \$1000 惠康券 \+ Wi-Fi 7 BE220/g, 'Free $1,000 Wellcome Voucher + Wi-Fi 7 BE220')
+      .replace(/送 TP-Link BE25 × 2 \(Wi-Fi 7 Mesh\)/g, 'Free TP-Link Deco BE25 × 2 (Wi-Fi 7 Mesh)')
+      .replace(/送 TP-Link Deco BE25 Wi-Fi 7 Mesh/g, 'Free TP-Link Deco BE25 Wi-Fi 7 Mesh')
+      .replace(/送 TP-Link EX141 Wi-Fi 6/g, 'Free TP-Link EX141 Wi-Fi 6')
+      .replace(/送 Wi-Fi 7 路由器/g, 'Free Wi-Fi 7 Router')
+      .replace(/送 Wi-Fi 路由器/g, 'Free Wi-Fi Router')
+      .replace(/Huawei BE3 Wi-Fi 7 路由器/g, 'Huawei BE3 Wi-Fi 7 Router')
+      .replace(/租用 Linksys EA9350 Wi-Fi 6/g, 'Linksys EA9350 Wi-Fi 6 (Loan)')
+      .replace(/租用 Huawei V281S Wi-Fi 7/g, 'Huawei V281S Wi-Fi 7 (Loan)')
+      .replace(/1部 BE22 Router/g, '1× BE22 Router')
+      .replace(/2部 BE22 \(Mesh 組合\)/g, '2× BE22 (Mesh System)')
+      .replace(/每月 \+\$10 包 TP-Link AX55 Pro Wi-Fi 6/g, '+$10/mo for TP-Link AX55 Pro Wi-Fi 6')
+      .replace(/動態 IP ×1（\+\$40 升級固定 IP）/g, 'Dynamic IP ×1 (+$40/mo for Static IP)')
+      .replace(/浮動 IP・Wi-Fi 計劃・送 \$500 麥當勞現金券/g, 'Dynamic IP · Wi-Fi Plan · +$500 McDonald\'s Voucher')
+      .replace(/浮動 IP・Wi-Fi 7 Router ×1/g, 'Dynamic IP · Wi-Fi 7 Router ×1')
+      .replace(/浮動 IP/g, 'Dynamic IP')
+      .replace(/Dynamic IP（可加 \$50 升級 Fixed IP／可加 \$30 連 Wi-Fi 6 Router）/g, 'Dynamic IP (+$50 Fixed IP / +$30 Wi-Fi 6 Router)')
+      .replace(/Dynamic IP（可加 \$50 升級 Fixed IP／可加 \$60 連 Wi-Fi 7 AI Firewall Router）/g, 'Dynamic IP (+$50 Fixed IP / +$60 Wi-Fi 7 AI Firewall Router)')
+      .replace(/⚠️ 提醒：此計劃實際合約期為 39 個月；豁免 \$680 安裝費，長約包機之選/g, '⚠️ Note: Actual contract term is 39 months; $680 install fee waived, great value with router.')
+      .replace(/公居屋 1000M 光纖入屋，豁免 \$680 安裝費/g, 'Public/HOS 1000M FTTH, $680 installation fee waived.')
+      .replace(/24 個月短約，豁免 \$680 安裝費/g, '24-month short contract, $680 installation fee waived.')
+      .replace(/免安裝費，可加 \$10 加配家居電話/g, 'Install fee waived; add Home Tel for +$10/mo.')
+      .replace(/支援 Mesh 全屋無縫覆蓋，可加 \$10 加配家居電話/g, 'Seamless whole-home Mesh Wi-Fi; add Home Tel for +$10/mo.')
+      .replace(/2000M 高速光纖入屋/g, '2000M high-speed fibre-to-the-home.')
+      .replace(/極速 2500M＋最新 Wi-Fi 7 Mesh 系統/g, 'Ultra-fast 2500M + latest Wi-Fi 7 Mesh system.')
+      .replace(/24 個月短約版 2500M＋Wi-Fi 7 Mesh/g, '24-month short-term 2500M + Wi-Fi 7 Mesh.')
+      .replace(/12 個月靈活短約 2\.2G 專利分流/g, '12-month flexible contract with 2.2G dedicated split fibre.')
+      .replace(/12 個月靈活短約 2000M 光纖專線/g, '12-month flexible contract 2000M dedicated fibre.')
+      .replace(/12 個月靈活短約/g, '12-month flexible short contract.')
+      .replace(/新建屋苑新入伙專屬，合約期內豁免搬遷費一次/g, 'New intake exclusive; 1 free relocation during contract.')
+      .replace(/享八成速度保證，送 3 個月月費後平均 \$89\.8／月/g, '80% speed guarantee; avg $89.8/mo after 3 free months.')
+      .replace(/24 個月短約，送 2 個月月費後平均 \$89\.8／月/g, '24-month short contract; avg $89.8/mo after 2 free months.')
+      .replace(/豁免 3 個月月費後平均約 \$129／月，多裝置及打機首選/g, 'Avg ~$129/mo after 3 waived months; ideal for multi-device & gaming.')
+      .replace(/扣除 \$1000 惠康現金券後實際平均月費約 \$95/g, 'Effective avg ~$95/mo after deducting $1,000 Wellcome voucher.')
+      .replace(/兩件套裝覆蓋逾 1000 呎，解決大單位及多房死角/g, '2-pack Mesh covers 1,000+ sq.ft., eliminating dead zones.')
+      .replace(/其後 4\.5G 最高 100M 無限上網・無限次轉地址・7日試用/g, 'Thereafter 4.5G up to 100Mbps unlimited · Unlimited address moves · 7-day trial.')
+      .replace(/其後 4\.5G 最高 100M 無限上網・7日試用保障/g, 'Thereafter 4.5G up to 100Mbps unlimited · 7-day trial guarantee.')
+      .replace(/無 FUP 限制・無降速・無限次轉地址・7日試用/g, 'No FUP cap · No throttling · Unlimited address moves · 7-day trial.')
+      .replace(/公屋／居屋專屬入門 1000M 光纖入屋優惠，豁免安裝費/g, 'Public/HOS exclusive 1000M FTTH starter offer, install fee waived.')
+      .replace(/公屋／居屋 36 個月 1000M 光纖入屋優惠，豁免安裝費/g, 'Public/HOS 36-month 1000M FTTH offer, install fee waived.')
+      .replace(/公屋／居屋極速 2000M 光纖入屋優惠，豁免安裝費/g, 'Public/HOS ultra-fast 2000M FTTH offer, install fee waived.')
+      .replace(/（(\d+)個月）/g, ' ($1-Mo)')
+      .replace(/(\d+) 個月/g, '$1 Months');
+  };
+
+  window.txPlan = function (r) {
+    if (!window.isEn()) return r;
+    return Object.assign({}, r, {
+      provider: window.txProvider(r.provider),
+      title: r.title ? window.txFreeText(r.title) : r.title,
+      type: r.type ? window.txVal(r.type) : r.type,
+      types: Array.isArray(r.types) ? r.types.map(window.txVal) : r.types,
+      speed: r.speed ? window.txVal(r.speed) : r.speed,
+      data: r.data ? window.txVal(r.data) : r.data,
+      contract: r.contract ? window.txVal(r.contract) : r.contract,
+      contractGroup: r.contractGroup ? window.txVal(r.contractGroup) : r.contractGroup,
+      install: r.install ? window.txVal(r.install) : r.install,
+      admin: r.admin ? window.txVal(r.admin) : r.admin,
+      router: r.router ? window.txFreeText(r.router) : r.router,
+      ip: r.ip ? window.txFreeText(r.ip) : r.ip,
+      roam: r.roam ? window.txFreeText(r.roam) : r.roam,
+      note: r.note ? window.txFreeText(r.note) : r.note,
+      tag: r.tag ? window.txFreeText(r.tag) : r.tag,
+      origLabel: r.origLabel ? window.txFreeText(r.origLabel) : r.origLabel,
+    });
+  };
+
+  // --- Guide Categories & Summaries in English ---
+  const GUIDE_CAT_EN = {
+    '全部': 'All',
+    '續約與 Cut 台攻略': 'Renewal & Termination',
+    '格價避伏與合約條款': 'Price Tips & Contract Terms',
+    '網速實測與 Wi-Fi 7 設備': 'Speed Tests & Wi-Fi 7',
+    '公居屋、新樓與村屋 5G': 'Public/HOS, New Estates & Village 5G',
+    '娛樂組合、商業與手機': 'Entertainment, Business & Mobile',
+  };
+
+  const GUIDE_ART_EN = {
+    'article-hkbn-vs-hkt-business-2026': {
+      tag: 'Business Showdown',
+      title: 'HKBN vs Netvigator (HKT) Business Broadband 2026: Monthly Fees, Fixed IP & Wi-Fi 7 AI Firewall',
+      summary: 'Side-by-side 2026 comparison of HKBN Enterprise (500M $138, 1000M $168, 2500M $228 w/ Wi-Fi 7, 5000M $439 free install + $500 McDonald\'s voucher) vs HKT Business Fibre (1000M from $238, 2500M from $268 w/ Fixed IP & Wi-Fi 7 AI Firewall options).',
+    },
+    'article-5g-vs-fiber-gaming-2026': {
+      tag: '5G vs Fibre Gaming',
+      title: 'Is 5G Home Broadband Worth It in 2026? Gaming Ping/Jitter, Pros & Cons vs Fibre-to-the-Home',
+      summary: '5G Home Broadband (from $88/mo) offers plug-and-play setup with no cabling—ideal for villages, walk-ups & renters. However, wireless Ping (20–50ms) and FUP caps make FTTH (2–6ms Ping, true unlimited) better for competitive PC gaming.',
+    },
+    'article-hkbn-vs-hgc-2026': {
+      tag: 'HKBN vs HGC',
+      title: 'HKBN vs HGC Broadband 2026 Comparison: Monthly Fees, Averages, Wi-Fi 7 Routers & Contract Flexibility',
+      summary: 'HGC wins on lowest Public/HOS entry ($75/mo), 12-month short contracts ($109–$179) and New Intake 2000M ($75/mo). HKBN excels with its 80% speed guarantee, avg $89.8 (1000M) / avg $129 (2500M) + Wi-Fi 7, $1,000 Wellcome voucher & OTT bundles.',
+    },
+    'article-fiber-isp-comparison-2026': {
+      tag: '4-ISP Comparison',
+      title: 'Best Fibre Broadband in Hong Kong 2026: i-CABLE vs HGC vs HKBN vs Netvigator Compared',
+      summary: 'Compare all 4 major HK fixed-line ISPs: i-CABLE (Public/HOS 1000M from $68), HGC (from $75), HKBN (avg $89.8 w/ Wi-Fi 7), and Netvigator (from $108 w/ Huawei Wi-Fi 7 & 2500M from $149).',
+    },
+    'article-hkbn-review-2026': {
+      tag: 'ISP Review',
+      title: 'HKBN Broadband Review 2026: Network Stability, 80% Speed Guarantee, Pros & Cons',
+      summary: 'Detailed review of HKBN\'s self-built FTTH network covering 2.3M+ homes, 80% speed guarantee, 365-day flexible activation, avg $89.8 / $129 offers, and tips to avoid renewal price hikes.',
+    },
+    'article-5g-4-providers-2026': {
+      tag: '2026 5G Comparison',
+      title: '2026 Hong Kong 5G Home Broadband Comparison: 3HK vs CSL vs SmarTone vs CMHK Monthly Plans',
+      summary: 'Full 2026 comparison of 3HK ($88/mo w/ free Wi-Fi 6 router to keep + 7-day trial), CSL ($108/$138), SmarTone ($98 SIM-only / $188 12-mo short term), and CMHK ($88 w/ Wi-Fi 7 loan), including post-FUP throttle speeds.',
+    },
+    'article-2500m-showdown-2026': {
+      tag: '2500M Showdown',
+      title: '2026 Hong Kong 2500M Fibre Broadband Showdown: HKBN Avg $129 vs HGC $139 vs Netvigator $149',
+      summary: '2500M ultra-fast fibre now costs nearly the same as 1000M: HKBN 24-mo avg $129 (w/ BE230 Wi-Fi 7), HGC 36-mo $139 (w/ Deco BE25 Wi-Fi 7 Mesh), and Netvigator 36-mo from $149 (w/ Now TV & free relocation).',
+    },
+    'article-hgc-review-2026': {
+      tag: 'ISP Review',
+      title: 'HGC Broadband Review 2026: Real-World Speed, Pros & Cons, $75 Offers & 12-Month Contracts',
+      summary: 'Objective review of HGC\'s independent FTTH network, aggressive pricing ($75 Public/HOS, $139 2500M Mesh), rare 12-month short contracts, fast hotline response, and 3 key caveats before signing.',
+    },
+    'article-2026-new-estate-guide': {
+      tag: '2026 New Intake',
+      title: '2026 New Intake Broadband Guide: HKBN $75 (2×1000M), Netvigator $78 & HGC $75 Early-Bird Deals',
+      summary: 'Complete guide for 2026 new HOS, public housing & Light Public Housing intakes (Yu Hing Court, Chun Tung Estate, Kai Ying Court, Kai Tak LPH, Kam Pak Court, Wang Chi Court, etc.) and "Install First, Activate Later" tips.',
+    },
+    'article-hgc-huawei-wifi7-all-in-one': {
+      tag: 'Hardware Review',
+      title: 'HGC New Intake 2000M + Huawei Wi-Fi 7 2-in-1 Gateway Review: ~1900Mbps Speed & 5 Key Benefits',
+      summary: 'How HGC\'s 2-in-1 ONT + Wi-Fi 7 gateway saves space in compact new-estate utility boxes, delivering ~1,913Mbps wired download via 2.5GE port, 4K-QAM, and 128-device smart home concurrency.',
+    },
+    'article-hkbn-renewal': {
+      tag: 'HKBN Renewal',
+      title: 'HKBN Renewal Price Hike? How to Negotiate with Retention or Switch Seamlessly in 2026',
+      summary: 'Received a higher HKBN renewal quote? Check cross-ISP switching rates 45–60 days before expiry and submit a 30-day termination notice to unlock retention offers or switch with zero downtime.',
+    },
+    'article-netvigator-cut': {
+      tag: 'Termination Guide',
+      title: 'Netvigator Termination Guide 2026: 30-Day Notice Period, Online/Hotline Steps & Modem Return',
+      summary: 'Netvigator requires at least 30 days advance notice prior to contract end date to avoid standard full-rate charges. Learn how to submit via My HKT or 1000 hotline and return equipment properly.',
+    },
+    'article-hgc-renewal-cut': {
+      tag: 'HGC Renewal & Cut',
+      title: 'HGC Broadband Renewal & Termination Guide 2026: Notice Period, Equipment Return & 12-Mo Plans',
+      summary: 'Step-by-step guide to HGC\'s 30-day termination notice, checking 39-month vs 36-month end dates, returning ONT modems, and 12-month short-term contract options.',
+    },
+    'article-switch-timeline': {
+      tag: 'Switching Timeline',
+      title: 'Zero-Downtime Broadband Switching Timeline 2026: When to Apply & How Lines Overlap',
+      summary: 'Lock in new-customer rates 60–90 days ahead, notify your old ISP 30–35 days before expiry, and install the new line 5–7 days prior so both lines overlap with zero internet interruption.',
+    },
+    'article-hidden-terms': {
+      tag: 'Price Formula',
+      title: 'How to Compare HK Home Broadband: True Average Monthly Fee Formula & 4 Hidden Clauses',
+      summary: 'Use the exact formula: (Monthly Fee × Paid Months + Install Fee − Vouchers) ÷ Total Months. Always verify whether routers are gifted or loaned and check relocation penalties.',
+    },
+    'article-router-loan-vs-gift': {
+      tag: 'Router Terms',
+      title: 'Free Broadband Router: Permanent Gift vs Free Loan? Return Rules & Penalty Guide',
+      summary: 'Understand the difference between permanent router gifts (yours to keep) and free loan units (must return router + original power adapter upon termination to avoid replacement fees).',
+    },
+    'article-relocation-clause': {
+      tag: 'Renter Guide',
+      title: 'Broadband Relocation Fees & "No Coverage at New Address" Waiver Clauses for HK Renters',
+      summary: 'Essential contract tips for tenants: choosing plans with 1 free relocation, 12-month short contracts, or unlimited address moves (3HK 5G), plus waiving penalties if your new home lacks coverage.',
+    },
+    'article-street-booth-vs-online': {
+      tag: 'Booking Channels',
+      title: 'Street Booths vs Official Website vs Comparison Platforms: Where Are the Best Broadband Deals?',
+      summary: 'Why official websites list standard retail rates while comparison platforms aggregate estate-specific discounts, waived months, and supermarket vouchers with written records.',
+    },
+    'article-1000m-vs-2500m': {
+      tag: 'Speed Test',
+      title: '1000M vs 2000M vs 2500M Broadband: Real-World Speed Tests & 2.5G Hardware Requirements',
+      summary: '1000M suits 1–3 person households; 2000M/2500M shines for 4+ users, PS5/PC downloads and NAS backups—provided you use Cat 6 cables and a 2.5G WAN Wi-Fi 7 router.',
+    },
+    'article-wifi6-vs-wifi7': {
+      tag: 'Router Guide',
+      title: 'Wi-Fi 6 vs Wi-Fi 7 Routers in Hong Kong High-Density Estates: Is Upgrading Worth It?',
+      summary: 'Wi-Fi 7 Multi-Link Operation (MLO) cuts latency and overcomes heavy neighbour Wi-Fi interference in HK estates, benefiting even 1000M broadband users.',
+    },
+    'article-dual-1000m-vs-2000m': {
+      tag: 'Dual-Line Tech',
+      title: '2×1000M Dual-Line Broadband vs Single-Line 2000M/2500M: Which Is Better for Gaming & WFH?',
+      summary: '2×1000M outputs two independent 1Gbps ports with separate IPs to physically isolate gaming/WFH from family streaming, whereas single-line 2500M delivers up to 2.5Gbps to one device.',
+    },
+    'article-mesh-wall-fix': {
+      tag: 'Wi-Fi Coverage',
+      title: 'Weak Wi-Fi Signal in Bedrooms? Solving HK Concrete Load-Bearing Walls with Mesh Wi-Fi',
+      summary: 'Reinforced concrete walls in HK flats block over 70% of 5GHz signals. Learn optimal 2-node Mesh Wi-Fi placement and wired backhaul tips for full-bar bedroom coverage.',
+    },
+    'article-public-housing-transfer': {
+      tag: 'Public Housing',
+      title: 'Public Housing Broadband Account Transfer vs Re-Applying: Which Saves More Money?',
+      summary: 'If your public housing contract has under 2 months left, terminating and registering under another household member unlocks $68–$75/mo new-customer rates instead of paying transfer fees.',
+    },
+    'article-new-estate-guide': {
+      tag: 'New Intake',
+      title: 'New Estate Handover & Renovation Cabling Guide: Hiding Fibre & Cat 6 Wires',
+      summary: 'Plan your utility box sockets and concealed Cat 6 wall ports during renovation so every room gets full-speed wired internet without exposed surface cables.',
+    },
+    'article-village-fiber-guide': {
+      tag: 'Village Fibre',
+      title: 'Village House Fibre Coverage & Cabling Guide 2026: DP Box Distance, Underground Ducts & Wayleave',
+      summary: 'Why having fibre in your village doesn\'t guarantee coverage at your house: 50m/100m DP Box distance thresholds, blocked underground ducts, private road wayleave, and 5G alternatives.',
+    },
+    'article-5g-broadband-review': {
+      tag: '5G Review',
+      title: '5G Home Broadband In-Depth Review 2026: Real Speeds, FUP Limits & 7-Day Trial Tips',
+      summary: 'Real-world indoor speed tests (150–500Mbps), comparing 300GB/500GB vs true unlimited plans, and how to test peak-hour window reception during your 7-day trial.',
+    },
+    'article-entertainment-bundles': {
+      tag: 'OTT Bundles',
+      title: 'Broadband + Disney+, Netflix, HBO Max & myTV SUPER Bundles 2026: Which Plan Saves Most?',
+      summary: 'Compare HKBN\'s 5 entertainment bundles (starting from avg $118/mo with Wi-Fi 7, myTV SUPER & Disney+/Netflix/HBO Max/KKBOX/WeTV) and Netvigator Disney+ plans.',
+    },
+    'article-business-broadband-guide': {
+      tag: 'Business Guide',
+      title: '2026 Hong Kong Business Broadband Guide: Offices, Retail POS, Fixed IP & SLA Dedicated Lines',
+      summary: 'Why commercial addresses require business broadband, how Fixed IP supports VPN/CCTV/whitelisting, bandwidth sizing by staff count, and BR/Work Permit installation steps.',
+    },
+  };
+
+  window.txGuideCat = function (cat) {
+    if (!window.isEn()) return cat;
+    return GUIDE_CAT_EN[cat] || cat;
+  };
+
+  window.txGuideArt = function (a) {
+    if (!window.isEn()) return a;
+    const en = GUIDE_ART_EN[a.slug];
+    return Object.assign({}, a, {
+      category: window.txGuideCat(a.category),
+      tag: en ? en.tag : window.txFreeText(a.tag),
+      title: en ? en.title : a.title,
+      summary: en ? en.summary : a.summary,
+      date: a.date.replace(/(\d+)年(\d+)月(\d+)日/, '$1-$2-$3'),
+      readTime: a.readTime.replace(/約\s*(\d+)\s*分鐘閱讀/, '~$1 min read'),
+    });
+  };
+
+  // --- Lookup English Estate Name from window.HK_ESTATES ---
+  const POPULAR_ESTATE_EN = {
+    '沙田第一城': 'City One Shatin',
+    '黃埔花園': 'Whampoa Garden',
+    '日出康城': 'LOHAS Park',
+    '美孚新邨': 'Mei Foo Sun Chuen',
+    '太古城': 'Taikoo Shing',
+    '裕興苑': 'Yu Hing Court',
+    '雋東邨': 'Chun Tung Estate',
+    '啟盈苑': 'Kai Ying Court',
+    '啟德世運道簡約公屋': 'Kai Tak Olympic Ave LPH',
+    '錦柏苑': 'Kam Pak Court',
+    '宏緻苑': 'Wang Chi Court',
+    '盛緻苑': 'Shing Chi Court',
+    '滿田邨': 'Mun Tin Estate',
+    '鴻鵠台': 'Hung Kuk Terrace',
+    '古雋邨': 'Kwu Chun Estate',
+    '鳳凰嶺邨': 'Fung Wong Leng Estate',
+    '馬鞍山恆光街簡約公屋': 'Ma On Shan Hang Kwong St LPH',
+    '駱啟都會（樂啟樓／樂真樓／樂啟軒）': 'Lok Kai Metropolis',
+    '長沙灣麗玥苑': 'Lai Yuet Court',
+  };
+
+  window.txEstateLabel = function (zh) {
+    if (!window.isEn()) return zh;
+    if (POPULAR_ESTATE_EN[zh]) return POPULAR_ESTATE_EN[zh];
+    if (Array.isArray(window.HK_ESTATES)) {
+      const hit = window.HK_ESTATES.find((e) => e.name === zh && e.en);
+      if (hit) return hit.en;
+    }
+    return zh;
+  };
+})();

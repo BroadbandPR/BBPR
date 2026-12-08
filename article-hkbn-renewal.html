@@ -17,14 +17,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://broadbandpricerite.com/"}, {"@type": "ListItem", "position": 2, "name": "寬頻攻略百科", "item": "https://broadbandpricerite.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "續約與 Cut 台攻略", "item": "https://broadbandpricerite.com/guides.html?cat=續約與 Cut 台攻略"}, {"@type": "ListItem", "position": 4, "name": "HKBN 續約加價點算？2026 香港寬頻續約加價原因、挽留部談判及轉台慳錢實戰", "item": "https://broadbandpricerite.com/article-hkbn-renewal.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HKBN 續約加價點算？2026 香港寬頻續約加價原因、挽留部談判及轉台慳錢實戰", "description": "收到香港寬頻 HKBN 續約加價通知點算？拆解 2026 HKBN 續約加價原因、合約到期前 45 日挽留談判技巧，以及轉台 i-CABLE $68、HGC $75 或網上行 $108 零斷網慳錢攻略。", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "articleSection": "續約與 Cut 台攻略", "author": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "publisher": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "mainEntityOfPage": "https://broadbandpricerite.com/article-hkbn-renewal.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HKBN 續約要提早幾多日通知 Cut 台？", "acceptedAnswer": {"@type": "Answer", "text": "一般須於合約到期日前至少 30 日提交終止服務通知；若遲於 30 日通知，服務會順延至通知日起計第 30 日先終止，期間可能按無合約正價比例收費。"}}, {"@type": "Question", "name": "用同住家人名義喺同一個地址重新申請 HKBN 可唔可以當新客？", "acceptedAnswer": {"@type": "Answer", "text": "視乎電訊商當時冷靜期條款（部分供應商要求同一單位停機滿 30 至 90 日先視為全新客戶），最穩陣做法係直接轉去另一間有覆蓋嘅電訊商，100% 享新客轉台價。"}}]}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const body = () => `
   <div class="hero sub-hero hero-bg-guides">
@@ -42,7 +43,8 @@ const body = () => `
 
   ${section({ alt: true, children: `
     <article class="article-reader">
-      <a class="btn-back" href="guides.html">← 返回全部 28 篇寬頻攻略百科</a>
+      <a class="btn-back" href="${withLangUrl('guides.html')}">${isEn() ? '← Back to All 28 Broadband Guides' : '← 返回全部 28 篇寬頻攻略百科'}</a>
+      ${isEn() && typeof txGuideArt === 'function' ? `<div class="ai-summary-box" style="background:#EFF6FF;border-color:#93C5FD"><div class="ai-summary-head">🌐 English Overview — ${escHtml(txGuideArt({slug:'article-hkbn-renewal',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).title)}</div><p>${escHtml(txGuideArt({slug:'article-hkbn-renewal',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).summary)}</p></div>` : ''}
       <div class="ai-summary-box" role="region" aria-label="重點摘要">
         <div class="ai-summary-head">📌 重點摘要（懶人包）</div>
         <p>${escHtml("香港寬頻（HKBN）舊客續約首輪報價通常較新客貴 $40–$60／月。最有效做法係喺合約到期前 45 至 60 日先查詢同屋苑轉台底價（例如 i-CABLE 公居屋 $68 起、HGC $75 起或網上行 $108 連 Wi-Fi 7），再於到期前至少 30 日正式提交終止服務通知觸發挽留部（Retention）跟進，否則直接預約新台零斷網轉台。")}</p>
@@ -74,7 +76,7 @@ const body = () => `
           <div class="reader-related-guides"><a class="related-guide-btn" href="article-netvigator-cut.html"><span class="badge">Cut台流程</span><span>網上行 Cut 台流程全攻略 2026：終止合約步驟、30 日通知期計算及還機地址</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-switch-timeline.html"><span class="badge">轉台時間表</span><span>寬頻轉台唔斷網時間表 2026：合約到期前幾耐申請最安全？新舊線無縫交接教學</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-hidden-terms.html"><span class="badge">格價必讀</span><span>香港家居寬頻點揀最抵？比較月費以外必睇 4 大隱藏條款與平均月費計法</span><b>閱讀 →</b></a></div>
         </div>
       <div class="reader-footer">
-        <a class="btn-back" style="margin:0" href="guides.html">← 瀏覽更多寬頻攻略</a>
+        <a class="btn-back" style="margin:0" href="${withLangUrl('guides.html')}">${isEn() ? '← Browse More Guides' : '← 瀏覽更多寬頻攻略'}</a>
         ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', "你好，我睇完攻略《HKBN 續約加價點算？2026 香港寬頻續約加價原因、挽留部談判及轉台慳錢實戰》，想查詢寬頻報價。")}
       </div>
     </article>

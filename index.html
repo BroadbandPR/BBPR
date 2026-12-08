@@ -16,153 +16,220 @@
 <meta property="og:url" content="https://broadbandpricerite.com/">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BroadbandPriceRite 香港至抵寬頻報價網", "url": "https://broadbandpricerite.com/", "description": "2026 香港家居寬頻比較、寬頻報價、寬頻優惠及香港光纖入屋上網計劃格價平台。"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="estates-data.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="estates-data.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const allHomePlans = Object.values(companyPlans).flatMap((c) => c.plans);
 
-// 首頁精選 6 個最吸客王牌計劃（每間主力公司 2 個代表）
 const featuredPicks = [
   {
     provider: 'HGC 環電',
     page: 'hgc.html',
     tag: '公居屋最平',
+    tagEn: 'Public/HOS Lowest',
     title: '1000M 光纖入屋（36個月）',
+    titleEn: '1000M Fibre-to-the-Home (36-Mo)',
     price: 75,
     highlight: '公居屋 1000M 光纖破底價，豁免 $680 安裝費。',
+    highlightEn: 'Lowest Public/HOS 1000M fibre rate with $680 installation fee waived.',
   },
   {
     provider: '香港寬頻 HKBN',
     page: 'hkbn.html',
     tag: '送 3 個月＋Wi-Fi 7',
+    tagEn: '3 Mos Free + Wi-Fi 7',
     title: '1000M 光纖（指定屋苑・36個月）',
+    titleEn: '1000M Fibre (Selected Estates · 36-Mo)',
     avgPrice: 89.8,
     origLabel: '原價 HK$98／月（送 3 個月月費）',
+    origLabelEn: 'Orig. HK$98/mo (3 months free)',
     highlight: '送 TP-Link Wi-Fi 7 BE220、豁免安裝費、八成速度保證。',
+    highlightEn: 'Free TP-Link Wi-Fi 7 BE220 router, install fee waived & 80% speed guarantee.',
   },
   {
     provider: '網上行 Netvigator',
     page: 'netvigator.html',
     tag: '送 Huawei Wi-Fi 7',
+    tagEn: 'Free Huawei Wi-Fi 7',
     title: '1000M 獨享光纖連路由器（36個月）',
+    titleEn: '1000M Dedicated Fibre + Router (36-Mo)',
     price: 108,
     highlight: '公居屋／私樓同價，免安裝費、送 Huawei BE3 Wi-Fi 7 及 Now TV 組合。',
+    highlightEn: 'Same price for Public/HOS & Private; free install, Huawei BE3 Wi-Fi 7 & Now TV.',
   },
   {
     provider: 'HGC 環電',
     page: 'hgc.html',
     tag: '極速 2500M Mesh',
+    tagEn: 'Ultra 2500M Mesh',
     title: '2500M 光纖 + Wi-Fi 7 Mesh（36個月）',
+    titleEn: '2500M Fibre + Wi-Fi 7 Mesh (36-Mo)',
     price: 139,
     highlight: '公居屋／私樓適用，豁免安裝費，送最新 TP-Link Deco BE25。',
+    highlightEn: 'Available for Public/HOS & Private; install waived + free TP-Link Deco BE25.',
   },
   {
     provider: '香港寬頻 HKBN',
     page: 'hkbn.html',
     tag: '短約 2500M',
+    tagEn: '24-Mo 2500M',
     title: '2500M 光纖（指定屋苑・24個月）',
+    titleEn: '2500M Fibre (Selected Estates · 24-Mo)',
     avgPrice: 129,
     origLabel: '原價 HK$148／月（豁免 3 個月月費）',
+    origLabelEn: 'Orig. HK$148/mo (3 months waived)',
     highlight: '豁免安裝費，送 TP-Link BE230 Wi-Fi 7 路由器及家居電話。',
+    highlightEn: 'Install fee waived; free TP-Link BE230 Wi-Fi 7 router & home telephone.',
   },
   {
     provider: 'HGC 環電',
     page: 'new-estates.html',
     tag: '新建屋苑限定',
+    tagEn: 'New Intake Exclusive',
     title: '新建屋苑專屬 2000M 光纖（36個月）',
+    titleEn: 'New Intake Exclusive 2000M Fibre (36-Mo)',
     price: 75,
     highlight: '新入伙限定！送 Wi-Fi 7 路由器、豁免安裝費及合約期內搬遷費一次。',
+    highlightEn: 'New intake special! Free Wi-Fi 7 router, install waived & 1 free relocation.',
   },
 ];
 
 const renderFeaturedCard = (f) => {
+  const en = isEn();
   const brand = getBrand(f.provider);
+  const provDisp = en ? txProvider(f.provider) : f.provider;
+  const titleDisp = en ? f.titleEn : f.title;
+  const tagDisp = en ? f.tagEn : f.tag;
+  const hiDisp = en ? f.highlightEn : f.highlight;
   const priceHtml = f.avgPrice
-    ? `<div class="feat-price-row"><div class="feat-price avg"><em class="avg-tag">平均</em>HK$${f.avgPrice}<span>／月</span></div></div><div class="feat-orig">${escHtml(f.origLabel)}</div>`
-    : `<div class="feat-price-row"><div class="feat-price">HK$${f.price}<span>／月</span></div></div><div class="feat-orig">參考月費・按地址核實</div>`;
-  const waMsg = `你好，我想查詢首頁精選計劃：\n公司：${f.provider}\n計劃：${f.title}`;
+    ? `<div class="feat-price-row"><div class="feat-price avg"><em class="avg-tag">${en ? 'Avg' : '平均'}</em>HK$${f.avgPrice}<span>${en ? '/mo' : '／月'}</span></div></div><div class="feat-orig">${escHtml(en ? f.origLabelEn : f.origLabel)}</div>`
+    : `<div class="feat-price-row"><div class="feat-price">HK$${f.price}<span>${en ? '/mo' : '／月'}</span></div></div><div class="feat-orig">${en ? 'Reference fee · Subject to address check' : '參考月費・按地址核實'}</div>`;
+  const waMsg = en
+    ? `Hi, I would like to enquire about this featured plan:\nProvider: ${provDisp}\nPlan: ${titleDisp}`
+    : `你好，我想查詢首頁精選計劃：\n公司：${f.provider}\n計劃：${f.title}`;
   return `<article class="feat-card">
     <div class="feat-top" style="background:${brand.color}">
-      <div class="feat-top-co">${brand.logo}<span>${escHtml(f.provider)}</span></div>
-      <span class="pc-tag">${escHtml(f.tag)}</span>
+      <div class="feat-top-co">${brand.logo}<span>${escHtml(provDisp)}</span></div>
+      <span class="pc-tag">${escHtml(tagDisp)}</span>
     </div>
     <div class="feat-body">
-      <div class="feat-title">${escHtml(f.title)}</div>
+      <div class="feat-title">${escHtml(titleDisp)}</div>
       <div>${priceHtml}</div>
-      <div class="feat-highlight">${escHtml(f.highlight)}</div>
+      <div class="feat-highlight">${escHtml(hiDisp)}</div>
       <div class="feat-actions">
-        <a class="feat-btn-sub" href="${f.page}">睇詳細計劃 →</a>
-        <a class="feat-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${WA_SVG} 查詢報價</a>
+        <a class="feat-btn-sub" href="${withLangUrl(f.page)}">${en ? 'View Details →' : '睇詳細計劃 →'}</a>
+        <a class="feat-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${WA_SVG} ${en ? 'Get Quote' : '查詢報價'}</a>
       </div>
     </div>
   </article>`;
 };
 
-const homeFaqs = [
-  { q: '香港家居寬頻最平幾多錢一個月？', a: '現時 HGC 環電公居屋 1000M 光纖月費低至 HK$75（36 個月免安裝費）；香港寬頻 HKBN 指定屋苑 1000M 送月費後平均 $89.8；網上行 1000M 連 Wi-Fi 7 路由器 $108 起。' },
+const homeFaqsZh = [
+  { q: '香港家居寬頻最平幾多錢一個月？', a: '現時有線寬頻 i-CABLE 公居屋 1000M 低至 HK$68／月；HGC 環電公居屋 1000M 光纖低至 HK$75／月（36 個月免安裝費）；香港寬頻 HKBN 指定屋苑 1000M 送月費後平均 $89.8；網上行 1000M 連 Wi-Fi 7 路由器 $108 起。' },
   { q: '公屋、居屋同私樓寬頻報價係咪唔同？', a: '視乎供應商及計劃。例如 HGC、網上行均設有公居屋及私樓優惠，而 HKBN 則適用於指定屋苑並全線豁免安裝費。最終以按地址核實為準。' },
   { q: '1000M、2000M 同 2500M 應該點揀？', a: '一般 1–3 人家庭睇片同視像會議，1000M 已經好夠用；如果屋企有 4 部以上裝置同時串流、打機或想配最新 Wi-Fi 7 Mesh 路由器，就值得考慮 2000M 或 2500M。' },
   { q: '住村屋或者唐樓冇光纖點算？', a: '可以揀「村屋/5G寬頻」，3HK 5G 家居寬頻低至 $88／月免拉線插電即用，仲有 7 日試用保障；如村屋已有光纖，亦可比較網上行、HKBN 及 HGC 村屋光纖計劃。' }
 ];
 
+const homeFaqsEn = [
+  { q: 'What is the cheapest home fibre broadband plan in Hong Kong?', a: 'Public/HOS 1000M fibre starts from HK$68/mo (i-CABLE) and HK$75/mo (HGC, 36-mo with $680 install fee waived). HKBN selected estates 1000M averages $89.8/mo with a free Wi-Fi 7 router, while Netvigator 1000M + Huawei Wi-Fi 7 starts at $108/mo.' },
+  { q: 'Are broadband prices different for Public Housing, HOS, and Private Estates?', a: 'Yes, depending on the provider and estate coverage. HGC and Netvigator offer separate Public/HOS and Private tiers, while HKBN offers selected-estate promotions with waived installation fees. Final rates are confirmed by exact building address.' },
+  { q: 'Should I choose 1000M, 2000M, or 2500M?', a: '1000M is plenty for 1–3 person households streaming 4K video and working from home. If 4+ users game, stream, or transfer large files simultaneously—or if you want a Wi-Fi 7 Mesh system—consider 2000M or 2500M.' },
+  { q: 'What if I live in a village house or walk-up building without fibre?', a: 'Choose "Village / 5G" broadband: 3HK 5G Home Broadband starts at $88/mo with zero cabling (plug & play) plus a 7-day trial guarantee. If fibre is available in your village, compare Netvigator, HKBN, and HGC village fibre plans.' }
+];
+
+const seoCategoriesEn = [
+  { badge: 'Home Fibre', title: 'Public / HOS / Private Broadband Comparison', desc: 'Compare 1000M, 2000M & 2500M fibre-to-the-home rates across HGC, HKBN, Netvigator & i-CABLE with transparent average monthly fees and waived installation.', cta: 'View All Home Plans →' },
+  { badge: 'Village / No Cabling', title: 'Village House & 5G Home Broadband', desc: 'No fibre in your village house or walk-up flat? 3HK 5G Home Broadband starts at $88/mo plug-and-play, alongside Netvigator, HKBN & HGC village fibre plans.', cta: 'View Village / 5G Plans →' },
+  { badge: 'Enterprise Lines', title: 'Business Broadband & Office Fibre', desc: 'Dedicated fibre for offices, retail POS, industrial buildings & studios. Compare HGC ($118+), HKBN Enterprise ($138+) & HKT Business ($238+) with Fixed IP & SLA.', cta: 'View Business Plans →' },
+  { badge: 'New Intake Deals', title: 'New Intake Estate Broadband Offers', desc: 'Moving into new HOS, Public Housing, Light Public Housing or private developments? Lock in early-bird 2×1000M / 2000M deals from $75/mo with free Wi-Fi 7 routers.', cta: 'View New Intake Offers →' },
+  { badge: 'Practical Guides', title: 'Broadband Switching & Router Guides', desc: 'Learn how to negotiate renewals, submit 30-day termination notices, choose Wi-Fi 7 routers, and avoid hidden contract clauses.', cta: 'Read Broadband Guides →' },
+  { badge: '5G Mobile Data', title: '5G Mobile SIM & MNP Porting Plans', desc: 'Compare 5G local data and Greater Bay Area roaming mobile plans across major Hong Kong carriers with admin fee waivers.', cta: 'View Mobile Plans →' },
+];
+
+const providerOverviewEn = {
+  hgc: { desc: 'Independent FTTH network offering Public/HOS, Private, 2500M Wi-Fi 7 Mesh, New Intake & 12-month flexible short contracts.', install: '$680 waived on selected plans', highlight: '17 Plans Listed' },
+  hkbn: { desc: 'Selected estates get 2–3 months free (avg from $89.8/mo), free Wi-Fi 7 router or $1,000 Wellcome voucher, plus waived installation.', install: 'Install Fee Waived', highlight: 'Free Months + Wi-Fi 7' },
+  netvigator: { desc: 'HKT dedicated FTTH from $108/mo (1000M) with Huawei Wi-Fi 7 router, plus Disney+ & Now TV entertainment bundles.', install: 'Install Fee Waived', highlight: 'Free Wi-Fi 7 / Disney+' },
+  icable: { desc: 'Unbeatable Public/HOS entry fibre: 1000M from $68/mo (48-mo) or $88/mo (36-mo), and 2000M at $118/mo with free installation.', install: 'Install Fee Waived', highlight: 'Public/HOS From $68' },
+};
+
 const providerPageMap = { hgc: 'hgc.html', hkbn: 'hkbn.html', netvigator: 'netvigator.html', icable: 'icable.html' };
 
-const body = () => `
+const body = () => {
+  const en = isEn();
+  const homeFaqs = en ? homeFaqsEn : homeFaqsZh;
+  return `
   <div class="hero">
     <div class="container">
-      <div class="hero-steps-kicker" aria-label="三步申請流程">
-        <span class="hk-label">三步輕鬆上台</span>
-        <span class="hk-step"><b>1</b> 選類型</span>
+      <div class="hero-steps-kicker" aria-label="${en ? '3-Step Application Flow' : '三步申請流程'}">
+        <span class="hk-label">${en ? '3 Easy Steps' : '三步輕鬆上台'}</span>
+        <span class="hk-step"><b>1</b> ${en ? 'Choose Type' : '選類型'}</span>
         <span class="hk-arr">→</span>
-        <span class="hk-step"><b>2</b> 睇計劃</span>
+        <span class="hk-step"><b>2</b> ${en ? 'Compare Plans' : '睇計劃'}</span>
         <span class="hk-arr">→</span>
-        <span class="hk-step"><b>3</b> 聯絡本網站已認證銷售代表安排安裝</span>
+        <span class="hk-step"><b>3</b> ${en ? 'Contact Our Verified Sales Rep to Install' : '聯絡本網站已認證銷售代表安排安裝'}</span>
       </div>
-      <h1>全港屋苑家居寬頻格價<br>新裝／轉台<em>一頁比較優惠</em></h1>
-      <p class="lead">一頁比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻 i-CABLE 及各大 5G 網絡商最新計劃，由本網站已認證直屬銷售代表一對一免費核實覆蓋及安排安裝。</p>
+      <h1>${en ? 'Hong Kong Home Broadband Comparison<br>New Install / Switch <em>Quotes in One Place</em>' : '全港屋苑家居寬頻格價<br>新裝／轉台<em>一頁比較優惠</em>'}</h1>
+      <p class="lead">${en
+        ? 'Compare 2026 plans across HGC, HKBN, Netvigator, i-CABLE & 5G providers on one page. Free 1-on-1 coverage checks & installation arranged by our officially verified direct staff.'
+        : '一頁比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻 i-CABLE 及各大 5G 網絡商最新計劃，由本網站已認證直屬銷售代表一對一免費核實覆蓋及安排安裝。'}</p>
       ${verifiedStaffBadge('hero')}
       ${searchBox()}
       <div class="stats">
-        <div class="stat"><b>4 大服務類別</b><span>家居／5G／商業／手機</span></div>
-        <div class="stat"><b>HK$75 起</b><span>1000M 光纖月費</span></div>
-        <div class="stat"><b>${allHomePlans.length} 個家居計劃</b><span>跨台篩選或按公司睇</span></div>
-        <div class="stat"><b>免費查詢</b><span>直接 WhatsApp 核實</span></div>
+        <div class="stat"><b>${en ? '4 Service Types' : '4 大服務類別'}</b><span>${en ? 'Home / 5G / Business / Mobile' : '家居／5G／商業／手機'}</span></div>
+        <div class="stat"><b>${en ? 'From HK$68/mo' : 'HK$68 起'}</b><span>${en ? '1000M Fibre Broadband' : '1000M 光纖月費'}</span></div>
+        <div class="stat"><b>${en ? `${allHomePlans.length} Home Plans` : `${allHomePlans.length} 個家居計劃`}</b><span>${en ? 'Filter by Estate or ISP' : '跨台篩選或按公司睇'}</span></div>
+        <div class="stat"><b>${en ? 'Free Check' : '免費查詢'}</b><span>${en ? 'Instant WhatsApp Verification' : '直接 WhatsApp 核實'}</span></div>
       </div>
     </div>
   </div>
 
   ${logoMarquee()}
 
-  ${section({ id: 'featured', alt: true, eyebrow: '本月精選王牌', title: '最受歡迎家居寬頻優惠', desc: '為你精選各大電訊商最抵入門及極速方案。想睇齊全部計劃或按屋苑類型篩選，可按下方按鈕進入完整比較頁或各公司專頁。',
+  ${section({ id: 'featured', alt: true,
+    eyebrow: en ? 'Monthly Featured Picks' : '本月精選王牌',
+    title: en ? 'Most Popular Home Broadband Offers' : '最受歡迎家居寬頻優惠',
+    desc: en
+      ? 'Handpicked entry and ultra-fast plans across major Hong Kong carriers. Click below to filter all plans by property type or visit individual provider pages.'
+      : '為你精選各大電訊商最抵入門及極速方案。想睇齊全部計劃或按屋苑類型篩選，可按下方按鈕進入完整比較頁或各公司專頁。',
     children: `
       ${promoTrustBanner()}
       <div class="feat-grid">${featuredPicks.map(renderFeaturedCard).join('')}</div>
       <div class="route-bar">
         <div class="route-bar-main">
-          <a class="btn-all-plans" href="plans.html">查看全部 ${allHomePlans.length} 個家居寬頻計劃（跨台篩選比較）→</a>
+          <a class="btn-all-plans" href="${withLangUrl('plans.html')}">${en ? `View All ${allHomePlans.length} Home Broadband Plans (Filter & Compare) →` : `查看全部 ${allHomePlans.length} 個家居寬頻計劃（跨台篩選比較）→`}</a>
         </div>
         <div class="route-bar-links">
-          <small>直接進入公司專頁：</small>
-          <a class="co-pill" href="hgc.html">${getBrand('HGC').logo}<span>HGC 環電專頁</span></a>
-          <a class="co-pill" href="hkbn.html">${getBrand('HKBN').logo}<span>香港寬頻 HKBN 專頁</span></a>
-          <a class="co-pill" href="netvigator.html">${getBrand('Netvigator').logo}<span>網上行 Netvigator 專頁</span></a>
-          <a class="co-pill" href="icable.html">${getBrand('i-CABLE').logo}<span>有線寬頻 i-CABLE</span></a>
-          <a class="co-pill" href="5g-village.html">${getBrand('3HK').logo}<span>村屋／5G 寬頻</span></a>
+          <small>${en ? 'Provider Pages:' : '直接進入公司專頁：'}</small>
+          <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand('HGC').logo}<span>${en ? 'HGC Broadband' : 'HGC 環電專頁'}</span></a>
+          <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand('HKBN').logo}<span>${en ? 'HKBN' : '香港寬頻 HKBN 專頁'}</span></a>
+          <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand('Netvigator').logo}<span>${en ? 'Netvigator' : '網上行 Netvigator 專頁'}</span></a>
+          <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand('i-CABLE').logo}<span>${en ? 'i-CABLE' : '有線寬頻 i-CABLE'}</span></a>
+          <a class="co-pill" href="${withLangUrl('5g-village.html')}">${getBrand('3HK').logo}<span>${en ? 'Village / 5G' : '村屋／5G 寬頻'}</span></a>
         </div>
       </div>
     ` })}
 
   ${section({ id: 'callback', children: quickCallbackForm('家居寬頻（跨台比較）') })}
 
-  ${section({ id: 'categories', eyebrow: '按需要搵計劃', title: '全港寬頻及流動通訊服務一覽', desc: '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
-    children: `<div class="grid g3">${seoCategories.map((c) => `
+  ${section({ id: 'categories',
+    eyebrow: en ? 'Browse by Category' : '按需要搵計劃',
+    title: en ? 'Hong Kong Broadband & Mobile Services' : '全港寬頻及流動通訊服務一覽',
+    desc: en
+      ? 'Whether you live in Public Housing, HOS, Private Estates, Village Houses, New Intakes or run an office, jump straight to tailored plans and guides.'
+      : '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
+    children: `<div class="grid g3">${seoCategories.map((c, idx) => {
+      const ce = en ? seoCategoriesEn[idx] : c;
+      return `
       <article class="seo-card">
         <div class="seo-img-wrap ${c.splitImg ? 'is-split' : ''}">
           ${c.splitImg ? `
@@ -171,40 +238,56 @@ const body = () => `
               <div class="seo-split-half"><img src="${c.splitImg[1].src}" alt="${c.splitImg[1].alt}" loading="lazy"><span>${c.splitImg[1].label}</span></div>
             </div>
           ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace(/\.jpg$/,'.jpeg');}else{this.style.display='none';}">`}
-          <span class="seo-badge">${c.badge}</span>
+          <span class="seo-badge">${ce.badge}</span>
         </div>
         <div class="seo-body">
-          <h3>${c.title}</h3>
-          <p>${c.desc}</p>
-          <a class="seo-link" href="${c.href}">${c.cta}</a>
+          <h3>${ce.title}</h3>
+          <p>${ce.desc}</p>
+          <a class="seo-link" href="${withLangUrl(c.href)}">${ce.cta}</a>
         </div>
-      </article>`).join('')}</div>` })}
+      </article>`;
+    }).join('')}</div>` })}
 
-  ${section({ alt: true, eyebrow: '電訊公司專頁', title: '香港主要固網寬頻供應商', desc: '點擊進入個別電訊公司專頁，睇清該公司全部詳細計劃、條款及常見問題。',
-    children: `<div class="grid g4 providers-grid">${providers.map((p) => `
+  ${section({ alt: true,
+    eyebrow: en ? 'Provider Pages' : '電訊公司專頁',
+    title: en ? 'Major Fixed-Line Broadband Providers in Hong Kong' : '香港主要固網寬頻供應商',
+    desc: en ? 'Click into each provider page to inspect all plans, contract terms and FAQs.' : '點擊進入個別電訊公司專頁，睇清該公司全部詳細計劃、條款及常見問題。',
+    children: `<div class="grid g4 providers-grid">${providers.map((p) => {
+      const pe = en ? providerOverviewEn[p.id] : null;
+      return `
       <div class="card tone-${p.tone}">
-        ${p.highlight ? `<span class="tag">${p.highlight}</span>` : ''}
-        <div class="card-co-row">${getBrand(p.name).logo}<h3>${p.name}</h3></div>
-        <p>${p.desc}</p>
-        ${p.from ? `<div class="price">$${p.from}<small>／月起（${p.speed}）</small></div>` : `<div class="price tbd">最新報價更新中</div>`}
+        ${p.highlight ? `<span class="tag">${en ? pe.highlight : p.highlight}</span>` : ''}
+        <div class="card-co-row">${getBrand(p.name).logo}<h3>${en ? txProvider(p.name) : p.name}</h3></div>
+        <p>${en ? pe.desc : p.desc}</p>
+        ${p.from ? `<div class="price">$${p.from}<small>${en ? `/mo+ (${txVal(p.speed)})` : `／月起（${p.speed}）`}</small></div>` : `<div class="price tbd">${en ? 'Updating Quotes' : '最新報價更新中'}</div>`}
         <div class="meta">
-          <div><span>合約期</span><b>${p.contract}</b></div>
-          <div><span>安裝費</span><b>${p.install}</b></div>
+          <div><span>${en ? 'Contract' : '合約期'}</span><b>${en ? txVal(p.contract) : p.contract}</b></div>
+          <div><span>${en ? 'Install Fee' : '安裝費'}</span><b>${en ? pe.install : p.install}</b></div>
         </div>
-        <a class="more" href="${providerPageMap[p.id] || 'plans.html'}">進入 ${p.short} 專頁 →</a>
-      </div>`).join('')}</div>` })}
+        <a class="more" href="${withLangUrl(providerPageMap[p.id] || 'plans.html')}">${en ? `Explore ${p.short} Plans →` : `進入 ${p.short} 專頁 →`}</a>
+      </div>`;
+    }).join('')}</div>` })}
 
-  ${section({ eyebrow: '常見問題', title: '關於家居寬頻報價，你可能想知', children: faq(homeFaqs) })}
+  ${section({
+    eyebrow: en ? 'FAQ' : '常見問題',
+    title: en ? 'Frequently Asked Questions About HK Broadband Quotes' : '關於家居寬頻報價，你可能想知',
+    children: faq(homeFaqs)
+  })}
 `;
+};
 
 renderPage({
   current: 'index.html',
   title: '香港寬頻報價比較 2026｜公屋居屋私樓、村屋5G、商業寬頻及手機PLAN | BroadbandPriceRite',
-  desc: '一次過比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、3HK 5G 及商業寬頻最新報價。',
+  titleEn: 'Hong Kong Broadband Comparison 2026 | Home Fibre, Village 5G & Business Plans | BroadbandPriceRite',
+  desc: '一次過比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻 i-CABLE、3HK 5G 及商業寬頻最新報價。',
+  descEn: 'Compare 2026 Hong Kong home fibre, village 5G, business broadband and mobile plans across HGC, HKBN, Netvigator, i-CABLE & 3HK.',
   canonical: 'https://broadbandpricerite.com/',
   body,
   seoIntro: {"title": "關於香港至抵寬頻報價網（2026 家居寬頻比較與光纖入屋指南）", "text": "香港至抵寬頻報價網（BroadbandPriceRite）專為香港住戶及企業整合 2026 年最新寬頻報價與寬頻優惠。無論你正尋找 1000M、2000M 或 2500M 香港光纖入屋上網計劃，抑或比較公屋、居屋、私人屋苑及村屋嘅轉台與新裝月費，本平台均將月費、合約期、安裝費豁免及 Wi-Fi 7 路由器禮遇清晰並排，助你避開隱藏條款，一頁完成家居寬頻比較。", "keywords": ["寬頻報價", "寬頻優惠", "家居寬頻比較2026", "上網計劃", "香港光纖入屋", "寬頻格價", "免安裝費寬頻"]},
-  cta: {}
+  seoIntroEn: {"title": "About BroadbandPriceRite (2026 Hong Kong Fibre Broadband Comparison Guide)", "text": "BroadbandPriceRite aggregates the latest 2026 home and business broadband offers across Hong Kong. Compare 1000M, 2000M, and 2500M fibre-to-the-home plans for Public Housing, HOS, Private Estates, and Village Houses side-by-side — complete with effective average monthly fees, waived installation charges, and Wi-Fi 7 router perks.", "keywords": ["HK Broadband Comparison", "Hong Kong Fibre Internet", "HKBN vs Netvigator", "HGC Broadband", "5G Home Wi-Fi HK"]},
+  cta: {},
+  ctaEn: {}
 });
 </script>
 </body>

@@ -17,14 +17,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://broadbandpricerite.com/"}, {"@type": "ListItem", "position": 2, "name": "寬頻攻略百科", "item": "https://broadbandpricerite.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "公居屋、新樓與村屋 5G", "item": "https://broadbandpricerite.com/guides.html?cat=公居屋、新樓與村屋 5G"}, {"@type": "ListItem", "position": 4, "name": "村屋光纖寬頻覆蓋全攻略 2026｜光纖分線箱距離、地底暗喉／飛線／滿 Port 工程做法詳解", "item": "https://broadbandpricerite.com/article-village-fiber-guide.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "村屋光纖寬頻覆蓋全攻略 2026｜光纖分線箱距離、地底暗喉／飛線／滿 Port 工程做法詳解", "description": "新界村屋裝光纖寬頻必讀：詳解「有網絡≠有覆蓋」真相、光纖分線箱（DP Box）50米／100米距離收費界線、地底暗喉淤塞、私家路飛線路權、滿 Port 排隊及 2026 HKBN 村屋計劃與 5G 替代方案。", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "articleSection": "公居屋、新樓與村屋 5G", "author": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "publisher": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "mainEntityOfPage": "https://broadbandpricerite.com/article-village-fiber-guide.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "點樣先知我間村屋有冇光纖覆蓋，定係要揀 5G 家居寬頻？", "acceptedAnswer": {"@type": "Answer", "text": "由於同一條村唔同屋號距離光纖箱位置不同，最準確做法係經 WhatsApp 提供村名、屋號及門牌，我哋免費幫你同時核實 HKBN、網上行及 HGC 光纖覆蓋，無光纖覆蓋則即刻比較各台 5G 方案。"}}, {"@type": "Question", "name": "村屋有三層高，裝光纖或者 5G Router 點樣令每層都收到 Wi-Fi？", "acceptedAnswer": {"@type": "Answer", "text": "石屎樓板會大幅削弱 Wi-Fi 訊號，建議將主 Router 放喺接收最好嘅樓層（5G Router 宜放窗台），再沿樓梯或外牆拉一條 Cat 6 LAN 線連接二樓／三樓嘅 Mesh 子機，即可全屋三層無縫上網。"}}]}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const body = () => `
   <div class="hero sub-hero hero-bg-guides">
@@ -42,7 +43,8 @@ const body = () => `
 
   ${section({ alt: true, children: `
     <article class="article-reader">
-      <a class="btn-back" href="guides.html">← 返回全部 28 篇寬頻攻略百科</a>
+      <a class="btn-back" href="${withLangUrl('guides.html')}">${isEn() ? '← Back to All 28 Broadband Guides' : '← 返回全部 28 篇寬頻攻略百科'}</a>
+      ${isEn() && typeof txGuideArt === 'function' ? `<div class="ai-summary-box" style="background:#EFF6FF;border-color:#93C5FD"><div class="ai-summary-head">🌐 English Overview — ${escHtml(txGuideArt({slug:'article-village-fiber-guide',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).title)}</div><p>${escHtml(txGuideArt({slug:'article-village-fiber-guide',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).summary)}</p></div>` : ''}
       <div class="ai-summary-box" role="region" aria-label="重點摘要">
         <div class="ai-summary-head">📌 重點摘要（懶人包）</div>
         <p>${escHtml("即使同一條村已有電訊商光纖主幹（「有網絡」），亦唔代表每間村屋都能直接安裝（「有覆蓋」）。關鍵取決於村屋與戶外光纖分線箱（DP Box）嘅距離（50米內通常免額外費、50–100米視乎環境、超過100米或須數百至數千元工程報價），以及地底暗喉是否淤塞、經過他人土地或私家路路權、光纖箱有冇「滿 Port」四大工程條件。")}</p>
@@ -94,7 +96,7 @@ const body = () => `
           <div class="reader-related-guides"><a class="related-guide-btn" href="article-5g-4-providers-2026.html"><span class="badge">2026 5G全比較</span><span>2026 香港 5G 家居寬頻（5G Wi-Fi）四大供應商終極比較｜3HK vs CSL vs SmarTone vs CMHK 最新月費表</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-5g-vs-fiber-gaming-2026.html"><span class="badge">5G打機與實測</span><span>5G 家居寬頻好唔好？2026 5G Wi-Fi 打機延遲（Ping/Jitter）、優缺點與光纖入屋對比全解析</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-mesh-wall-fix.html"><span class="badge">穿牆改善</span><span>屋企 Wi-Fi 成日斷線／尾房收唔到？香港主力牆穿牆解決方案及 Mesh 擺位教學</span><b>閱讀 →</b></a></div>
         </div>
       <div class="reader-footer">
-        <a class="btn-back" style="margin:0" href="guides.html">← 瀏覽更多寬頻攻略</a>
+        <a class="btn-back" style="margin:0" href="${withLangUrl('guides.html')}">${isEn() ? '← Browse More Guides' : '← 瀏覽更多寬頻攻略'}</a>
         ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', "你好，我睇完攻略《村屋光纖寬頻覆蓋全攻略 2026｜光纖分線箱距離、地底暗喉／飛線／滿 Port 工程做法詳解》，想查詢寬頻報價。")}
       </div>
     </article>

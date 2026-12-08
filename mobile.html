@@ -12,18 +12,44 @@
 <meta property="og:url" content="https://broadbandpricerite.com/mobile.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "香港 5G 手機 PLAN 比較 2026", "url": "https://broadbandpricerite.com/mobile.html"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 window.__DATA__ = {
   mob: { rows: mobilePlans, opts: { spec4Label: '漫遊數據' } }
 };
+
+const bodyEn = () => `
+  <div class="hero sub-hero hero-bg-mobile">
+    <div class="container">
+      <div class="hero-kicker">5G Plans · MNP Number Porting · Admin Fee Waived</div>
+      <h1>Hong Kong 5G Mobile Plans <em>Monthly Comparison</em></h1>
+      <p class="lead">Compare 5G local and Greater Bay Area roaming mobile plans across major Hong Kong carriers for new numbers and MNP porting.</p>
+      ${verifiedStaffBadge('hero')}
+    </div>
+  </div>
+
+  ${section({ alt: true, eyebrow: 'Mobile Rate Table', title: 'Latest 5G Mobile Plans', desc: 'Offers subject to new number or MNP porting verification.',
+    children: addrBanner('5G Mobile Plans') + planCards('mob', {
+      rows: mobilePlans,
+      emptyLabel: '5G Mobile Plans',
+      spec4Label: 'Roaming Data',
+      filters: []
+    }) })}
+
+  ${section({ eyebrow: 'FAQ', title: 'Mobile Plan & MNP Porting FAQs', children: faq([
+    { q: 'How long does MNP number porting take? Will I lose signal?', a: 'MNP porting typically takes 3–5 working days. Cutover happens automatically overnight on the effective date — simply insert your new SIM card with zero number downtime.' },
+    { q: 'What is the $18 monthly admin fee and can it be waived?', a: 'Some carriers charge an $18/mo MTR/tunnel/license admin fee, which is often waived across the contract term via online or partner channels.' },
+    { q: 'What does post-FUP speed mean?', a: 'Once your full-speed 5G data allowance is used, unlimited data continues at the specified speed tier without extra data charges.' }
+  ]) })}
+`;
 
 const body = () => `
   <div class="hero sub-hero hero-bg-mobile">
@@ -51,6 +77,10 @@ renderPage({
   desc: '一次過比較香港各大流動網絡商 5G 手機上台及攜號轉台月費計劃，WhatsApp 免費查詢最新優惠。',
   canonical: 'https://broadbandpricerite.com/mobile.html',
   body,
+  bodyEn,
+  titleEn: 'Hong Kong 5G Mobile Plans Comparison 2026 | MNP Porting & GBA Data | BroadbandPriceRite',
+  descEn: 'Compare 2026 Hong Kong 5G mobile SIM and MNP porting plans with admin fee waivers and Greater Bay Area roaming.',
+  ctaEn: { title: 'Mobile Contract Expiring Soon? Compare MNP Porting Deals', desc: 'Message your current carrier and monthly data usage on WhatsApp.' },
   seoIntro: {"title": "香港 5G 手機 PLAN 及攜號轉台優惠簡介", "text": "本頁整理香港主要流動網絡商嘅 5G 手機上台及攜號轉台（MNP）月費資訊，涵蓋高性價比本地數據、大數據無限任用及中港澳大灣區漫遊計劃。無論你係新號碼上台定合約到期轉台，都可以經 WhatsApp 免費核實免 $18 行政費及最新回贈優惠。", "keywords": ["手機PLAN", "5G月費比較2026", "攜號轉台", "免行政費", "大灣區數據"]},
   cta: { title: '手機合約就快到期想攜號轉台？', desc: 'WhatsApp 講低你而家用緊邊間台同每月大概用幾多 GB，免費報最抵轉台價。' }
 });

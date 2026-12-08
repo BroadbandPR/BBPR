@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://broadbandpricerite.com/business.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "香港商業寬頻比較 2026", "url": "https://broadbandpricerite.com/business.html"}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const bEntries = Object.entries(businessCompanies);
 const allBizPlans = bEntries.flatMap(([, info]) => info.plans);
@@ -169,6 +170,47 @@ const bizGuideHtml = () => `
   </div>
 `;
 
+const bodyEn = () => `
+  <div class="hero sub-hero hero-bg-business">
+    <div class="container">
+      <div class="hero-kicker">Offices · Retail POS · Industrial Buildings · Studios</div>
+      <h1>Hong Kong Business Broadband <em>Enterprise Comparison</em></h1>
+      <p class="lead">Compare HGC ($118+), HKBN Enterprise ($138+) and HKT Business Fibre ($238+) — side-by-side monthly rates, Fixed IP, Wi-Fi 7 AI Firewall & installation details.</p>
+      ${verifiedStaffBadge('hero')}
+    </div>
+  </div>
+
+  ${section({ id: 'plans', alt: true, eyebrow: 'Filter by Provider / All Plans', title: '2026 Business Fibre Broadband Quotes', desc: 'View all business plans or filter by carrier.',
+    children: addrBanner('Business Broadband') + `
+      <div class="comp-tabs" role="tablist">
+        <button type="button" class="comp-tab active" data-comp="all" onclick="switchCompanyTab('all')"><span>All Business Plans</span><span class="comp-count">${allBizPlans.length}</span></button>
+        ${bEntries.map(([id, info]) => `<button type="button" class="comp-tab" data-comp="${id}" onclick="switchCompanyTab('${id}')">${getBrand(info.name).logo}<span>${txProvider(info.name)}</span><span class="comp-count">${info.plans.length}</span></button>`).join('')}
+      </div>
+      <div class="comp-panel active" data-comp="all">
+        ${planCards('b_all', {
+          rows: allBizPlans,
+          spec4Label: 'IP / Router / Perks',
+          filters: [
+            { k: 'provider', label: 'Provider', options: [...new Set(allBizPlans.map((p) => p.provider))] },
+            { k: 'speed', label: 'Speed', options: [...new Set(allBizPlans.map((p) => p.speed))] }
+          ],
+          note: 'Updated Dec 2026. Rates vary across commercial towers, shopping malls, industrial buildings and street shops; final quotes subject to business address check.'
+        })}
+      </div>
+      ${bEntries.map(([id, info]) => `<div class="comp-panel" data-comp="${id}">${planCards(`b_${id}`, { rows: info.plans, emptyLabel: info.name, spec4Label: 'IP / Router / Perks', filters: [{ k: 'speed', label: 'Speed', options: [...new Set(info.plans.map((p) => p.speed))] }], note: txFreeText(info.note) })}</div>`).join('')}
+    ` })}
+
+  ${section({ eyebrow: 'Enterprise Tips', title: '4 Things to Check Before Ordering Business Broadband',
+    children: `<div class="grid g2">
+      <div class="card"><div class="stepno">01</div><h3>How Much Bandwidth Does Your Office Need?</h3><p>Allow 30–50Mbps per employee: 100M–500M suits 1–5 staff or retail POS; 1000M suits 6–15 staff; 2500M–5000M suits 15+ staff, design studios & video teams.</p></div>
+      <div class="card"><div class="stepno">02</div><h3>Do You Need a Fixed (Static) IP?</h3><p>Required for hosting servers, VPN remote access, CCTV monitoring or IP whitelisting. HGC adds 1 Fixed IP for +$40/mo; HKT adds Fixed IP for +$50/mo.</p></div>
+      <div class="card"><div class="stepno">03</div><h3>Are Retail Shops & Industrial Units Priced Differently?</h3><p>Yes — commercial towers, shopping centres, industrial buildings and street shops have different TBE room and cabling costs. Share your business address for a free check.</p></div>
+      <div class="card"><div class="stepno">04</div><h3>Allow 5–10 Working Days for Installation</h3><p>Commercial and industrial buildings require management Work Permits and TBE room access. Order at least 2 weeks before move-in or contract expiry.</p></div>
+    </div>` })}
+
+  ${section({ alt: true, children: quickCallbackForm('商業寬頻') })}
+`;
+
 const body = () => `
   <div class="hero sub-hero hero-bg-business">
     <div class="container">
@@ -207,6 +249,10 @@ renderPage({
   desc: '比較 HGC（$118起）、HKBN 企業（$138起）及 HKT 商業光纖（$238起）報價：固定 IP、Wi-Fi 7 AI Firewall Router 及 SLA 保障。',
   canonical: 'https://broadbandpricerite.com/business.html',
   body,
+  bodyEn,
+  titleEn: 'Hong Kong Business Broadband Comparison 2026 | HGC, HKBN & HKT Commercial Fibre | BroadbandPriceRite',
+  descEn: 'Compare 2026 HGC ($118+), HKBN Enterprise ($138+) & HKT Business Fibre ($238+) with Fixed IP & Wi-Fi 7 AI Firewall options.',
+  ctaEn: { title: 'Need a Formal Written Business Broadband Quote?', desc: 'Message your commercial address & team size on WhatsApp for multi-carrier quotes.' },
   seoIntro: {"title": "香港商業寬頻及企業光纖專線簡介", "text": "本頁專為香港中小企、寫字樓、商舖、餐廳 POS、工廈及網店整理 2026 年最新商業寬頻報價。一次過比較 HGC 環電（$118起）、香港寬頻 HKBN 企業方案（500M $138、1000M $168、2500M $228 包 Wi-Fi 7 Router、5000M $439 免安裝費兼送 $500 麥當勞現金券）及 HKT 網上行商業光纖（1000M $238 起、2500M $268 起可加配 Fixed IP 及 Wi-Fi 7 AI Firewall Router）。", "keywords": ["商業寬頻", "公司上網", "寫字樓寬頻", "工廈寬頻", "固定IP", "Wi-Fi 7 AI Firewall"]},
   cta: { title: '需要公司正式書面報價單？', desc: 'WhatsApp 提供商業地址及人數需求，免費比較多台商業寬頻方案。' }
 });

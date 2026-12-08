@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <link rel="icon" type="image/png" href="/logo-icon.png?v=14">
 <link rel="apple-touch-icon" sizes="284x284" href="/logo-icon.png?v=14">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=34">
 <style>
   .breadcrumb { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:#94A3B8; margin-bottom:12px; }
   .breadcrumb a { color:#BAE6FD; }
@@ -56,7 +56,7 @@
 <body>
 <div id="app"></div>
 
-<script src="/estates-data.js"></script>
+<script src="/estates-data.js?v=34"></script>
 <script>
 (function() {
   const SITE = {
@@ -68,20 +68,64 @@
     updatedAt: '2026年12月',
   };
 
+
+  let CUR_LANG = (function() {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const ql = (p.get('lang') || '').toLowerCase();
+      if (ql === 'en' || ql === 'zh') { localStorage.setItem('bpr_lang', ql); return ql; }
+      const sv = (localStorage.getItem('bpr_lang') || '').toLowerCase();
+      if (sv === 'en' || sv === 'zh') return sv;
+    } catch (e) {}
+    return 'zh';
+  })();
+  document.documentElement.lang = CUR_LANG === 'en' ? 'en-HK' : 'zh-HK';
+  const isEn = () => CUR_LANG === 'en';
+  const withLang = (href) => {
+    if (!isEn() || !href || /^https?:|^mailto:|^#/.test(href)) return href;
+    const [bq, h] = href.split('#');
+    const [p, q] = bq.split('?');
+    const sp = new URLSearchParams(q || '');
+    sp.set('lang', 'en');
+    return `${p}?${sp.toString()}${h ? '#' + h : ''}`;
+  };
+  window.setEstLang = function(lang) {
+    const next = lang === 'en' ? 'en' : 'zh';
+    if (CUR_LANG === next) return;
+    CUR_LANG = next;
+    document.documentElement.lang = next === 'en' ? 'en-HK' : 'zh-HK';
+    try {
+      localStorage.setItem('bpr_lang', next);
+      const u = new URL(window.location.href);
+      if (next === 'en') u.searchParams.set('lang', 'en');
+      else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+    } catch (e) {}
+    bootEstatesPage();
+  };
+  const DIST_EN = {
+    '中西區': 'Central & Western', '東區': 'Eastern', '灣仔區': 'Wan Chai', '南區': 'Southern',
+    '油尖旺區': 'Yau Tsim Mong', '深水埗區': 'Sham Shui Po', '九龍城區': 'Kowloon City', '黃大仙區': 'Wong Tai Sin', '觀塘區': 'Kwun Tong',
+    '荃灣區': 'Tsuen Wan', '葵青區': 'Kwai Tsing', '屯門區': 'Tuen Mun', '元朗區': 'Yuen Long', '北區': 'North', '大埔區': 'Tai Po', '沙田區': 'Sha Tin', '西貢區': 'Sai Kung', '離島區': 'Islands'
+  };
+  const TYPE_EN = { '公屋': 'Public Housing', '居屋': 'HOS', '私樓': 'Private', '村屋': 'Village', '新建屋苑': 'New Intake' };
+  const txDist = (d) => isEn() ? (DIST_EN[d] || d) : d;
+  const txType = (t) => isEn() ? (TYPE_EN[t] || t) : t;
+
   const NAV = [
-    { href: '/index.html', label: '首頁' },
-    { href: '/plans.html', label: '家居寬頻' },
-    { href: '/5g-village.html', label: '村屋/5G' },
-    { href: '/business.html', label: '商業寬頻' },
-    { href: '/guides.html', label: '攻略文章' },
-    { href: '/mobile.html', label: '手機PLAN' },
+    { href: '/index.html', label: '首頁', labelEn: 'Home' },
+    { href: '/plans.html', label: '家居寬頻', labelEn: 'Home Broadband' },
+    { href: '/5g-village.html', label: '村屋/5G', labelEn: 'Village / 5G' },
+    { href: '/business.html', label: '商業寬頻', labelEn: 'Business' },
+    { href: '/guides.html', label: '攻略文章', labelEn: 'Guides' },
+    { href: '/mobile.html', label: '手機PLAN', labelEn: 'Mobile Plans' },
   ];
 
   const REGIONS = [
-    { id: 'all', label: '全港總覽', districts: ['中西區', '東區', '灣仔區', '南區', '油尖旺區', '深水埗區', '九龍城區', '黃大仙區', '觀塘區', '荃灣區', '葵青區', '屯門區', '元朗區', '北區', '大埔區', '沙田區', '西貢區', '離島區'] },
-    { id: 'hk', label: '香港島（4區）', districts: ['中西區', '東區', '灣仔區', '南區'] },
+    { id: 'all', label: '全港總覽', labelEn: 'All Hong Kong (18 Districts)', districts: ['中西區', '東區', '灣仔區', '南區', '油尖旺區', '深水埗區', '九龍城區', '黃大仙區', '觀塘區', '荃灣區', '葵青區', '屯門區', '元朗區', '北區', '大埔區', '沙田區', '西貢區', '離島區'] },
+    { id: 'hk', label: '香港島（4區）', labelEn: 'Hong Kong Island (4 Districts)', districts: ['中西區', '東區', '灣仔區', '南區'] },
     { id: 'kln', label: '九龍（5區）', districts: ['油尖旺區', '深水埗區', '九龍城區', '黃大仙區', '觀塘區'] },
-    { id: 'nt', label: '新界及離島（9區）', districts: ['荃灣區', '葵青區', '屯門區', '元朗區', '北區', '大埔區', '沙田區', '西貢區', '離島區'] },
+    { id: 'nt', label: '新界及離島（9區）', labelEn: 'New Territories & Islands (9 Districts)', districts: ['荃灣區', '葵青區', '屯門區', '元朗區', '北區', '大埔區', '沙田區', '西貢區', '離島區'] },
   ];
 
   const DISTRICTS = REGIONS[0].districts;
@@ -471,10 +515,14 @@
         <span class="logo-mobile">${LOGO_ICON}<span class="logo-txt"><span class="logo-name-sm"><b>Broadband</b><span class="g">PriceRite</span></span><span class="logo-sub-sm">香港至抵寬頻報價網</span></span></span>
       </a>
       <nav class="main" id="nav">
-        ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}
-        <a class="btn-wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 聯絡</a>
+        ${NAV.map((n) => `<a href="${withLang(n.href)}">${isEn() ? n.labelEn : n.label}</a>`).join('')}
+        <a class="btn-wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} ${isEn() ? 'WhatsApp Us' : 'WhatsApp 聯絡'}</a>
       </nav>
-      <button class="burger" aria-label="選單" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-opt ${!isEn() ? 'active' : ''}" onclick="setEstLang('zh')">中</button>
+        <button type="button" class="lang-opt ${isEn() ? 'active' : ''}" onclick="setEstLang('en')">EN</button>
+      </div>
+      <button class="burger" aria-label="${isEn() ? 'Menu' : '選單'}" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
     </div></header>
 
     ${bodyHtml}
@@ -519,11 +567,11 @@
 
     const regTabsHtml = REGIONS.map((r, idx) => {
       const cnt = estates.filter((e) => r.districts.includes(e.district)).length;
-      return `<button type="button" class="reg-tab ${idx === 0 ? 'active' : ''}" data-reg="${r.id}" onclick="selectRegion('${r.id}')"><span>${esc(r.label)}</span><small>${cnt}</small></button>`;
+      return `<button type="button" class="reg-tab ${idx === 0 ? 'active' : ''}" data-reg="${r.id}" onclick="selectRegion('${r.id}')"><span>${esc(isEn() ? r.labelEn : r.label)}</span><small>${cnt}</small></button>`;
     }).join('');
 
     const distPills = DISTRICTS.filter((d) => byDist[d] && byDist[d].length)
-      .map((d) => `<a class="dist-pill" data-dist="${esc(d)}" href="#dist-${encodeURIComponent(d)}">${esc(d)} (${byDist[d].length})</a>`)
+      .map((d) => `<a class="dist-pill" data-dist="${esc(d)}" href="#dist-${encodeURIComponent(d)}">${esc(txDist(d))} (${byDist[d].length})</a>`)
       .join('');
 
     const distSections = DISTRICTS.filter((d) => byDist[d] && byDist[d].length)
@@ -532,12 +580,12 @@
         const regName = regObj ? regObj.label.replace(/（.*?）/, '') : '';
         return `
         <div class="dist-sec" data-dist="${esc(d)}" data-reg="${regObj ? regObj.id : 'nt'}" id="dist-${encodeURIComponent(d)}">
-          <h2><span>${esc(regName)}・${esc(d)}地址及屋苑寬頻查詢</span><small>${byDist[d].length} 個地址／屋苑</small></h2>
+          <h2><span>${isEn() ? `${esc(txDist(d))} Broadband Directory` : `${esc(regName)}・${esc(d)}地址及屋苑寬頻查詢`}</span><small>${isEn() ? `${byDist[d].length} addresses` : `${byDist[d].length} 個地址／屋苑`}</small></h2>
           <div class="nearby-grid">
             ${byDist[d].map((e) => `
-              <a class="nearby-link" href="/estates/${e.slug}.html" data-search="${esc((e.name + ' ' + e.en + ' ' + e.district + ' ' + e.subdistrict).toLowerCase())}">
-                <b>${esc(e.name)}</b>
-                <span>${esc(e.subdistrict)}・${esc(e.type)}</span>
+              <a class="nearby-link" href="${withLang('/estates/' + e.slug + '.html')}" data-search="${esc((e.name + ' ' + e.en + ' ' + e.district + ' ' + e.subdistrict).toLowerCase())}">
+                <b>${esc(isEn() && e.en ? e.en : e.name)}</b>
+                <span>${esc(isEn() ? `${e.name} · ${txType(e.type)}` : `${e.subdistrict}・${e.type}`)}</span>
               </a>
             `).join('')}
           </div>
@@ -563,7 +611,7 @@
         <div class="container">
           <div class="breadcrumb"><a href="/index.html">首頁</a><span>›</span><span>全港地址及屋苑寬頻查詢索引</span></div>
           <div class="hero-kicker">港九新界三大板塊・全港 18 區 ${estates.length} 個地址及屋苑庫</div>
-          <h1>全港屋苑及地址<em>寬頻報價與覆蓋查詢索引</em></h1>
+          <h1>${isEn() ? 'Hong Kong Estates & Addresses <em>Broadband Coverage Directory</em>' : '全港屋苑及地址<em>寬頻報價與覆蓋查詢索引</em>'}</h1>
           <p class="lead">按香港島、九龍、新界及離島三大板塊收錄超過 ${estates.length} 個公屋、居屋、私人屋苑、村屋及住宅地址 2026 參考寬頻優惠。搜尋你嘅屋苑或地址，聯絡本網站已認證直屬銷售代表免費核實實際覆蓋。</p>
           <input id="dirFilter" class="dir-search" type="search" placeholder="輸入屋苑中文名、英文名、街道或地區即時篩選（例如：太古城、西環邨、日出康城）...">
         </div>
@@ -705,7 +753,7 @@
             <span>${esc(e.name)}</span>
           </nav>
           <div class="hero-kicker">${esc(e.district)}・${esc(e.subdistrict)}｜${esc(e.name)}（${esc(e.en)}）</div>
-          <h1>${esc(e.name)}寬頻報價及覆蓋查詢 2026<br><em>光纖與 5G 家居上網比較</em></h1>
+          <h1>${isEn() ? `${esc(e.en)} (${esc(e.name)}) Broadband 2026<br><em>Fibre & 5G Coverage & Offers</em>` : `${esc(e.name)}寬頻報價及覆蓋查詢 2026<br><em>光纖與 5G 家居上網比較</em>`}</h1>
           <p class="lead">專為${esc(e.district)}${esc(e.subdistrict)}「${esc(e.name)}」住戶整理 2026 年最新家居寬頻參考報價。由於同一屋苑不同座數、期數或低密度單位之光纖鋪設情況各有不同，歡迎直接聯絡本網站銷售代表免費核實「${esc(e.name)}」實際覆蓋。</p>
           <div class="est-badges">
             <span class="est-badge">📍 ${esc(e.district)}・${esc(e.subdistrict)}</span>
@@ -778,8 +826,8 @@
         </div>
         <div class="nearby-grid">
           ${sameDist.map((n) => `
-            <a class="nearby-link" href="/estates/${n.slug}.html">
-              <b>${esc(n.name)}寬頻查詢</b>
+            <a class="nearby-link" href="${withLang('/estates/' + n.slug + '.html')}">
+              <b>${esc(isEn() && n.en ? n.en : n.name)}${isEn() ? ' Broadband' : '寬頻查詢'}</b>
               <span>${esc(n.subdistrict)}・${esc(n.type)}</span>
             </a>
           `).join('')}
@@ -790,29 +838,32 @@
     document.getElementById('app').innerHTML = wrapShell(bodyHtml, waEstateMsg);
   }
 
-  const estates = Array.isArray(window.HK_ESTATES) ? window.HK_ESTATES : [];
-  const params = new URLSearchParams(window.location.search);
-  let slug = (params.get('s') || params.get('slug') || '').trim().toLowerCase();
+  function bootEstatesPage() {
+    const estates = Array.isArray(window.HK_ESTATES) ? window.HK_ESTATES : [];
+    const params = new URLSearchParams(window.location.search);
+    let slug = (params.get('s') || params.get('slug') || '').trim().toLowerCase();
 
-  if (!slug) {
-    const path = window.location.pathname || '';
-    const m = path.match(/\/estates\/([^\/]+?)(?:\.html)?\/?$/i);
-    if (m && m[1] && m[1].toLowerCase() !== 'index') {
-      slug = decodeURIComponent(m[1]).toLowerCase();
+    if (!slug) {
+      const path = window.location.pathname || '';
+      const m = path.match(/\/estates\/([^\/]+?)(?:\.html)?\/?$/i);
+      if (m && m[1] && m[1].toLowerCase() !== 'index') {
+        slug = decodeURIComponent(m[1]).toLowerCase();
+      }
+    }
+
+    if (!slug) {
+      renderDirectory(estates);
+      return;
+    }
+
+    const found = estates.find((x) => x.slug === slug);
+    if (found) {
+      renderEstateDetail(found, estates);
+    } else {
+      renderDirectory(estates);
     }
   }
-
-  if (!slug) {
-    renderDirectory(estates);
-    return;
-  }
-
-  const found = estates.find((x) => x.slug === slug);
-  if (found) {
-    renderEstateDetail(found, estates);
-  } else {
-    renderDirectory(estates);
-  }
+  bootEstatesPage();
 })();
 </script>
 </body>

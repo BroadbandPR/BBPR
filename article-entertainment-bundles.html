@@ -17,14 +17,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://broadbandpricerite.com/"}, {"@type": "ListItem", "position": 2, "name": "寬頻攻略百科", "item": "https://broadbandpricerite.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "娛樂組合、商業與手機", "item": "https://broadbandpricerite.com/guides.html?cat=娛樂組合、商業與手機"}, {"@type": "ListItem", "position": 4, "name": "寬頻連 Disney+、Netflix、HBO Max 定 myTV SUPER 邊款最抵？2026 娛樂組合逐個計", "item": "https://broadbandpricerite.com/article-entertainment-bundles.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "寬頻連 Disney+、Netflix、HBO Max 定 myTV SUPER 邊款最抵？2026 娛樂組合逐個計", "description": "2026 香港寬頻 HKBN 及網上行娛樂組合套餐大比拼：詳解 HKBN 5 大娛樂組合（連 2×1000M 雙線、Disney+、愛奇藝、myTV SUPER、HBO Max、Netflix、KKBOX、WeTV）邊款最抵。", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "articleSection": "娛樂組合、商業與手機", "author": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "publisher": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "mainEntityOfPage": "https://broadbandpricerite.com/article-entertainment-bundles.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HKBN 娛樂組合送嘅 Disney+ 或 Netflix 可唔可以用返我原本嘅帳戶？", "acceptedAnswer": {"@type": "Answer", "text": "可以！電訊商會發送專屬啟動連結，登入你原有帳戶綁定即可延續觀看紀錄，禮遇期完結前記得留意自動續期設定。"}}]}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="brand.js?v=34"></script>
+<script src="data.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="app.js?v=34"></script>
 <script>
 const body = () => `
   <div class="hero sub-hero hero-bg-guides">
@@ -42,7 +43,8 @@ const body = () => `
 
   ${section({ alt: true, children: `
     <article class="article-reader">
-      <a class="btn-back" href="guides.html">← 返回全部 28 篇寬頻攻略百科</a>
+      <a class="btn-back" href="${withLangUrl('guides.html')}">${isEn() ? '← Back to All 28 Broadband Guides' : '← 返回全部 28 篇寬頻攻略百科'}</a>
+      ${isEn() && typeof txGuideArt === 'function' ? `<div class="ai-summary-box" style="background:#EFF6FF;border-color:#93C5FD"><div class="ai-summary-head">🌐 English Overview — ${escHtml(txGuideArt({slug:'article-entertainment-bundles',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).title)}</div><p>${escHtml(txGuideArt({slug:'article-entertainment-bundles',category:'',tag:'',title:'',summary:'',date:'',readTime:''}).summary)}</p></div>` : ''}
       <div class="ai-summary-box" role="region" aria-label="重點摘要">
         <div class="ai-summary-head">📌 重點摘要（懶人包）</div>
         <p>${escHtml("如果你本身有訂閱 Disney+、Netflix、HBO Max、愛奇藝或 KKBOX，直接揀「寬頻＋娛樂平台組合套餐」通常比單獨訂閱慳 $30–$60／月。例如 HKBN 組合二（$128 × 36 個月送 3 個月，平均 $118／月）同時包 1000M 光纖、Wi-Fi 7 Router、36 個月 myTV SUPER 及 12 個月 Disney+。")}</p>
@@ -74,7 +76,7 @@ const body = () => `
           <div class="reader-related-guides"><a class="related-guide-btn" href="article-dual-1000m-vs-2000m.html"><span class="badge">雙線技術</span><span>2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-hidden-terms.html"><span class="badge">格價必讀</span><span>香港家居寬頻點揀最抵？比較月費以外必睇 4 大隱藏條款與平均月費計法</span><b>閱讀 →</b></a></div>
         </div>
       <div class="reader-footer">
-        <a class="btn-back" style="margin:0" href="guides.html">← 瀏覽更多寬頻攻略</a>
+        <a class="btn-back" style="margin:0" href="${withLangUrl('guides.html')}">${isEn() ? '← Browse More Guides' : '← 瀏覽更多寬頻攻略'}</a>
         ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', "你好，我睇完攻略《寬頻連 Disney+、Netflix、HBO Max 定 myTV SUPER 邊款最抵？2026 娛樂組合逐個計》，想查詢寬頻報價。")}
       </div>
     </article>

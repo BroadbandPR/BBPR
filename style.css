@@ -1937,3 +1937,69 @@ header nav.main .btn-wa:hover {
     padding: 8px 11px;
   }
 }
+
+
+/* ---------- 頂部導航欄 中 / EN 雙語切換膠囊 ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  margin-left: 8px;
+  flex: none;
+}
+.lang-opt {
+  border: 0;
+  background: transparent;
+  color: var(--grey);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.2;
+  transition: all .15s ease;
+}
+.lang-opt:hover {
+  color: var(--navy);
+}
+.lang-opt.active {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(11, 42, 91, 0.22);
+}
+
+.mob-nav-lang {
+  display: none;
+}
+
+@media (min-width: 1021px) and (max-width: 1160px) {
+  .hdr { gap: 8px; }
+  nav.main a { padding: 7px 8px; font-size: 13.5px; }
+  nav.main .btn-wa { padding: 8px 12px; font-size: 13px; }
+}
+
+@media (max-width: 1020px) {
+  .lang-switch {
+    margin-left: auto;
+    margin-right: 4px;
+  }
+  .burger {
+    margin-left: 0;
+  }
+  .mob-nav-lang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 10px 12px 2px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--grey);
+  }
+}
