@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全港屋苑寬頻報價及光纖覆蓋索引 2026｜18區公屋居屋私樓格價 | 香港至抵寬頻報價網</title>
-<meta name="description" content="一次過查閱全港十八區超過 1,000 個公屋、居屋、私人屋苑及新建屋苑 2026 最新家居寬頻優惠、光纖入屋覆蓋及免安裝費比較。">
-<meta name="keywords" content="全港屋苑寬頻覆蓋,屋苑寬頻格價,公屋寬頻優惠,居屋寬頻報價,私樓光纖入屋,香港寬頻覆蓋查詢2026">
+<title>全港地址及屋苑寬頻報價查詢索引 2026｜18區公屋居屋私樓村屋格價 | 香港至抵寬頻報價網</title>
+<meta name="description" content="2026 全港十八區超過 1,000 個地址、公屋、居屋、私人屋苑及村屋寬頻報價查詢索引。搜尋你嘅屋苑或地址，聯絡本網站銷售代表免費核實實際光纖或 5G 覆蓋及最新優惠。">
+<meta name="keywords" content="全港地址寬頻查詢,屋苑寬頻格價,寬頻覆蓋查詢2026,公屋寬頻優惠,居屋寬頻報價,私樓寬頻查詢,光纖穿線方法">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://broadbandpricerite.com/estates/">
-<meta property="og:title" content="全港屋苑寬頻報價及光纖覆蓋索引 2026｜香港至抵寬頻報價網">
-<meta property="og:description" content="一次過查閱全港十八區超過 1,000 個公屋、居屋、私人屋苑及新建屋苑 2026 最新家居寬頻優惠及光纖覆蓋。">
+<meta property="og:title" content="全港地址及屋苑寬頻報價查詢索引 2026｜香港至抵寬頻報價網">
+<meta property="og:description" content="搜尋全港十八區超過 1,000 個地址及屋苑 2026 參考寬頻優惠，聯絡本網站銷售代表免費核實實際光纖或 5G 覆蓋。">
 <meta property="og:url" content="https://broadbandpricerite.com/estates/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
@@ -25,10 +25,11 @@
   .est-cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
   .btn-outline-w { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,.45); color:#fff !important; font-size:14px; font-weight:700; }
   .btn-outline-w:hover { background:rgba(255,255,255,.12); }
-  .est-guide-box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow-sm); }
+  .est-guide-box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; box-shadow:var(--shadow-sm); }
   .est-guide-box h2 { font-size:21px; color:var(--navy-dark); margin:0 0 12px; }
+  .est-guide-box h3 { font-size:17px; color:var(--navy); margin:20px 0 8px; }
   .est-guide-box p { font-size:15px; color:#334155; line-height:1.8; margin:0 0 12px; }
-  .est-guide-list { margin:12px 0 0; padding-left:20px; display:grid; gap:8px; color:#334155; font-size:14.5px; line-height:1.7; }
+  .est-guide-list { margin:8px 0 12px; padding-left:20px; display:grid; gap:8px; color:#334155; font-size:14.5px; line-height:1.75; }
   .nearby-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
   .nearby-link { display:flex; flex-direction:column; gap:2px; background:#fff; border:1px solid var(--line); border-radius:11px; padding:11px 13px; transition:all .16s ease; }
   .nearby-link:hover { border-color:var(--sky); background:#F0F9FF; transform:translateY(-2px); }
@@ -42,7 +43,7 @@
   .dist-sec h2 { font-size:20px; color:var(--navy-dark); margin:0 0 14px; padding-bottom:8px; border-bottom:2px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
   .dist-sec h2 small { font-size:13px; color:var(--grey); font-weight:600; }
   @media (max-width: 960px) { .nearby-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media (max-width: 600px) { .nearby-grid { grid-template-columns:1fr; } }
+  @media (max-width: 600px) { .nearby-grid { grid-template-columns:1fr; } .est-guide-box { padding:20px 16px; } }
 </style>
 </head>
 <body>
@@ -130,64 +131,148 @@
     });
   }
 
+  function estateCallbackForm(estateName, districtName) {
+    const prefill = `${estateName}（${districtName}）`;
+    return `<div class="cb-card" id="callbackBox">
+      <div class="cb-head">
+        <div>
+          <span class="cb-badge">免費核實覆蓋・不硬銷</span>
+          <h3>30 秒留電話查詢「${esc(estateName)}」覆蓋及報價</h3>
+          <p>唔確定你座數或單位有冇光纖覆蓋？留低具體座數／樓層同電話，本網站銷售代表將為你逐間核實並回覆最新優惠。</p>
+        </div>
+      </div>
+      <form class="cb-form" id="estCbForm" onsubmit="return handleEstCallback(event)">
+        <div class="cb-grid">
+          <div class="cb-field">
+            <label for="est_cb_svc">查詢類別</label>
+            <select id="est_cb_svc" name="service">
+              <option value="家居光纖覆蓋查詢">家居光纖覆蓋查詢</option>
+              <option value="5G 免拉線寬頻查詢">5G 免拉線寬頻查詢</option>
+              <option value="轉台／續約格價">轉台／續約格價</option>
+              <option value="新入伙拉線預約">新入伙拉線預約</option>
+            </select>
+          </div>
+          <div class="cb-field">
+            <label for="est_cb_addr">屋苑及座數／單位 *</label>
+            <input id="est_cb_addr" name="address" type="text" required value="${esc(prefill)}" placeholder="請補充座數及樓層（例如：第3座高層）">
+          </div>
+          <div class="cb-field">
+            <label for="est_cb_phone">聯絡電話／WhatsApp *</label>
+            <input id="est_cb_phone" name="phone" type="tel" inputmode="numeric" maxlength="12" required placeholder="輸入 8 位香港電話號碼">
+          </div>
+          <div class="cb-field">
+            <label for="est_cb_name">稱呼（可選）</label>
+            <input id="est_cb_name" name="contactName" type="text" placeholder="例如：陳生／李小姐">
+          </div>
+        </div>
+        <div class="cb-actions">
+          <button type="submit" class="cb-submit">免費幫我查「${esc(estateName)}」覆蓋 →</button>
+          <span class="cb-privacy">🔒 僅供本網站銷售代表核實覆蓋及報價，絕無第三方推銷</span>
+        </div>
+        <div class="cb-msg" id="est_cb_msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>`;
+  }
+
+  window.handleEstCallback = function(ev) {
+    ev.preventDefault();
+    const form = document.getElementById('estCbForm');
+    const msgEl = document.getElementById('est_cb_msg');
+    if (!form || !msgEl) return false;
+
+    const svc = (form.service.value || '').trim();
+    const addr = (form.address.value || '').trim();
+    const rawPhone = (form.phone.value || '').replace(/\s+/g, '');
+    const contactName = (form.contactName.value || '').trim();
+
+    if (!/^[456789]\d{7}$/.test(rawPhone)) {
+      msgEl.className = 'cb-msg show err';
+      msgEl.innerHTML = '⚠️ 請輸入正確嘅 8 位香港手機或固網電話號碼。';
+      form.phone.focus();
+      return false;
+    }
+
+    const lines = [
+      '【屋苑地址專頁－覆蓋及報價查詢】',
+      `查詢類別：${svc}`,
+      `安裝地址：${addr}`,
+      `聯絡電話：${rawPhone}`,
+      contactName ? `稱呼：${contactName}` : '',
+    ].filter(Boolean);
+    const waText = lines.join('\n');
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('bpr_leads') || '[]');
+      saved.unshift({ svc, addr, phone: rawPhone, contactName, at: new Date().toISOString() });
+      localStorage.setItem('bpr_leads', JSON.stringify(saved.slice(0, 30)));
+    } catch (err) {}
+
+    msgEl.className = 'cb-msg show ok';
+    msgEl.innerHTML = `
+      <div><b>✅ 已收到你對「${esc(addr)}」嘅覆蓋查詢（${esc(rawPhone)}）！</b>本網站銷售代表將於辦公時間內盡快核實並聯絡你。</div>
+      <a class="wa-sm" href="${waHref(waText)}" target="_blank" rel="noopener">${WA_SVG} 想即刻收覆蓋結果？按此同步發送至 WhatsApp →</a>
+    `;
+    return false;
+  };
+
   function getPlansForEstate(e) {
     if (e.type === '新建屋苑') {
       return [
         {
-          provider: 'HGC 環電',
-          color: '#C8102E',
-          logo: '/logo-hgc.png',
-          tag: '新建屋苑限定',
-          title: `${e.name}專屬 2000M 光纖（36個月）`,
-          priceHtml: '<div class="pc-price">HK$75<span>／月</span></div><small>新入伙限定・按座數核實</small>',
-          speed: '2000M (2G)',
-          contract: '36 個月',
-          install: '豁免安裝費',
-          router: '送 Wi-Fi 7 路由器',
-          note: `專為${e.name}等新建屋苑新入伙住戶而設，全線豁免安裝費，合約期內更豁免搬遷費一次。`,
-          wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 新建屋苑專屬 2000M $75 寬頻優惠。`
-        },
-        {
-          provider: 'HGC 環電',
-          color: '#C8102E',
-          logo: '/logo-hgc.png',
-          tag: '短約入伙',
-          title: `${e.name}專屬 2000M 光纖（24個月）`,
-          priceHtml: '<div class="pc-price">HK$99<span>／月</span></div><small>24 個月短約・免安裝費</small>',
-          speed: '2000M (2G)',
-          contract: '24 個月',
-          install: '豁免安裝費',
-          router: '送 Wi-Fi 7 路由器',
-          note: '適合新入伙短期彈性合約需要，送 Wi-Fi 7 路由器及合約期內免費搬遷一次。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 24個月新建屋苑 2000M $99 寬頻優惠。`
-        },
-        {
           provider: '香港寬頻 HKBN',
           color: '#0047BA',
           logo: '/logo-hkbn.png',
-          tag: '平均$89.8',
-          title: '1000M 光纖送 3 個月 + Wi-Fi 7',
-          priceHtml: '<div class="pc-price pc-price-avg"><em class="avg-tag">平均</em>HK$89.8<span>／月</span></div><div class="pc-orig">原價 HK$98／月（送 3 個月月費）</div>',
-          speed: '1000M',
+          tag: 'HKBN入伙$75',
+          title: '新建屋苑入伙優惠：2×1000M 雙連接光纖（36個月）',
+          priceHtml: '<div class="pc-price">HK$75<span>／月</span></div><small>參考入伙優惠・須按座數核實覆蓋</small>',
+          speed: '2×1000M (雙連接)',
           contract: '36 個月',
-          install: '豁免安裝費',
-          router: '送 TP-Link Wi-Fi 7 BE220',
-          note: '指定屋苑豁免安裝費，享八成速度保證及 365 天彈性生效日期（適合等收樓裝修）。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」香港寬頻 HKBN 1000M 平均 $89.8 優惠覆蓋。`
+          install: '豁免（價值 $680）',
+          router: '送 TP-Link BE220 Wi-Fi 7 + 12個月 myTV SUPER + 家居電話',
+          note: `適用於指定新建屋苑新入伙住戶（須按「${e.name}」座數核實光纖開通進度），享最多 365 日延遲生效日。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HKBN 新建屋苑 $75 2×1000M 優惠覆蓋。`
         },
         {
           provider: '網上行 Netvigator',
           color: '#F26522',
           logo: '/logo-netvigator.png',
-          tag: '送Wi-Fi 7',
-          title: '1000M 獨享光纖連路由器',
-          priceHtml: '<div class="pc-price">HK$108<span>／月</span></div><small>免安裝費・按地址核實</small>',
+          tag: '網上行入伙$78',
+          title: '新建屋苑入伙優惠：1000M 獨享光纖連路由器（36個月）',
+          priceHtml: '<div class="pc-price">HK$78<span>／月</span></div><small>參考入伙優惠・須按座數核實覆蓋</small>',
           speed: '1000M',
           contract: '36 個月',
           install: '免安裝費',
-          router: 'Huawei BE3 Wi-Fi 7 路由器',
-          note: '獨享光纖入屋，包 Now TV 組合及豁免搬遷費，海外連線穩定。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」網上行 1000M $108 連 Wi-Fi 7 覆蓋。`
+          router: '送 Wi-Fi 路由器',
+          note: `適用於指定新建屋苑新入伙住戶，實際是否已開通光纖須由銷售代表按「${e.name}」座數核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」網上行新建屋苑 $78 1000M 優惠覆蓋。`
+        },
+        {
+          provider: 'HGC 環電',
+          color: '#C8102E',
+          logo: '/logo-hgc.png',
+          tag: 'HGC入伙$75',
+          title: '新建屋苑專屬 2000M 光纖（36個月）',
+          priceHtml: '<div class="pc-price">HK$75<span>／月</span></div><small>參考入伙優惠・須按座數核實覆蓋</small>',
+          speed: '2000M (2G)',
+          contract: '36 個月',
+          install: '豁免安裝費',
+          router: '送華為 Wi-Fi 7 一體機',
+          note: `適用於指定新建屋苑新入伙住戶，合約期內豁免搬遷費一次；實際覆蓋須按「${e.name}」座數核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HGC 新建屋苑 $75 2000M 優惠覆蓋。`
+        },
+        {
+          provider: '3HK 5G',
+          color: '#00A859',
+          logo: '/logo-3hk.png',
+          tag: '免拉線替代方案',
+          title: '5G 家居寬頻（收樓過渡／未拉線首選）',
+          priceHtml: '<div class="pc-price">HK$88<span>／月</span></div><small>48個月・免拉線插電即用</small>',
+          speed: '5G（首 300GB 全速）',
+          contract: '48 個月',
+          install: '免拉線',
+          router: '免費送 Wi-Fi 6 Router（完約免還）',
+          note: '若指定座數光纖機房尚未開通，可選用 5G 寬頻插電即用，包 7 日試用保障及無限次轉地址。',
+          wa: `你好，我想查詢「${e.name}（${e.district}）」5G 家居寬頻接收及最新優惠。`
         }
       ];
     }
@@ -198,15 +283,15 @@
           provider: 'HGC 環電',
           color: '#C8102E',
           logo: '/logo-hgc.png',
-          tag: '私樓包機之選',
-          title: '1000M 光纖入屋 + Wi-Fi 6',
-          priceHtml: '<div class="pc-price">HK$89<span>／月</span></div><small>私樓優惠・豁免 $680 安裝費</small>',
+          tag: '私樓參考優惠',
+          title: '1000M 光纖入屋 + Wi-Fi 6（39個月）',
+          priceHtml: '<div class="pc-price">HK$89<span>／月</span></div><small>參考月費・須按座數核實覆蓋</small>',
           speed: '1000M',
           contract: '39 個月',
-          install: '免費',
+          install: '豁免 $680 安裝費',
           router: '送 TP-Link EX141 Wi-Fi 6',
-          note: '⚠️ 提醒：此計劃實際合約期為 39 個月；豁免 $680 安裝費並送 Wi-Fi 6 路由器。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 1000M $89 連 Wi-Fi 6 優惠覆蓋。`
+          note: `⚠️ 提醒：此計劃合約期為 39 個月；並非所有私樓座數均有覆蓋，須由銷售代表按「${e.name}」地址核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HGC 1000M $89 優惠覆蓋。`
         },
         {
           provider: '香港寬頻 HKBN',
@@ -219,8 +304,8 @@
           contract: '36 個月',
           install: '豁免安裝費',
           router: '送 TP-Link Wi-Fi 7 BE220',
-          note: '指定私樓屋苑豁免安裝費，送 3 個月月費後平均 $89.8／月，享八成速度保證。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」香港寬頻 HKBN 1000M 平均 $89.8 優惠覆蓋。`
+          note: `適用於指定屋苑（須按「${e.name}」座數及單位核實光纖覆蓋），享八成速度保證。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」香港寬頻 HKBN 1000M 平均 $89.8 優惠覆蓋。`
         },
         {
           provider: '網上行 Netvigator',
@@ -228,13 +313,13 @@
           logo: '/logo-netvigator.png',
           tag: '送Wi-Fi 7',
           title: '1000M 獨享光纖連路由器（私樓）',
-          priceHtml: '<div class="pc-price">HK$108<span>／月</span></div><small>免安裝費・按座數核實</small>',
+          priceHtml: '<div class="pc-price">HK$108<span>／月</span></div><small>參考月費・須按座數核實覆蓋</small>',
           speed: '1000M',
           contract: '36 個月',
           install: '免安裝費',
           router: 'Huawei BE3 Wi-Fi 7 路由器',
-          note: '包 Now TV 探索或國際新聞組合、豁免搬遷費及家居電話線服務。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」網上行私樓 1000M $108 連 Wi-Fi 7 報價。`
+          note: `包 Now TV 探索或國際新聞組合及家居電話線；實際覆蓋須按「${e.name}」座數核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」網上行私樓 1000M $108 優惠覆蓋。`
         },
         {
           provider: '香港寬頻 HKBN',
@@ -247,54 +332,69 @@
           contract: '24 個月',
           install: '豁免安裝費',
           router: '送 TP-Link BE230 Wi-Fi 7 + 電話',
-          note: '24 個月短約 2500M 極速光纖，豁免安裝費，適合多裝置家庭及高速下載。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」香港寬頻 2500M 平均 $129 優惠覆蓋。`
+          note: `24 個月短約參考優惠，實際是否支援 2500M 光纖須按「${e.name}」座數核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」香港寬頻 2500M 平均 $129 優惠覆蓋。`
         },
         {
           provider: 'HGC 環電',
           color: '#C8102E',
           logo: '/logo-hgc.png',
-          tag: '極速推薦',
+          tag: '極速參考優惠',
           title: '2500M 極速光纖 + Wi-Fi 7 Mesh',
-          priceHtml: '<div class="pc-price">HK$139<span>／月</span></div><small>免安裝費・送 Wi-Fi 7 Mesh</small>',
+          priceHtml: '<div class="pc-price">HK$139<span>／月</span></div><small>參考月費・須按座數核實覆蓋</small>',
           speed: '2500M',
           contract: '36 個月',
-          install: '豁免',
+          install: '豁免安裝費',
           router: '送 TP-Link Deco BE25 Wi-Fi 7 Mesh',
-          note: '極速 2500M 配最新 TP-Link Deco BE25 Wi-Fi 7 Mesh 系統，解決私樓大單位穿牆問題。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 2500M $139 + Wi-Fi 7 Mesh 優惠覆蓋。`
+          note: `配 TP-Link Deco BE25 Wi-Fi 7 Mesh 系統；實際覆蓋須按「${e.name}」座數核實。`,
+          wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HGC 2500M $139 優惠覆蓋。`
         },
         {
-          provider: '網上行 Netvigator',
-          color: '#F26522',
-          logo: '/logo-netvigator.png',
-          tag: '高速2500M',
-          title: '2500M 獨享光纖入屋（私樓）',
-          priceHtml: '<div class="pc-price">HK$176<span>／月</span></div><small>免安裝費・按地址核實</small>',
-          speed: '2500M',
-          contract: '36 個月',
-          install: '免安裝費',
-          router: '按供應商安排',
-          note: '獨享 2500M 光纖專線，包 Now TV 組合、家居電話線及免搬遷費。',
-          wa: `你好，我想查詢「${e.name}（${e.district}）」網上行私樓 2500M $176 報價。`
+          provider: '3HK 5G',
+          color: '#00A859',
+          logo: '/logo-3hk.png',
+          tag: '無光纖／低密度首選',
+          title: '5G 家居寬頻（免拉線插電即用）',
+          priceHtml: '<div class="pc-price">HK$88<span>／月</span></div><small>48個月・7日試用保障</small>',
+          speed: '5G（首 300GB 全速）',
+          contract: '48 個月',
+          install: '免拉線',
+          router: '免費送 Wi-Fi 6 Router（完約免還）',
+          note: '若低密度住宅、洋房或個別座數暫無光纖覆蓋，可選用 5G 寬頻免拉線即插即用。',
+          wa: `你好，我想查詢「${e.name}（${e.district}）」5G 家居寬頻接收及最新優惠。`
         }
       ];
     }
 
+    // 公屋 / 居屋
     return [
+      {
+        provider: '有線寬頻 i-CABLE',
+        color: '#0284C7',
+        logo: '/logo-icable.png',
+        tag: '公居屋參考$68',
+        title: '1000M 光纖寬頻（48個月）',
+        priceHtml: '<div class="pc-price">HK$68<span>／月</span></div><small>公居屋參考價・須按座數核實覆蓋</small>',
+        speed: '1000M',
+        contract: '48 個月',
+        install: '免安裝費',
+        router: '按電訊商安排',
+        note: `公屋／居屋參考入門優惠，實際是否有覆蓋須由銷售代表按「${e.name}」座數核實。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」有線寬頻 i-CABLE 1000M $68 優惠覆蓋。`
+      },
       {
         provider: 'HGC 環電',
         color: '#C8102E',
         logo: '/logo-hgc.png',
-        tag: '公居屋最平',
-        title: '1000M 光纖入屋計劃（公屋/居屋）',
-        priceHtml: '<div class="pc-price">HK$75<span>／月</span></div><small>豁免 $680 安裝費・按座數核實</small>',
+        tag: '公居屋參考$75',
+        title: '1000M 光纖入屋計劃（36個月）',
+        priceHtml: '<div class="pc-price">HK$75<span>／月</span></div><small>公居屋參考價・須按座數核實覆蓋</small>',
         speed: '1000M',
         contract: '36 個月',
-        install: '免費',
+        install: '豁免 $680 安裝費',
         router: '—',
-        note: `${e.name}公居屋 1000M 光纖入屋破底價，全數豁免 $680 安裝費。`,
-        wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 公居屋 1000M $75 優惠覆蓋。`
+        note: `公屋／居屋參考優惠，實際是否有覆蓋須由銷售代表按「${e.name}」座數核實。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HGC 公居屋 1000M $75 優惠覆蓋。`
       },
       {
         provider: '香港寬頻 HKBN',
@@ -307,8 +407,8 @@
         contract: '36 個月',
         install: '豁免安裝費',
         router: '送 TP-Link Wi-Fi 7 BE220',
-        note: '指定屋苑豁免安裝費，送 3 個月月費後平均 $89.8／月，享八成速度保證。',
-        wa: `你好，我想查詢「${e.name}（${e.district}）」香港寬頻 HKBN 1000M 平均 $89.8 優惠覆蓋。`
+        note: `適用於指定屋苑（須按「${e.name}」座數核實覆蓋），享八成速度保證。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」香港寬頻 HKBN 1000M 平均 $89.8 優惠覆蓋。`
       },
       {
         provider: '網上行 Netvigator',
@@ -316,27 +416,13 @@
         logo: '/logo-netvigator.png',
         tag: '送Wi-Fi 7',
         title: '1000M 獨享光纖連路由器（公屋/居屋）',
-        priceHtml: '<div class="pc-price">HK$108<span>／月</span></div><small>免安裝費・送 Huawei Wi-Fi 7</small>',
+        priceHtml: '<div class="pc-price">HK$108<span>／月</span></div><small>公居屋參考價・須按座數核實覆蓋</small>',
         speed: '1000M',
         contract: '36 個月',
         install: '免安裝費',
         router: 'Huawei BE3 Wi-Fi 7 路由器',
-        note: '獨享光纖入屋，包 Now TV 探索或國際新聞組合及豁免搬遷費。',
-        wa: `你好，我想查詢「${e.name}（${e.district}）」網上行公居屋 1000M $108 連 Wi-Fi 7 報價。`
-      },
-      {
-        provider: 'HGC 環電',
-        color: '#C8102E',
-        logo: '/logo-hgc.png',
-        tag: 'Mesh 雙機',
-        title: '1000M 光纖 + 2部 BE22 Mesh',
-        priceHtml: '<div class="pc-price">HK$119<span>／月</span></div><small>免安裝費・全屋雙機覆蓋</small>',
-        speed: '1000M',
-        contract: '36 個月',
-        install: '免費',
-        router: '2部 BE22 (Wi-Fi 7 Mesh 組合)',
-        note: '公居屋專屬雙機 Mesh 組合，解決客廳同睡房之間主力牆阻隔問題。',
-        wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 1000M $119 連 2部 BE22 Mesh 優惠。`
+        note: `包 Now TV 探索或國際新聞組合；實際覆蓋須按「${e.name}」座數核實。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」網上行公居屋 1000M $108 優惠覆蓋。`
       },
       {
         provider: '香港寬頻 HKBN',
@@ -349,22 +435,22 @@
         contract: '24 個月',
         install: '豁免安裝費',
         router: '送 TP-Link BE230 Wi-Fi 7 + 電話',
-        note: '24 個月短約 2500M 極速光纖，豁免安裝費，送最新 Wi-Fi 7 路由器。',
-        wa: `你好，我想查詢「${e.name}（${e.district}）」香港寬頻 2500M 平均 $129 優惠覆蓋。`
+        note: `24 個月短約參考優惠，實際是否支援 2500M 光纖須按「${e.name}」座數核實。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」香港寬頻 2500M 平均 $129 優惠覆蓋。`
       },
       {
         provider: 'HGC 環電',
         color: '#C8102E',
         logo: '/logo-hgc.png',
-        tag: '極速推薦',
+        tag: '極速參考優惠',
         title: '2500M 極速光纖 + Wi-Fi 7 Mesh',
-        priceHtml: '<div class="pc-price">HK$139<span>／月</span></div><small>豁免安裝費・送 Deco BE25</small>',
+        priceHtml: '<div class="pc-price">HK$139<span>／月</span></div><small>參考月費・須按座數核實覆蓋</small>',
         speed: '2500M',
         contract: '36 個月',
-        install: '豁免',
+        install: '豁免安裝費',
         router: '送 TP-Link Deco BE25 Wi-Fi 7 Mesh',
-        note: '極速 2500M 配最新 TP-Link Deco BE25 Wi-Fi 7 Mesh 系統。',
-        wa: `你好，我想查詢「${e.name}（${e.district}）」HGC 2500M $139 + Wi-Fi 7 Mesh 優惠覆蓋。`
+        note: `配 TP-Link Deco BE25 Wi-Fi 7 Mesh 系統；實際覆蓋須按「${e.name}」座數核實。`,
+        wa: `你好，我想向銷售代表查詢「${e.name}（${e.district}）」HGC 2500M $139 優惠覆蓋。`
       }
     ];
   }
@@ -385,9 +471,9 @@
     ${bodyHtml}
 
     <div class="cta"><div class="container">
-      <h2>想知你屋苑或座數有冇更平嘅隱形優惠？</h2>
-      <p>提供屋苑名稱及座數，專人免費幫你核實各台光纖覆蓋同最新優惠，不硬銷、啱先決定。</p>
-      <a class="btn-wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 免費查覆蓋</a>
+      <h2>想知你屋苑或座數有冇光纖覆蓋同最新優惠？</h2>
+      <p>提供屋苑名稱及座數，本網站銷售代表免費幫你逐間核實實際覆蓋同報價，不硬銷、啱先決定。</p>
+      <a class="btn-wa" href="${waHref(waDefaultMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 聯絡銷售代表</a>
     </div></div>
 
     <footer><div class="container"><div class="ft">
@@ -398,8 +484,8 @@
         <a href="mailto:${SITE.email}">${SITE.email}</a>
       </div>
       <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}</div>
-      <div class="ft-col"><h4>電訊公司專頁</h4><a href="/hgc.html">HGC 環電寬頻</a><a href="/hkbn.html">香港寬頻 HKBN</a><a href="/netvigator.html">網上行 Netvigator</a><a href="/5g-village.html">3HK 5G 寬頻</a><a href="/plans.html">全部家居計劃篩選</a></div>
-      <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港屋苑覆蓋索引</a><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
+      <div class="ft-col"><h4>電訊公司專頁</h4><a href="/hgc.html">HGC 環電寬頻</a><a href="/hkbn.html">香港寬頻 HKBN</a><a href="/netvigator.html">網上行 Netvigator</a><a href="/icable.html">有線寬頻 i-CABLE</a><a href="/5g-village.html">3HK 5G 寬頻</a><a href="/plans.html">全部家居計劃篩選</a></div>
+      <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港地址及屋苑寬頻查詢</a><span>頁內所有月費均為參考價</span><span>實際覆蓋及報價須按地址核實</span><span>優惠以供應商最終條款為準</span></div>
     </div>
     <div class="copy">© ${new Date().getFullYear()} ${SITE.name}（${SITE.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${SITE.updatedAt}。</div>
     </div></footer>
@@ -428,7 +514,7 @@
     const distSections = DISTRICTS.filter((d) => byDist[d] && byDist[d].length)
       .map((d) => `
         <div class="dist-sec" id="dist-${encodeURIComponent(d)}">
-          <h2><span>${esc(d)}屋苑寬頻覆蓋一覽</span><small>${byDist[d].length} 個屋苑</small></h2>
+          <h2><span>${esc(d)}屋苑及地址寬頻查詢一覽</span><small>${byDist[d].length} 個地址／屋苑</small></h2>
           <div class="nearby-grid">
             ${byDist[d].map((e) => `
               <a class="nearby-link" href="/estates/${e.slug}.html" data-search="${esc((e.name + ' ' + e.en + ' ' + e.district + ' ' + e.subdistrict).toLowerCase())}">
@@ -441,14 +527,14 @@
       `).join('');
 
     setSeoMeta({
-      title: `全港屋苑寬頻報價及光纖覆蓋索引 2026｜18區 ${estates.length} 個公屋居屋私樓格價 | 香港至抵寬頻報價網`,
-      desc: `一次過查閱全港十八區 ${estates.length} 個公屋、居屋、私人屋苑及新建屋苑 2026 最新家居寬頻優惠、光纖入屋覆蓋及免安裝費比較。`,
-      keywords: '全港屋苑寬頻覆蓋,屋苑寬頻格價,公屋寬頻優惠,居屋寬頻報價,私樓光纖入屋,香港寬頻覆蓋查詢2026',
+      title: `全港地址及屋苑寬頻報價查詢索引 2026｜18區 ${estates.length} 個公屋居屋私樓村屋格價 | 香港至抵寬頻報價網`,
+      desc: `一次過查閱全港十八區 ${estates.length} 個公屋、居屋、私人屋苑、村屋及新建屋苑 2026 參考家居寬頻優惠。搜尋你嘅屋苑或地址，聯絡本網站銷售代表免費核實實際光纖或 5G 覆蓋。`,
+      keywords: '全港地址寬頻查詢,屋苑寬頻格價,公屋寬頻優惠,居屋寬頻報價,私樓寬頻查詢,香港寬頻覆蓋查詢2026,光纖穿線方法',
       canonical: `https://${SITE.domain}/estates/`,
       schemaList: [{
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: '全港屋苑寬頻報價及光纖覆蓋索引 2026',
+        name: '全港地址及屋苑寬頻報價查詢索引 2026',
         url: `https://${SITE.domain}/estates/`
       }]
     });
@@ -456,21 +542,21 @@
     const bodyHtml = `
       <div class="hero sub-hero">
         <div class="container">
-          <div class="breadcrumb"><a href="/index.html">首頁</a><span>›</span><span>全港屋苑寬頻覆蓋索引</span></div>
-          <div class="hero-kicker">全港 18 區・${estates.length} 個屋苑光纖覆蓋庫</div>
-          <h1>全港屋苑<em>寬頻報價及光纖覆蓋索引</em></h1>
-          <p class="lead">收錄全港十八區超過 ${estates.length} 個公屋、居屋、私人屋苑及新建屋苑寬頻優惠。直接搜尋你嘅屋苑名稱，比較 HGC、HKBN 及網上行最新月費。</p>
+          <div class="breadcrumb"><a href="/index.html">首頁</a><span>›</span><span>全港地址及屋苑寬頻查詢索引</span></div>
+          <div class="hero-kicker">全港 18 區・${estates.length} 個地址及屋苑寬頻查詢庫</div>
+          <h1>全港屋苑及地址<em>寬頻報價與覆蓋查詢索引</em></h1>
+          <p class="lead">收錄全港十八區超過 ${estates.length} 個公屋、居屋、私人屋苑、村屋及新建屋苑 2026 參考寬頻優惠。直接搜尋你嘅屋苑或地址名稱，並聯絡本網站銷售代表免費核實實際光纖或 5G 網絡覆蓋。</p>
           <input id="dirFilter" class="dir-search" type="search" placeholder="輸入屋苑中文名、英文名或地區即時篩選（例如：太古城、西環邨、日出康城）...">
         </div>
       </div>
       <section class="alt"><div class="container">
-        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數或單位之實際光纖網絡覆蓋、月費及贈品優惠或有差異，本頁列出之方案僅供一般參考，最終適用計劃及收費須以專員按實際安裝地址系統核實為準。</p>
+        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數、低密度住宅或村屋之實際光纖網絡鋪設情況、月費及贈品優惠各有差異，部分地址或座數可能暫未有特定供應商光纖覆蓋。頁內列出之方案僅供一般參考，最終適用計劃及收費須以本網站銷售代表按實際安裝地址系統核實為準。</p>
         <div class="dist-pills">${distPills}</div>
         <div id="dirContainer">${distSections}</div>
       </div></section>
     `;
 
-    document.getElementById('app').innerHTML = wrapShell(bodyHtml, '你好，我想查詢我屋苑嘅最新寬頻優惠及光纖覆蓋。');
+    document.getElementById('app').innerHTML = wrapShell(bodyHtml, '你好，我想向銷售代表查詢我屋苑／地址嘅實際寬頻覆蓋及最新優惠。');
     const inp = document.getElementById('dirFilter');
     if (inp) {
       inp.addEventListener('input', function() {
@@ -490,37 +576,33 @@
 
   function renderEstateDetail(e, estates) {
     const plans = getPlansForEstate(e);
-    const waEstateMsg = `你好，我想查詢「${e.name}（${e.district}・${e.subdistrict}）」2026 最新寬頻優惠及光纖覆蓋。`;
+    const waEstateMsg = `你好，我想向本網站銷售代表查詢「${e.name}（${e.district}・${e.subdistrict}）」2026 實際光纖／5G 寬頻覆蓋及最新報價。`;
 
     const faqs = [
       {
-        q: `${e.name}而家邊間寬頻公司最平？`,
-        a: e.type === '新建屋苑'
-          ? `現時針對${e.name}等新建屋苑，HGC 環電推出入伙專屬 2000M 光纖優惠低至 HK$75／月（36 個月）並送 Wi-Fi 7 路由器及免安裝費；同時亦可比較香港寬頻 HKBN 平均 $89.8 及網上行 $108 連 Wi-Fi 7 計劃。`
-          : (e.type === '私樓'
-            ? `現時${e.name}（${e.district}）主流 1000M 光纖入屋優惠包括：HGC 環電 $89／月（包 Wi-Fi 6 路由器、免安裝費）、香港寬頻 HKBN 送月費後平均 $89.8／月（送 Wi-Fi 7）、網上行 $108／月連 Huawei Wi-Fi 7。最終按大廈座數覆蓋核實為準。`
-            : `現時${e.name}（${e.type}）1000M 光纖入屋低至 HK$75／月（HGC 環電 36 個月免安裝費）；香港寬頻 HKBN 送月費後平均 $89.8／月；網上行 1000M 連 Huawei Wi-Fi 7 路由器 $108／月。`)
+        q: `點樣查詢「${e.name}（${e.district}）」指定座數及單位有冇光纖寬頻覆蓋？`,
+        a: `由於${e.district}${e.subdistrict}一帶不同屋苑、期數或座數嘅大廈機房及光纖管道鋪設情況各有不同，部分座數或低密度單位未必齊全所有電訊商光纖覆蓋。你只需經本頁 WhatsApp 按鈕或「30 秒留電話查詢」聯絡本網站銷售代表，提供「${e.name}」＋座數／樓層，我哋即免費幫你逐間核實實際覆蓋及最新優惠。`
       },
       {
-        q: `${e.name}申請寬頻要唔要畀安裝費？`,
-        a: `頁內列出適用於${e.name}嘅 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator 1000M／2500M 指定計劃均豁免基本安裝費（原價 $680）。如屬極速 2000M 私樓個別方案或特殊拉線情況，專員會於登記前清楚列明。`
+        q: `「${e.name}」安裝光纖寬頻通常用咩穿線方法入屋？要唔要鑽牆？`,
+        a: `師傅上門安裝光纖時，會優先嘗試沿大廈走廊電訊管道經單位原有「暗喉（電話線或天線喉管）」穿光纖入屋，做到全屋無明線；若舊喉管淤塞或無預留暗喉，則會於大門上方或門框邊鑽一個約 6–8mm 小孔引入幼身光纖線，並沿牆腳或天花線整齊固定至客廳位置，一般約 45 至 90 分鐘完成。`
       },
       {
-        q: `${e.name}裝 1000M 定 2500M 光纖比較好？`,
-        a: `如果${e.name}單位內有 1 至 3 人日常睇片、視像會議，1000M 光纖已非常順暢；若屋企有 4 部以上裝置同時串流 4K 影片、打機或想配最新 Wi-Fi 7 Mesh 路由器改善房間穿牆訊號，建議揀 2000M 或 2500M 計劃。`
+        q: `如果「${e.name}」個別座數或單位暫時未有光纖覆蓋點算？`,
+        a: `萬一經本網站銷售代表核實後，發現你所住嘅${e.name}座數暫未有心儀電訊商光纖到戶，我哋會先為你比較同屋苑其他已有覆蓋嘅固網供應商；如全線未有光纖或唔想等師傅拉線，亦可揀選免拉線 5G 家居寬頻（低至 $88／月插電即用，並設 7 日試用保障）。`
       },
       {
-        q: `點樣免費查詢${e.name}指定座數及樓層嘅光纖覆蓋？`,
-        a: `由於同一屋苑不同期數或座數嘅大廈機房配置可能略有差異，你只需撳本頁任何一個 WhatsApp 按鈕，提供「${e.name}」＋座數，我哋即免費幫你核實各台最高網速及隱藏回贈優惠。`
+        q: `點解頁內顯示嘅「${e.name}」寬頻月費需要再搵本網站銷售代表核實？`,
+        a: `頁內列出之 1000M／2000M／2500M 計劃均為 2026 市場參考優惠，不同物業類型（公屋、居屋、私樓、村屋或離島住宅）及不同座數嘅實際覆蓋、安裝費豁免及贈品條件均有差異。聯絡本網站銷售代表可免費索取針對你單位地址嘅準確書面報價，確認有覆蓋同條款合適先登記。`
       }
     ];
 
     const sameDist = estates.filter((x) => x.district === e.district && x.slug !== e.slug).slice(0, 16);
 
     setSeoMeta({
-      title: `${e.name}寬頻優惠 2026｜${e.district}光纖入屋月費比較、免安裝費及覆蓋查詢 | 香港至抵寬頻報價網`,
-      desc: `2026 ${e.name}（${e.en}）最新家居寬頻優惠及光纖覆蓋比較：涵蓋 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator 1000M／2000M／2500M 月費、免安裝費及 Wi-Fi 7 路由器，免費查詢${e.name}座數覆蓋。`,
-      keywords: `${e.name}寬頻,${e.name}寬頻優惠,${e.name}寬頻報價,${e.name}光纖覆蓋,${e.en} broadband,${e.subdistrict}寬頻,${e.district}寬頻比較2026`,
+      title: `${e.name}寬頻報價及覆蓋查詢 2026｜${e.district}${e.subdistrict}家居上網計劃比較 | 香港至抵寬頻報價網`,
+      desc: `2026 ${e.name}（${e.en}）家居寬頻參考報價及覆蓋查詢：比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻及 5G 寬頻月費，立即聯絡本網站銷售代表免費核實${e.name}座數覆蓋及了解光纖穿線安排。`,
+      keywords: `${e.name}寬頻,${e.name}寬頻優惠,${e.name}寬頻報價,${e.name}寬頻覆蓋查詢,${e.en} broadband,${e.subdistrict}寬頻,${e.district}寬頻比較2026,光纖穿線方法`,
       canonical: `https://${SITE.domain}/estates/${e.slug}.html`,
       schemaList: [
         {
@@ -528,9 +610,9 @@
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: '首頁', item: `https://${SITE.domain}/` },
-            { '@type': 'ListItem', position: 2, name: '全港屋苑索引', item: `https://${SITE.domain}/estates/` },
+            { '@type': 'ListItem', position: 2, name: '全港地址及屋苑寬頻查詢', item: `https://${SITE.domain}/estates/` },
             { '@type': 'ListItem', position: 3, name: e.district, item: `https://${SITE.domain}/estates/#dist-${encodeURIComponent(e.district)}` },
-            { '@type': 'ListItem', position: 4, name: `${e.name}寬頻優惠`, item: `https://${SITE.domain}/estates/${e.slug}.html` }
+            { '@type': 'ListItem', position: 4, name: `${e.name}寬頻查詢`, item: `https://${SITE.domain}/estates/${e.slug}.html` }
           ]
         },
         {
@@ -552,7 +634,7 @@
           ${p.tag ? `<span class="pc-tag">${esc(p.tag)}</span>` : ''}
         </div>
         <div class="pc-body">
-          <span class="pc-type">${esc(e.name)}・${esc(e.type)}</span>
+          <span class="pc-type">${esc(e.name)}・${esc(e.type)}參考</span>
           <h3 class="pc-title">${esc(p.title)}</h3>
           <div class="pc-price-box">${p.priceHtml}</div>
           <div class="pc-specs">
@@ -561,8 +643,8 @@
             <div class="pc-spec"><span>安裝費</span><b>${esc(p.install)}</b></div>
             <div class="pc-spec"><span>路由器／禮遇</span><b>${esc(p.router)}</b></div>
           </div>
-          <div class="pc-note"><b>優惠／備註</b><p>${esc(p.note)}</p></div>
-          <a class="pc-wa" href="${waHref(p.wa)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 查詢${esc(e.name)}此計劃</a>
+          <div class="pc-note"><b>覆蓋及備註</b><p>${esc(p.note)}</p></div>
+          <a class="pc-wa" href="${waHref(p.wa)}" target="_blank" rel="noopener">${WA_SVG} 聯絡銷售代表核實${esc(e.name)}覆蓋</a>
         </div>
       </article>
     `).join('');
@@ -572,21 +654,21 @@
         <div class="container">
           <nav class="breadcrumb" aria-label="麵包屑導航">
             <a href="/index.html">首頁</a><span>›</span>
-            <a href="/estates/">全港屋苑索引</a><span>›</span>
+            <a href="/estates/">全港地址及屋苑查詢</a><span>›</span>
             <a href="/estates/#dist-${encodeURIComponent(e.district)}">${esc(e.district)}</a><span>›</span>
             <span>${esc(e.name)}</span>
           </nav>
           <div class="hero-kicker">${esc(e.district)}・${esc(e.subdistrict)}｜${esc(e.name)}（${esc(e.en)}）</div>
-          <h1>${esc(e.name)}寬頻優惠 2026<br><em>光纖入屋月費及覆蓋比較</em></h1>
-          <p class="lead">專為${esc(e.district)}${esc(e.subdistrict)}「${esc(e.name)}」住戶整理 2026 年最新家居寬頻報價。一次過比較 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator 1000M／2500M 月費、免安裝費及 Wi-Fi 7 路由器優惠。</p>
+          <h1>${esc(e.name)}寬頻報價及覆蓋查詢 2026<br><em>光纖與 5G 家居上網比較</em></h1>
+          <p class="lead">專為${esc(e.district)}${esc(e.subdistrict)}「${esc(e.name)}」住戶整理 2026 年最新家居寬頻參考報價。由於同一屋苑不同座數、期數或低密度單位之光纖鋪設情況各有不同，歡迎直接聯絡本網站銷售代表免費核實「${esc(e.name)}」實際覆蓋。</p>
           <div class="est-badges">
             <span class="est-badge">📍 ${esc(e.district)}・${esc(e.subdistrict)}</span>
             <span class="est-badge">🏢 物業類型：${esc(e.type)}</span>
-            <span class="est-badge">⚡ 支援最高 2500M 光纖入屋</span>
-            <span class="est-badge">✅ 免費核實座數覆蓋</span>
+            <span class="est-badge">🔍 免費查詢實際光纖／5G 覆蓋</span>
+            <span class="est-badge">💬 本網站銷售代表一對一核實</span>
           </div>
           <div class="est-cta-row">
-            <a class="btn-wa" href="${waHref(waEstateMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 免費查${esc(e.name)}座數報價</a>
+            <a class="btn-wa" href="${waHref(waEstateMsg)}" target="_blank" rel="noopener">${WA_SVG} WhatsApp 聯絡銷售代表查${esc(e.name)}覆蓋</a>
             <a class="btn-outline-w" href="/plans.html?addr=${encodeURIComponent(e.name)}">跨台多選篩選比較 →</a>
           </div>
         </div>
@@ -594,47 +676,63 @@
 
       <section class="alt" id="plans"><div class="container">
         <div class="sec-head">
-          <span class="eyebrow">${esc(e.name)}精選報價</span>
-          <h2>${esc(e.name)}（${esc(e.type)}）2026 寬頻計劃一覽</h2>
-          <p>以下計劃均適用於${esc(e.district)}${esc(e.type)}屋苑，實際優惠以按「${esc(e.name)}」具體座數及單位核實為準。</p>
+          <span class="eyebrow">${esc(e.name)}參考報價</span>
+          <h2>${esc(e.name)}（${esc(e.type)}）2026 寬頻參考計劃一覽</h2>
+          <p>以下為 2026 市場參考優惠，並非所有座數或單位均已鋪設光纖網絡；「${esc(e.name)}」實際適用供應商、網速及月費須以本網站銷售代表按具體地址系統核實為準。</p>
         </div>
-        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數或單位之實際光纖網絡覆蓋、月費及贈品優惠或有差異，本頁列出之方案僅供一般參考，最終適用計劃及收費須以專員按實際安裝地址系統核實為準。</p>
+        <p class="est-fine-print">※ 溫馨提示：全港各區屋苑、不同期數、座數或單位之實際光纖網絡鋪設情況、月費及贈品優惠各有差異，部分地址可能暫未有特定供應商光纖覆蓋。頁內列出之方案僅供一般參考，最終適用計劃及收費須以本網站銷售代表按實際安裝地址系統核實為準。</p>
         <div class="plan-grid">${planCardsHtml}</div>
-        <div class="note">資料更新至 ${SITE.updatedAt}。以上月費僅供參考，實際覆蓋、送月費回贈及路由器型號以供應商按「${esc(e.name)}」地址核實為準。</div>
+        <div class="note">資料更新至 ${SITE.updatedAt}。以上月費僅供參考，實際覆蓋、送月費回贈及路由器型號以供應商按「${esc(e.name)}」具體座數及單位核實為準。</div>
       </div></section>
 
       <section><div class="container">
-        <div class="est-guide-box">
-          <h2>${esc(e.name)}（${esc(e.en)}）家居寬頻申請與轉台格價指南</h2>
-          <p>位於${esc(e.district)}${esc(e.subdistrict)}嘅<strong>${esc(e.name)}</strong>（${esc(e.en)}）屬於${esc(e.type)}住宅項目，區內主要固網電訊商（包括 HGC 環電、香港寬頻 HKBN 及網上行 Netvigator）均已鋪設光纖入屋主幹網絡，最高可支援 1000M、2000M 至 2500M 對稱或高速光纖寬頻。</p>
-          <p>無論你係準備新搬入<strong>${esc(e.name)}</strong>新裝上網，定係現有寬頻合約即將到期考慮轉台慳錢，建議申請前先留意以下 3 個重點：</p>
-          <ul class="est-guide-list">
-            <li><strong>計清真實平均月費與安裝費：</strong>部分推廣計劃設有「送 2 至 3 個月月費」或豁免 $680 安裝費，將總合約支出除以合約月數先係真正每月成本。</li>
-            <li><strong>按${esc(e.name)}單位間隔揀路由器：</strong>一房或開放式單位選用單部 Wi-Fi 6／Wi-Fi 7 路由器已足夠；若屬兩房至三房或主力牆較厚間隔，建議選配 2 部 Wi-Fi 7 Mesh 組合確保睡房訊號滿格。</li>
-            <li><strong>零斷網轉台時間：</strong>如現有合約仲有 30 至 90 日到期，可先經 WhatsApp 鎖定${esc(e.name)}最新轉台優惠，並於新線安裝妥當後再正式終止舊台服務（留意 30 日通知期）。</li>
-          </ul>
-        </div>
+        ${estateCallbackForm(e.name, e.district)}
       </div></section>
 
       <section class="alt"><div class="container">
+        <div class="est-guide-box">
+          <h2>${esc(e.name)}（${esc(e.en)}）寬頻覆蓋查詢及光纖穿線入屋全指南</h2>
+          <p>想查詢${esc(e.district)}${esc(e.subdistrict)}「<strong>${esc(e.name)}</strong>」（${esc(e.en)}）2026 年最新家居寬頻優惠及上網計劃？由於香港不同屋苑、期數、座數以至低密度或離島住宅單位，各大電訊商（包括 HGC 環電、香港寬頻 HKBN、網上行 Netvigator 及有線寬頻 i-CABLE）嘅光纖機房鋪設進度與支援網速各有不同，部分座數或單位亦可能暫未有特定供應商光纖覆蓋，因此登記前必須先進行「點對點地址覆蓋核實」。</p>
+
+          <h3>一、點樣透過本網站銷售代表免費查詢「${esc(e.name)}」覆蓋？</h3>
+          <ul class="est-guide-list">
+            <li><strong>步驟 1・準備準確安裝地址：</strong>記低屋苑名稱「<strong>${esc(e.name)}</strong>」連同具體座數、樓層及室號（如屬低密度洋房、村屋或離島地址，請提供完整門牌或街名）。</li>
+            <li><strong>步驟 2・聯絡本網站銷售代表同步核實：</strong>點擊本頁任何一個 WhatsApp 按鈕或填寫上方「30 秒留電話查詢」，本網站銷售代表會一次過於多間電訊商官方系統為你查閱邊間供應商已鋪設光纖到戶、最高支援網速（1000M／2000M／2500M）及最新屋苑專屬折扣。</li>
+            <li><strong>步驟 3・獲取書面報價對比（不硬銷）：</strong>我哋會將有覆蓋嘅供應商月費、合約期、安裝費豁免及路由器禮遇清晰並排供你比較，確認有覆蓋同條款合適先安排落單。</li>
+          </ul>
+
+          <h3>二、光纖入屋穿線方法與家居拉線注意事項（暗喉穿線 vs 牆腳明線）</h3>
+          <p>確認「<strong>${esc(e.name)}</strong>」單位有光纖覆蓋後，師傅上門安裝一般會視乎單位結構採用以下兩種穿線方式：</p>
+          <ul class="est-guide-list">
+            <li><strong>方法 1・預留暗喉穿線（最美觀、全屋無明線）：</strong>師傅會先檢查大門附近弱電箱或原有電話線／天線面板（暗喉），利用專業「穿線帶（引線）」將幼身光纖線由走廊電訊管道直接穿入客廳電視櫃位置，室內唔會見到任何外露線材。</li>
+            <li><strong>方法 2・牆腳／門框貼明線及鑽小孔入屋：</strong>若單位無預留暗喉，或舊有喉管經多年使用後出現淤塞，師傅通常會徵得住戶同意後，於大門上方或門框角落鑽一個約 6–8mm 細孔引入光纖線，再沿天花線或牆腳腳線以白色線碼／線槽整齊固定至客廳位置（租客建議預先通知業主）。</li>
+            <li><strong>光纖數據機（ONT）與 Wi-Fi 7 路由器擺位貼士：</strong>切勿將 Wi-Fi 路由器關入金屬門弱電箱內，否則無線訊號會被嚴重阻隔；建議將光纖線延伸至客廳開揚位置擺放路由器，若「${esc(e.name)}」單位屬兩房至三房或主力牆較厚間隔，可考慮配搭 2 部 Wi-Fi 7 Mesh 組合確保尾房訊號滿格。</li>
+          </ul>
+
+          <h3>三、萬一「${esc(e.name)}」個別座數暫未有某台光纖覆蓋點算？</h3>
+          <p>如果經本網站銷售代表核實後，發現你所住嘅「<strong>${esc(e.name)}</strong>」座數暫未有心儀供應商光纖覆蓋，唔使擔心——我哋會即時為你核對同一屋苑其他已有覆蓋嘅固網商；若屬低密度住宅、偏遠位置或全線暫未有光纖到戶，亦可選用免拉線 <strong>5G 家居寬頻（低至 $88／月插電即用，並設 7 日試用保障）</strong>，無需等待拉線工程即可全家高速上網。</p>
+        </div>
+      </div></section>
+
+      <section><div class="container">
         <div class="sec-head">
           <span class="eyebrow">常見問題</span>
-          <h2>關於${esc(e.name)}寬頻報價，你可能想知</h2>
+          <h2>關於${esc(e.name)}寬頻覆蓋查詢及穿線，你可能想知</h2>
         </div>
         <div>${faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
       </div></section>
 
       ${sameDist.length ? `
-      <section><div class="container">
+      <section class="alt"><div class="container">
         <div class="sec-head">
-          <span class="eyebrow">${esc(e.district)}其他屋苑</span>
-          <h2>${esc(e.district)}附近屋苑寬頻優惠比較</h2>
-          <p>點擊查看同區其他屋苑最新 2026 光纖寬頻報價及覆蓋詳情。</p>
+          <span class="eyebrow">${esc(e.district)}其他地址及屋苑</span>
+          <h2>${esc(e.district)}附近屋苑寬頻查詢</h2>
+          <p>點擊查看同區其他地址或屋苑 2026 參考寬頻報價及查詢覆蓋。</p>
         </div>
         <div class="nearby-grid">
           ${sameDist.map((n) => `
             <a class="nearby-link" href="/estates/${n.slug}.html">
-              <b>${esc(n.name)}寬頻優惠</b>
+              <b>${esc(n.name)}寬頻查詢</b>
               <span>${esc(n.subdistrict)}・${esc(n.type)}</span>
             </a>
           `).join('')}
