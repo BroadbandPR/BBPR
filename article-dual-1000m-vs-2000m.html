@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測 | 香港至抵寬頻報價網</title>
+<meta name="description" content="香港寬頻 2×1000M 雙線寬頻同 HGC／網上行單線 2000M／2500M 點揀好？一文拆解獨立雙 IP 物理分流原理，邊種適合電競打機、直播同在家工作。">
+<meta name="keywords" content="2x1000M雙線寬頻,2000M寬頻分別,雙線寬頻打機,HKBN 2x1000M">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://broadbandpricerite.com/article-dual-1000m-vs-2000m.html">
+<link rel="icon" type="image/png" href="logo-icon.png?v=14">
+<meta property="og:title" content="2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測">
+<meta property="og:description" content="香港寬頻 2×1000M 雙線寬頻同 HGC／網上行單線 2000M／2500M 點揀好？一文拆解獨立雙 IP 物理分流原理，邊種適合電競打機、直播同在家工作。">
+<meta property="og:url" content="https://broadbandpricerite.com/article-dual-1000m-vs-2000m.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://broadbandpricerite.com/"}, {"@type": "ListItem", "position": 2, "name": "寬頻攻略百科", "item": "https://broadbandpricerite.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "網速實測與 Wi-Fi 7 設備", "item": "https://broadbandpricerite.com/guides.html?cat=網速實測與 Wi-Fi 7 設備"}, {"@type": "ListItem", "position": 4, "name": "2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測", "item": "https://broadbandpricerite.com/article-dual-1000m-vs-2000m.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測", "description": "香港寬頻 2×1000M 雙線寬頻同 HGC／網上行單線 2000M／2500M 點揀好？一文拆解獨立雙 IP 物理分流原理，邊種適合電競打機、直播同在家工作。", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "articleSection": "網速實測與 Wi-Fi 7 設備", "author": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "publisher": {"@type": "Organization", "name": "BroadbandPriceRite 香港至抵寬頻報價網"}, "mainEntityOfPage": "https://broadbandpricerite.com/article-dual-1000m-vs-2000m.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2×1000M 雙線寬頻可唔可以駁落同一部 Router 變成 2000M？", "acceptedAnswer": {"@type": "Answer", "text": "一般家用路由器只有 1 個 WAN 接口，只可接駁其中一條 1000M 線；如需合併兩條線，須使用支援 Dual WAN（雙 WAN 負載均衡）嘅路由器，或直接將兩條線分別接駁兩部獨立路由器／電腦。"}}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const body = () => `
+  <div class="hero sub-hero hero-bg-guides">
+    <div class="container">
+      <nav class="art-breadcrumb" aria-label="麵包屑導航">
+        <a href="index.html">首頁</a><span>›</span>
+        <a href="guides.html">寬頻攻略百科</a><span>›</span>
+        <a href="guides.html?cat=${encodeURIComponent("網速實測與 Wi-Fi 7 設備")}">${escHtml("網速實測與 Wi-Fi 7 設備")}</a>
+      </nav>
+      <div class="hero-kicker">${escHtml("網速實測與 Wi-Fi 7 設備・雙線技術")}</div>
+      <h1 style="font-size:32px">${escHtml("2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測")}</h1>
+      <p class="lead">發佈日期：2026年11月25日・約 4 分鐘閱讀</p>
+    </div>
+  </div>
+
+  ${section({ alt: true, children: `
+    <article class="article-reader">
+      <a class="btn-back" href="guides.html">← 返回全部 18 篇寬頻攻略百科</a>
+      <div class="ai-summary-box" role="region" aria-label="重點摘要">
+        <div class="ai-summary-head">📌 重點摘要（懶人包）</div>
+        <p>${escHtml("「2×1000M 雙線寬頻」係由光纖 Modem 輸出兩條獨立 1000M 寬頻線路（各自擁有獨立 IP），一條專供打機／WFH 電腦、另一條供全家睇片及手機使用，物理隔離互不搶頻寬；而「單線 2500M」則單一裝置最高可達 2.5Gbps 下載速度。")}</p>
+      </div>
+      
+        <section class="reader-sec">
+          <h2>一、2×1000M 雙線寬頻 vs 單線 2500M 核心差異</h2>
+          <p>兩者總頻寬相近，但適用場景各有側重：</p>
+          <ul><li>2×1000M 雙線寬頻（例如 HKBN 娛樂組合一 $129 連 Disney+／愛奇藝＋myTV SUPER）：提供 2 個獨立 1Gbps 端口及 2 個獨立 IP，家人 BT 下載或睇 4K 影片完全唔會影響另一條線打機嘅 Ping 值</li><li>單線 2000M／2500M 光纖：單一電腦或 Wi-Fi 7 路由器可獨享高達 2000–2500Mbps 峰值下載速度，下載 100GB 遊戲快一倍以上</li></ul>
+        </section>
+      
+        <section class="reader-sec">
+          <h2>常見問題（FAQ）</h2>
+          <div><details><summary>2×1000M 雙線寬頻可唔可以駁落同一部 Router 變成 2000M？</summary><p>一般家用路由器只有 1 個 WAN 接口，只可接駁其中一條 1000M 線；如需合併兩條線，須使用支援 Dual WAN（雙 WAN 負載均衡）嘅路由器，或直接將兩條線分別接駁兩部獨立路由器／電腦。</p></details></div>
+        </section>
+      
+        <div class="reader-related-box">
+          <h4>相關寬頻計劃直達</h4>
+          <div class="reader-related-links"><a class="co-pill" href="hkbn.html"><span>查看 HKBN 2×1000M 娛樂組合優惠 →</span></a><a class="co-pill" href="hgc.html"><span>查看 HGC 2000M / 2500M 計劃 →</span></a></div>
+        </div>
+      
+        <div class="reader-related-box">
+          <h4>同類及延伸閱讀攻略</h4>
+          <div class="reader-related-guides"><a class="related-guide-btn" href="article-1000m-vs-2500m.html"><span class="badge">速度實測</span><span>1000M、2000M 定 2500M 夠用？2026 香港家庭網速實測與 2.5G 硬件配搭攻略</span><b>閱讀 →</b></a><a class="related-guide-btn" href="article-wifi6-vs-wifi7.html"><span class="badge">路由器攻略</span><span>Wi-Fi 6 vs Wi-Fi 7 路由器分別大唔大？2026 香港高密度屋苑 Router 選購指南</span><b>閱讀 →</b></a></div>
+        </div>
+      <div class="reader-footer">
+        <a class="btn-back" style="margin:0" href="guides.html">← 瀏覽更多寬頻攻略</a>
+        ${waLink('WhatsApp 免費查詢屋苑報價', 'btn-wa', "你好，我睇完攻略《2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測》，想查詢寬頻報價。")}
+      </div>
+    </article>
+  ` })}
+
+  ${section({ children: quickCallbackForm('家居寬頻（跨台比較）') })}
+`;
+
+renderPage({
+  current: 'guides.html',
+  title: "2×1000M 雙線寬頻同單線 2000M／2500M 有咩分別？打機、WFH 雙線分流實測 | 香港至抵寬頻報價網",
+  desc: "香港寬頻 2×1000M 雙線寬頻同 HGC／網上行單線 2000M／2500M 點揀好？一文拆解獨立雙 IP 物理分流原理，邊種適合電競打機、直播同在家工作。",
+  canonical: 'https://broadbandpricerite.com/article-dual-1000m-vs-2000m.html',
+  body,
+  cta: { title: '睇完攻略想直接比較你屋苑最新底價？', desc: 'WhatsApp 講低屋苑名稱同現有合約到期日，專人免費幫你格價。' }
+});
+</script>
+</body>
+</html>
