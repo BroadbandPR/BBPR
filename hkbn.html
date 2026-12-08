@@ -38,6 +38,7 @@ const body = () => `
         <h1>香港寬頻 HKBN <em>最新限時優惠</em></h1>
       </div>
       <p class="lead">指定公屋、居屋及私樓適用，全線豁免安裝費。送 2 至 3 個月月費後 1000M 平均低至 $89.8／月，並設八成速度保證。</p>
+      ${verifiedStaffBadge('hero', '香港寬頻 HKBN')}
       <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
         <a class="co-pill" href="plans.html"><span>← 全部公司跨台比較</span></a>
         <a class="co-pill" href="hgc.html">${getBrand("HGC").logo}<span>HGC 環電</span></a><a class="co-pill" href="netvigator.html">${getBrand("Netvigator").logo}<span>網上行</span></a>
@@ -46,7 +47,7 @@ const body = () => `
   </div>
 
   ${section({ id: 'plans', alt: true, eyebrow: compInfo.name + ' 完整計劃', title: compInfo.name + ' 最新寬頻計劃一覽', desc: '可按屋苑類型、速度及合約期快速篩選。',
-    children: promoTrustBanner(compInfo.name + ' 最新參考優惠表') + addrBanner(compInfo.name) + planCards('comp', {
+    children: promoTrustBanner(compInfo.name + ' 最新參考優惠表') + verifiedStaffBadge('light', compInfo.name) + addrBanner(compInfo.name) + planCards('comp', {
       rows: compInfo.plans,
       emptyLabel: compInfo.name,
       spec4Label: '路由器／禮遇',
@@ -69,6 +70,7 @@ const body = () => `
       <h3>免費查你屋苑 ${compInfo.name} 覆蓋</h3>
       <p>提供屋苑名稱同座數，專員即時幫你核實最高速度同最新優惠，不硬銷。</p>
       ${waLink('WhatsApp 查詢 ' + compInfo.name + ' 報價', 'btn-wa', '你好，我想查詢「' + compInfo.name + '」最新寬頻覆蓋同報價。')}
+      ${verifiedStaffBadge('side', compInfo.name)}
       <small>免費查詢・按地址核實</small>
     </div>
   </div>` })}

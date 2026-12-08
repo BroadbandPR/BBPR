@@ -116,9 +116,17 @@ const providerPageMap = { hgc: 'hgc.html', hkbn: 'hkbn.html', netvigator: 'netvi
 const body = () => `
   <div class="hero">
     <div class="container">
-      <div class="hero-kicker">兩步：選類型 → 睇計劃</div>
+      <div class="hero-steps-kicker" aria-label="三步申請流程">
+        <span class="hk-label">三步輕鬆上台</span>
+        <span class="hk-step"><b>1</b> 選類型</span>
+        <span class="hk-arr">→</span>
+        <span class="hk-step"><b>2</b> 睇計劃</span>
+        <span class="hk-arr">→</span>
+        <span class="hk-step"><b>3</b> 聯絡本網站已認證銷售代表安排安裝</span>
+      </div>
       <h1>全港屋苑家居寬頻格價<br>新裝／轉台<em>一頁比較優惠</em></h1>
-      <p class="lead">專人一對一比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator 及各大 5G 網絡商最新計劃。免費查詢覆蓋，不硬銷，啱先決定。</p>
+      <p class="lead">一頁比較 HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻 i-CABLE 及各大 5G 網絡商最新計劃，由本網站已認證直屬銷售代表一對一免費核實覆蓋及安排安裝。</p>
+      ${verifiedStaffBadge('hero')}
       ${searchBox()}
       <div class="stats">
         <div class="stat"><b>4 大服務類別</b><span>家居／5G／商業／手機</span></div>

@@ -50,6 +50,7 @@ const footer = () => `<footer><div class="container"><div class="ft">
   <div class="ft-col"><h4>電訊公司專頁</h4><a href="hgc.html">HGC 環電寬頻</a><a href="hkbn.html">香港寬頻 HKBN</a><a href="netvigator.html">網上行 Netvigator</a><a href="icable.html">有線寬頻 i-CABLE</a><a href="5g-village.html">3HK 5G 寬頻</a><a href="plans.html">全部家居計劃篩選</a></div>
   <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港地址及屋苑寬頻查詢</a><span>頁內所有月費均為參考價</span><span>實際報價按地址及覆蓋核實</span><span>優惠以供應商最終條款為準</span></div>
 </div>
+<div class="footer-verified-bar">${SHIELD_CHECK_SVG}<span><b>服務保證：</b>本網站所有銷售代表均為直屬員工及已認證，專責為客戶核實覆蓋、比較報價及安排官方安裝。</span></div>
 <div class="copy">© ${new Date().getFullYear()} ${site.name}（${site.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${site.updatedAt}。</div>
 </div></footer>`;
 
@@ -72,6 +73,40 @@ function logoMarquee() {
   return `<div class="logo-marquee" aria-label="涵蓋香港主要電訊供應商"><div class="marquee-track">${items.repeat(6)}</div></div>`;
 }
 
+
+
+/* ---------- 美化設計：官方認證直屬銷售代表信任徽章 ---------- */
+const SHIELD_CHECK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M8.5 12.2l2.4 2.4 4.8-5.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+function verifiedStaffBadge(variant = 'light', companyName = '') {
+  const scopeText = companyName
+    ? `本網站負責「${escHtml(companyName)}」查詢之銷售代表均為直屬員工並已通過官方認證，絕非外判中介。`
+    : '本網站所有銷售代表均為直屬員工並已通過官方認證，一對一免費核實覆蓋及安排安裝。';
+
+  if (variant === 'hero') {
+    return `<div class="verified-seal verified-seal-hero" role="note" aria-label="直屬認證銷售代表保證">
+      <span class="vs-icon">${SHIELD_CHECK_SVG}</span>
+      <span class="vs-tag">已認證直屬員工</span>
+      <span class="vs-text">${scopeText}</span>
+    </div>`;
+  }
+
+  if (variant === 'side') {
+    return `<div class="verified-seal verified-seal-side" role="note">
+      <span class="vs-icon">${SHIELD_CHECK_SVG}</span>
+      <span class="vs-text"><b>直屬認證團隊：</b>${scopeText}</span>
+    </div>`;
+  }
+
+  return `<div class="verified-seal verified-seal-light" role="note" aria-label="直屬認證銷售代表保證">
+    <span class="vs-icon">${SHIELD_CHECK_SVG}</span>
+    <span class="vs-tag">官方認證・直屬員工</span>
+    <span class="vs-text">${scopeText}</span>
+  </div>`;
+}
 
 /* ---------- 優惠倒數／本月更新日期信任標籤 ---------- */
 function promoTrustBanner(customLabel = '電訊商街站／專線參考優惠（實際以按地址核實為準）') {
@@ -267,8 +302,10 @@ const seoIntroSection = (info) => {
 
 const cta = (o = {}) => `<div class="cta"><div class="container">
   <h2>${o.title || '想知你屋苑或公司有冇更平嘅報價？'}</h2>
-  <p>${o.desc || '提供地址或使用需求，專人免費幫你核實覆蓋同最新優惠，不硬銷、啱先決定。'}</p>
-  ${waLink('WhatsApp 聯絡報價')}</div></div>`;
+  <p>${o.desc || '提供地址或使用需求，本網站已認證直屬銷售代表免費幫你核實覆蓋同最新優惠，不硬銷、啱先決定。'}</p>
+  ${waLink('WhatsApp 聯絡已認證銷售代表')}
+  <div class="cta-verified-note">${SHIELD_CHECK_SVG}<span>本網站所有銷售代表均為直屬員工及已認證，安心查詢及安排安裝</span></div>
+</div></div>`;
 
 const faq = (items) => `<div>${items.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>`;
 

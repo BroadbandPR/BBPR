@@ -1773,3 +1773,167 @@ header nav.main .btn-wa:hover {
 }
 
 .reader-table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 16px; -webkit-overflow-scrolling: touch; }
+
+
+/* ---------- 首頁三步流程膠囊指示器（選類型 → 睇計劃 → 聯絡已認證銷售代表安排安裝） ---------- */
+.hero-steps-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #E0F2FE;
+}
+.hk-label {
+  background: linear-gradient(135deg, #12A150 0%, #0E8441 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: .3px;
+}
+.hk-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: #fff;
+}
+.hk-step b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #BAE6FD;
+  font-size: 11px;
+  font-weight: 800;
+}
+.hk-arr {
+  color: #7DD3FC;
+  font-weight: 800;
+}
+
+/* ---------- 美化設計：官方認證直屬銷售代表微徽章 ---------- */
+.verified-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  line-height: 1.5;
+  border-radius: 11px;
+  padding: 8px 13px;
+}
+.verified-seal .vs-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.verified-seal .vs-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: .3px;
+  flex: none;
+}
+
+/* 深色 Hero 區專用（磨砂玻璃＋翡翠認證綠點綴） */
+.verified-seal-hero {
+  margin-top: 14px;
+  background: rgba(7, 29, 64, 0.55);
+  border: 1px solid rgba(74, 222, 128, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #E2E8F0;
+}
+.verified-seal-hero .vs-icon { color: #4ADE80; }
+.verified-seal-hero .vs-tag {
+  background: rgba(74, 222, 128, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #86EFAC;
+}
+
+/* 淺色計劃表上方專用（清雅專業白底微框） */
+.verified-seal-light {
+  display: flex;
+  width: 100%;
+  margin: 0 0 14px;
+  background: linear-gradient(90deg, #F8FAFC 0%, #F0FDF4 100%);
+  border: 1px solid #D1FAE5;
+  color: #334155;
+}
+.verified-seal-light .vs-icon { color: var(--green); }
+.verified-seal-light .vs-tag {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+/* 公司專頁側邊欄卡片內專用 */
+.verified-seal-side {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  color: #CBD9EE;
+  font-size: 12px;
+  text-align: left;
+}
+.verified-seal-side .vs-icon { color: #4ADE80; }
+.verified-seal-side b { color: #86EFAC; }
+
+/* CTA 區及頁尾認證細字條 */
+.cta-verified-note {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ECFDF5;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.footer-verified-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #A7F3D0;
+  background: rgba(18, 161, 80, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin-top: 22px;
+  text-align: center;
+}
+.footer-verified-bar b { color: #6EE7B7; }
+
+@media (max-width: 760px) {
+  .hero-steps-kicker {
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .verified-seal {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+}
