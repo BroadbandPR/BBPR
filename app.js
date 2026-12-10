@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v35) */
+/* Bundled Bilingual Engine + Shared Renderer (v36) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
