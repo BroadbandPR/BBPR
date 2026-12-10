@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中國移動香港 CMHK 寬頻優惠 2026｜1000M 平均 $89.8、免 $680 安裝費及送 myTV SUPER | BroadbandPriceRite</title>
+<meta name="description" content="2026 最新中國移動香港 CMHK 家居光纖寬頻優惠：1000M 原價 $98／月免 3 個月（平均 $89.8／月），豁免 $680 安裝費、送 12 個月 myTV SUPER 基本版、先安裝後生效，指定地址連 Wi-Fi 7 Router（需歸還）。">
+<link rel="canonical" href="https://broadbandpricerite.com/cmhk.html">
+<link rel="icon" type="image/png" href="logo-icon.png?v=14">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://broadbandpricerite.com/cmhk.html">
+<meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
+<link rel="stylesheet" href="style.css?v=35">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="brand.js?v=35"></script>
+<script src="data.js?v=35"></script>
+<script src="i18n.js?v=35"></script>
+<script src="app.js?v=35"></script>
+<script>
+const compInfo = companyPlans.cmhk;
+const compFaqsZh = [
+  { q: 'CMHK 1000M 光纖寬頻平均月費 $89.8 係點計？', a: '原價每月 $98 簽 36 個月合約並豁免 3 個月月費（實際只需繳付 33 個月），總支出攤分 36 個月即平均每月 $89.8，並全數豁免 $680 安裝費。' },
+  { q: 'CMHK 1000M 計劃係咪每個地址都包 Wi-Fi 7 Router？完約要唔要還？', a: '每個安裝地址之配置有所不同，部分地址不包 Wi-Fi 7 Router；若你嘅地址屬於包 Wi-Fi 7 Router 計劃，該路由器屬合約期內借用設備，完約後需要歸還。申請前請聯絡本網站已認證直屬銷售代表按地址核實。' },
+  { q: '附送嘅 12 個月 myTV SUPER 基本版到期後會唔會自動收費？', a: '唔會，附送之 myTV SUPER 基本版（12 個月）於服務期完結後會自動取消，唔會自動續期扣費。' },
+  { q: '咩係「先安裝後生效」？', a: '可先安排師傅上門拉好光纖線，待你正式搬入或舊合約到期先啟動服務及開始計月費，避免兩邊重疊交租。' }
+];
+const compFaqsEn = [
+  { q: 'How is CMHK\'s $89.8/mo average fee calculated?', a: 'Original rate is $98/mo on a 36-month contract with 3 months waived (pay for 33 months only), averaging $89.8/mo across 36 months with the $680 installation fee waived.' },
+  { q: 'Does every address get the Wi-Fi 7 Router, and must it be returned?', a: 'Device inclusion varies by building address — some addresses do not include the Wi-Fi 7 Router. Where included, the Wi-Fi 7 Router is a loan unit and must be returned upon contract termination. Please check with our verified staff by exact address.' },
+  { q: 'Will the free 12-month myTV SUPER Basic pack auto-renew and charge after 12 months?', a: 'No — the complimentary 12-month myTV SUPER Basic subscription automatically cancels upon expiry with no surprise auto-renewal charges.' },
+  { q: 'How does "Install First, Activate Later" work?', a: 'You can schedule fibre cabling during renovation or before move-in, and start billing only when you officially move in or when your old ISP contract ends.' }
+];
+const compPointsZh = [
+  '1000M 光纖寬頻原價 $98／月豁免 3 個月月費，36 個月合約平均僅 $89.8／月',
+  '全線豁免 $680 標準安裝費，並支援「先安裝後生效」靈活安排',
+  '免費送 12 個月 myTV SUPER 基本版（服務期完結後自動取消，絕無自動扣費陷阱）',
+  '指定地址連 Wi-Fi 7 Router（完約需歸還）；每個地址配置不同，部分地址不包 Wi-Fi，按地址核實為準'
+];
+const compPointsEn = [
+  '1000M fibre at $98/mo with 3 months waived — averaging just $89.8/mo on a 36-month contract',
+  '$680 installation fee completely waived, plus "Install First, Activate Later" flexibility',
+  'Includes 12 months of myTV SUPER Basic (auto-cancels after 12 months — zero auto-billing traps)',
+  'Selected addresses include a Wi-Fi 7 Router (return required on termination); varies by address'
+];
+
+window.__DATA__ = {
+  comp: { rows: compInfo.plans, opts: { spec4Label: '路由器／禮遇' } }
+};
+
+const body = () => {
+  const en = isEn();
+  const dispName = en ? txProvider(compInfo.name) : compInfo.name;
+  const pts = en ? compPointsEn : compPointsZh;
+  const faqs = en ? compFaqsEn : compFaqsZh;
+  const noteDisp = en ? txFreeText(compInfo.note) : compInfo.note;
+  const waSideMsg = en
+    ? `Hi, I would like to check "${dispName}" 1000M broadband coverage and Wi-Fi 7 router eligibility for my address.`
+    : `你好，我想查詢「${compInfo.name}」1000M 光纖覆蓋、有冇包 Wi-Fi 7 Router 同最新報價。`;
+
+  return `
+  <div class="hero sub-hero hero-bg-netvigator">
+    <div class="container">
+      <div class="hero-kicker">${en ? '$680 Install Waived · 3 Months Free · Install First, Activate Later' : '豁免 $680 安裝費・免 3 個月月費・先安裝後生效'}</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        ${getBrand(compInfo.name).logo}
+        <h1>${en ? 'CMHK Broadband <em>2026 Offers & Plans</em>' : '中國移動香港 CMHK <em>最新光纖優惠</em>'}</h1>
+      </div>
+      <p class="lead">${en
+        ? '1000M fibre at $98/mo with 3 months waived (avg $89.8/mo), $680 install waived, 12-month myTV SUPER Basic & Install First, Activate Later (Wi-Fi 7 Router included at selected addresses).'
+        : '1000M 光纖原價 $98／月免 3 個月（平均 $89.8／月），豁免 $680 安裝費、送 12 個月 myTV SUPER 基本版（到期自動取消）及先安裝後生效（指定地址連 Wi-Fi 7 Router）。'}</p>
+      ${verifiedStaffBadge('hero', compInfo.name)}
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
+        <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
+        <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand("HKBN").logo}<span>${en ? 'HKBN' : '香港寬頻 HKBN'}</span></a>
+        <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand("Netvigator").logo}<span>${en ? 'Netvigator' : '網上行'}</span></a>
+        <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand("i-CABLE").logo}<span>${en ? 'i-CABLE' : '有線寬頻'}</span></a>
+      </div>
+    </div>
+  </div>
+
+  ${section({ id: 'plans', alt: true,
+    eyebrow: en ? `${dispName} Plans` : `${compInfo.name} 完整計劃`,
+    title: en ? `Latest ${dispName} Broadband Plans` : `${compInfo.name} 最新寬頻計劃一覽`,
+    desc: en ? 'Subject to exact building address verification.' : '不同屋苑及地址之設備配置各有不同，實際以按地址核實為準。',
+    children: promoTrustBanner(en ? `${dispName} Latest Reference Offers` : `${compInfo.name} 最新參考優惠表`) + verifiedStaffBadge('light', compInfo.name) + addrBanner(compInfo.name) + planCards('comp', {
+      rows: compInfo.plans,
+      emptyLabel: compInfo.name,
+      spec4Label: en ? 'Router / Perks' : '路由器／禮遇',
+      filters: [],
+      note: noteDisp
+    }) })}
+
+  ${section({ children: `<div class="split">
+    <div>
+      <span class="eyebrow">${en ? 'Key Highlights' : '品牌特色'}</span>
+      <h2>${en ? `Why Choose ${dispName}?` : `點解揀 ${compInfo.name}？`}</h2>
+      <p class="lead">${noteDisp}</p>
+      <ul class="checklist">${pts.map((p) => `<li><span class="ic">✓</span><span>${p}</span></li>`).join('')}</ul>
+    </div>
+    <div class="side">
+      <h3>${en ? `Free ${dispName} Coverage & Router Check` : `免費查你屋苑 ${compInfo.name} 覆蓋`}</h3>
+      <p>${en ? 'Share your estate name and block number — our verified direct staff will check whether your address includes the Wi-Fi 7 Router and confirm latest offers.' : '提供屋苑名稱同座數，專員即時幫你核實有冇覆蓋及是否包 Wi-Fi 7 Router，不硬銷。'}</p>
+      ${waLink(en ? `WhatsApp for ${dispName} Quote` : `WhatsApp 查詢 ${compInfo.name} 報價`, 'btn-wa', waSideMsg)}
+      ${verifiedStaffBadge('side', compInfo.name)}
+      <small>${en ? 'Free Check · Confirmed by Address' : '免費查詢・按地址核實'}</small>
+    </div>
+  </div>` })}
+
+  ${section({ children: quickCallbackForm('中國移動香港 CMHK 寬頻') })}
+
+  ${section({ alt: true, eyebrow: en ? 'FAQ' : '常見問題', title: en ? `${dispName} FAQs` : `${compInfo.name} 常見問題`, children: faq(faqs) })}
+`;
+};
+
+renderPage({
+  current: 'cmhk.html',
+  title: '中國移動香港 CMHK 寬頻優惠 2026｜1000M 平均 $89.8、免安裝費及送 myTV SUPER | BroadbandPriceRite',
+  titleEn: 'CMHK Broadband Offers 2026 | 1000M Avg $89.8, Waived Install & myTV SUPER | BroadbandPriceRite',
+  desc: '2026 最新中國移動香港 CMHK 家居光纖寬頻：1000M 原價 $98／月免 3 個月（平均 $89.8／月），豁免 $680 安裝費、送 12 個月 myTV SUPER 基本版及先安裝後生效。',
+  descEn: 'Latest 2026 CMHK home fibre offers: 1000M at $98/mo with 3 months free (avg $89.8/mo), $680 install waived, 12-mo myTV SUPER Basic & Install First, Activate Later.',
+  canonical: 'https://broadbandpricerite.com/cmhk.html',
+  body,
+  cta: { title: '想知你屋苑裝 CMHK 1000M 有冇覆蓋同包唔包 Wi-Fi 7？', desc: 'WhatsApp 講低地址，本網站已認證直屬銷售代表免費幫你核實。' },
+  ctaEn: { title: 'Want to Check CMHK 1000M Coverage & Wi-Fi 7 Eligibility for Your Building?', desc: 'Message us your building address on WhatsApp for a free check by our verified direct staff.' }
+});
+</script>
+</body>
+</html>

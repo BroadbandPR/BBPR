@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v34) */
+/* Bundled Bilingual Engine + Shared Renderer (v35) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -91,6 +91,11 @@ if (typeof window.langSwitchHtml !== 'function') {
 
   // --- Property Types & Filter Values ---
   const VALUE_EN = {
+    '5G本地優惠': '5G Local Plans',
+    '5G一卡兩地（中港）': '5G 1-Card-2-Places (HK-Mainland)',
+    '5G大中華（中港澳台）': '5G Greater China (HK-Macau-Mainland-TW)',
+    '豁免 $18 行政費': '$18 Admin Fee Waived',
+    '豁免 $680 安裝費': '$680 Install Fee Waived',
     '公屋/居屋': 'Public / HOS',
     '私樓': 'Private',
     '公屋/居屋・私樓': 'Public / HOS · Private',
@@ -144,6 +149,28 @@ if (typeof window.langSwitchHtml !== 'function') {
   // --- Phrase-based Translator for Titles, Routers, Notes & Tags ---
   const EXACT_TEXT_EN = {
     // Tags
+
+    // CMHK Home Broadband & 5G Mobile Plans
+    '1000M 光纖寬頻送 3 個月 + Wi-Fi 7（36個月）': '1000M Fibre (3 Mos Free) + Wi-Fi 7 (36-Mo)',
+    '平均$89.8+Wi-Fi 7': 'Avg $89.8 + Wi-Fi 7',
+    '5G本地優惠': '5G Local Plans',
+    '5G一卡兩地（中港）': '5G 1-Card-2-Places (HK-Mainland)',
+    '5G大中華（中港澳台）': '5G Greater China (HK-Macau-Mainland-TW)',
+    '本地入門$98': 'Local Starter $98',
+    '免6個月・平均$107.5': '6 Mos Free · Avg $107.5',
+    '免6個月・平均$124.2': '6 Mos Free · Avg $124.2',
+    '免6個月・200GB': '6 Mos Free · 200GB',
+    '中港共用30GB': 'HK-Mainland 30GB Shared',
+    '免1個月・中港50GB': '1 Mo Free · HK-Mainland 50GB',
+    '送一卡兩號・四地共用': 'Free Dual-No. · 4-Region Shared',
+    '5G 本地 30GB 計劃（24個月）': '5G Local 30GB Plan (24-Mo)',
+    '5G 本地 50GB 計劃（36個月・免 6 個月）': '5G Local 50GB Plan (36-Mo · 6 Mos Free)',
+    '5G 本地 100GB 計劃（36個月・免 6 個月）': '5G Local 100GB Plan (36-Mo · 6 Mos Free)',
+    '5G 本地 200GB 計劃（36個月・免 6 個月）': '5G Local 200GB Plan (36-Mo · 6 Mos Free)',
+    '5G 一卡兩地 30GB 中港共用計劃（24個月）': '5G 1-Card-2-Places 30GB HK-Mainland Shared (24-Mo)',
+    '5G 一卡兩地 50GB 中港共用計劃（24個月・免 1 個月）': '5G 1-Card-2-Places 50GB HK-Mainland Shared (24-Mo · 1 Mo Free)',
+    '5G 大中華 50GB 中港澳台共用計劃（24個月・免 1 個月＋送一卡兩號）': '5G Greater China 50GB 4-Region Shared (24-Mo · 1 Mo Free + Dual-No.)',
+
     '最平': 'Lowest Price',
     '包機之選': 'Router Included',
     'Wi-Fi 7': 'Wi-Fi 7',
@@ -275,6 +302,21 @@ if (typeof window.langSwitchHtml !== 'function') {
     if (EXACT_TEXT_EN[s]) return EXACT_TEXT_EN[s];
 
     return s
+      .replace(/原價 HK\$(\d+)／月（豁免 (\d+) 個月月費）/g, 'Orig. HK$$1/mo ($2 mos waived)')
+      .replace(/連 Wi-Fi 7 Router（需歸還）\+ 12個月 myTV SUPER 基本版/g, 'Wi-Fi 7 Router (Return required) + 12-Mo myTV SUPER Basic')
+      .replace(/免 3 個月月費後平均 \$89\.8／月，送 myTV SUPER 基本版 12 個月（服務完後自動取消），支援先安裝後生效；⚠️ 每個地址唔同，有啲地址唔包 Wi-Fi 7 Router，實際以按地址核實為準。/g, 'Avg $89.8/mo after 3 waived months; includes 12-mo myTV SUPER Basic (auto-cancels on expiry) & Install First, Activate Later. ⚠️ Varies by address — some addresses do not include Wi-Fi 7 Router.')
+      .replace(/適用於指定公屋、居屋及私人屋苑，全線豁免 \$680 安裝費並支援先安裝後生效。⚠️ 溫馨提示：每個地址覆蓋及配置不同，部分地址不包 Wi-Fi 7 Router（附送之 Wi-Fi 7 Router 完約後需要歸還），實際以按地址核實為準。/g, 'Available for selected Public/HOS & Private estates with $680 install waived & Install First, Activate Later. ⚠️ Device inclusion varies by address; Wi-Fi 7 Router (if included) must be returned upon termination.')
+      .replace(/(\d+GB)（其後無限 (\d+Mbps)）/g, '$1 (Thereafter unlimited $2)')
+      .replace(/(\d+GB) 中港共用（其後本地無限 1Mbps）/g, '$1 HK-Mainland Shared (Thereafter local unlimited 1Mbps)')
+      .replace(/(\d+GB) 中港澳台共用（其後本地無限 1Mbps）/g, '$1 HK-Macau-Mainland-TW Shared (Thereafter local unlimited 1Mbps)')
+      .replace(/(\d+GB) 中國／澳門數據/g, '$1 Mainland China / Macau Data')
+      .replace(/中港 (\d+GB) 共用 \+ 每月 200 分鐘內地通話/g, '$1 HK-Mainland Shared + 200 Mainland Voice Mins/mo')
+      .replace(/中港澳台 50GB 共用 \+ 送一卡兩號 \+ 200 分鐘內地通話/g, '50GB 4-Region Shared + Free Dual-Number + 200 Mainland Voice Mins/mo')
+      .replace(/簽 36 個月合約豁免 6 個月月費（平均約? \$([0-9.]+)／月）・無限本地通話・包 (\d+GB) 中國／澳門數據・豁免 \$18 行政費/g, '36-mo contract with 6 months waived (avg ~$$1/mo) · Unlimited local calls · $2 Mainland/Macau data · $18 admin fee waived')
+      .replace(/24 個月合約豁免 1 個月月費（平均約 \$([0-9.]+)／月）・50GB 中港兩地共用數據（其後本地無限 1Mbps）・每月 200 分鐘內地通話・無限本地通話・豁免 \$18 行政費/g, '24-mo contract with 1 month waived (avg ~$$1/mo) · 50GB HK-Mainland shared data (1Mbps thereafter) · 200 Mainland mins/mo · Unlimited local calls · $18 admin fee waived')
+      .replace(/24 個月合約豁免 1 個月月費（平均約 \$([0-9.]+)／月）・免費送一卡兩號・50GB 中港澳台四地共用數據（其後本地無限 1Mbps）・每月 200 分鐘內地通話・無限本地通話・豁免 \$18 行政費/g, '24-mo contract with 1 month waived (avg ~$$1/mo) · Free Dual-Number · 50GB 4-region shared data (1Mbps thereafter) · 200 Mainland mins/mo · Unlimited local calls · $18 admin fee waived')
+      .replace(/24 個月合約・30GB 中港兩地共用數據（其後本地無限 1Mbps）・每月 200 分鐘內地通話・無限本地通話・豁免 \$18 行政費/g, '24-mo contract · 30GB HK-Mainland shared data (1Mbps thereafter) · 200 Mainland mins/mo · Unlimited local calls · $18 admin fee waived')
+      .replace(/24 個月合約・無限本地通話・包 2GB 中國／澳門漫遊數據・豁免 \$18 行政費/g, '24-mo contract · Unlimited local calls · 2GB Mainland/Macau roaming data · $18 admin fee waived')
       .replace(/原價 HK\$(\d+)／月（送 (\d+) 個月月費）/g, 'Orig. HK$$1/mo ($2 mos free)')
       .replace(/原價 HK\$(\d+)／月（豁免 (\d+) 個月月費・平均約 \$(\d+)）/g, 'Orig. HK$$1/mo ($2 mos waived · Avg ~$$3)')
       .replace(/原價 HK\$(\d+)／月（扣 \$(\d+) 惠康券後平均）/g, 'Orig. HK$$1/mo (Avg after $$2 Wellcome voucher)')
@@ -639,6 +681,7 @@ const footer = () => {
       <a href="${withLangUrl('hkbn.html')}">${en ? 'HKBN Broadband' : '香港寬頻 HKBN'}</a>
       <a href="${withLangUrl('netvigator.html')}">${en ? 'Netvigator (HKT)' : '網上行 Netvigator'}</a>
       <a href="${withLangUrl('icable.html')}">${en ? 'i-CABLE Broadband' : '有線寬頻 i-CABLE'}</a>
+      <a href="${withLangUrl('cmhk.html')}">${en ? 'CMHK Broadband' : '中國移動香港 CMHK'}</a>
       <a href="${withLangUrl('5g-village.html')}">${en ? '3HK 5G Broadband' : '3HK 5G 寬頻'}</a>
       <a href="${withLangUrl('plans.html')}">${en ? 'All Home Fibre Plans' : '全部家居計劃篩選'}</a>
     </div>
@@ -667,7 +710,7 @@ const MARQUEE_LOGOS = [
   { src: 'logo-3hk.png', alt: '3HK 5G 家居寬頻', href: '5g-village.html' },
   { src: 'logo-smartone.png', alt: 'SmarTone', href: 'mobile.html' },
   { src: 'logo-csl.png', alt: 'csl.', href: 'mobile.html' },
-  { src: 'logo-cmhk.png', alt: '中國移動香港 CMHK', href: 'mobile.html' },
+  { src: 'logo-cmhk.png', alt: '中國移動香港 CMHK', href: 'cmhk.html' },
 ];
 
 function logoMarquee() {
@@ -775,6 +818,7 @@ function quickCallbackForm(defaultProvider = '家居寬頻（跨台比較）', p
     { zh: 'HGC 環電寬頻', en: 'HGC Broadband' },
     { zh: '香港寬頻 HKBN', en: 'HKBN Broadband' },
     { zh: '網上行 Netvigator', en: 'Netvigator (HKT)' },
+    { zh: '中國移動香港 CMHK 寬頻', en: 'CMHK Broadband' },
     { zh: '村屋光纖 / 5G 寬頻', en: 'Village Fibre / 5G Broadband' },
     { zh: '商業寬頻', en: 'Business Broadband' },
     { zh: '5G 手機 PLAN', en: '5G Mobile Plans' },

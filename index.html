@@ -16,16 +16,16 @@
 <meta property="og:url" content="https://broadbandpricerite.com/">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BroadbandPriceRite 香港至抵寬頻報價網", "url": "https://broadbandpricerite.com/", "description": "2026 香港家居寬頻比較、寬頻報價、寬頻優惠及香港光纖入屋上網計劃格價平台。"}</script>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=34"></script>
-<script src="estates-data.js?v=34"></script>
-<script src="data.js?v=34"></script>
-<script src="i18n.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="brand.js?v=35"></script>
+<script src="estates-data.js?v=35"></script>
+<script src="data.js?v=35"></script>
+<script src="i18n.js?v=35"></script>
+<script src="app.js?v=35"></script>
 <script>
 const allHomePlans = Object.values(companyPlans).flatMap((c) => c.plans);
 
@@ -160,9 +160,10 @@ const providerOverviewEn = {
   hkbn: { desc: 'Selected estates get 2–3 months free (avg from $89.8/mo), free Wi-Fi 7 router or $1,000 Wellcome voucher, plus waived installation.', install: 'Install Fee Waived', highlight: 'Free Months + Wi-Fi 7' },
   netvigator: { desc: 'HKT dedicated FTTH from $108/mo (1000M) with Huawei Wi-Fi 7 router, plus Disney+ & Now TV entertainment bundles.', install: 'Install Fee Waived', highlight: 'Free Wi-Fi 7 / Disney+' },
   icable: { desc: 'Unbeatable Public/HOS entry fibre: 1000M from $68/mo (48-mo) or $88/mo (36-mo), and 2000M at $118/mo with free installation.', install: 'Install Fee Waived', highlight: 'Public/HOS From $68' },
+  cmhk: { desc: '1000M fibre at $98/mo with 3 months free (avg $89.8/mo), $680 install waived, 12-mo myTV SUPER Basic & Install First, Activate Later (Wi-Fi 7 Router at selected addresses).', install: '$680 Waived', highlight: '3 Mos Free + Wi-Fi 7' },
 };
 
-const providerPageMap = { hgc: 'hgc.html', hkbn: 'hkbn.html', netvigator: 'netvigator.html', icable: 'icable.html' };
+const providerPageMap = { hgc: 'hgc.html', hkbn: 'hkbn.html', netvigator: 'netvigator.html', icable: 'icable.html', cmhk: 'cmhk.html' };
 
 const body = () => {
   const en = isEn();
@@ -214,6 +215,7 @@ const body = () => {
           <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand('HKBN').logo}<span>${en ? 'HKBN' : '香港寬頻 HKBN 專頁'}</span></a>
           <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand('Netvigator').logo}<span>${en ? 'Netvigator' : '網上行 Netvigator 專頁'}</span></a>
           <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand('i-CABLE').logo}<span>${en ? 'i-CABLE' : '有線寬頻 i-CABLE'}</span></a>
+          <a class="co-pill" href="${withLangUrl('cmhk.html')}">${getBrand('CMHK').logo}<span>${en ? 'CMHK' : '中國移動 CMHK'}</span></a>
           <a class="co-pill" href="${withLangUrl('5g-village.html')}">${getBrand('3HK').logo}<span>${en ? 'Village / 5G' : '村屋／5G 寬頻'}</span></a>
         </div>
       </div>

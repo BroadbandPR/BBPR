@@ -46,6 +46,11 @@ const COMPANY_BRANDS = {
     bg: '#F0F9FF',
     logo: `<img class="co-logo" src="logo-icable.png" alt="有線寬頻 i-CABLE">`,
   },
+  cmhk: {
+    color: '#0066B3',
+    bg: '#EFF6FF',
+    logo: `<img class="co-logo" src="logo-cmhk.png" alt="中國移動香港 CMHK">`,
+  },
   default: {
     color: '#0B2A5B',
     bg: '#F1F5F9',
@@ -60,6 +65,7 @@ function getBrandKey(providerText) {
   if (s.includes('netvigator') || s.includes('網上行') || s.includes('hkt')) return 'netvigator';
   if (s.includes('3hk') || s.includes('3香港')) return 'threehk';
   if (s.includes('cable') || s.includes('有線')) return 'icable';
+  if (s.includes('cmhk') || s.includes('中國移動')) return 'cmhk';
   return 'default';
 }
 

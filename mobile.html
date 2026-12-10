@@ -3,86 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>香港 5G 手機 PLAN 比較 2026｜上台月費、攜號轉台、免行政費及大灣區數據 | BroadbandPriceRite</title>
-<meta name="description" content="比較 2026 香港 5G 手機 PLAN、攜號轉台（MNP）月費優惠、免 $18 行政費計劃及中港澳大灣區數據方案，WhatsApp 免費查詢最新報價。">
+<title>香港 5G 手機 PLAN 比較 2026｜CMHK 5G 本地、一卡兩地（中港）及大中華月費優惠 | BroadbandPriceRite</title>
+<meta name="description" content="比較 2026 香港 5G 手機 PLAN：中國移動香港 CMHK 5G 本地優惠（$98／30GB、50GB–200GB 免 6 個月平均 $107.5 起）、5G 一卡兩地中港共用（$129／$149 免 1 個月）及 5G 大中華中港澳台共用（$179 免 1 個月＋送一卡兩號），全線豁免 $18 行政費。">
 <link rel="canonical" href="https://broadbandpricerite.com/mobile.html">
 <link rel="icon" type="image/png" href="logo-icon.png?v=14">
-<meta name="keywords" content="手機PLAN,5G手機月費比較2026,攜號轉台優惠,免行政費手機Plan,大灣區數據Plan,香港上台優惠">
+<meta name="keywords" content="手機PLAN,CMHK 5G Plan,5G手機月費比較2026,一卡兩地Plan,大中華5G Plan,攜號轉台優惠,免行政費手機Plan">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/mobile.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "香港 5G 手機 PLAN 比較 2026", "url": "https://broadbandpricerite.com/mobile.html"}</script>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=34"></script>
-<script src="data.js?v=34"></script>
-<script src="i18n.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="brand.js?v=35"></script>
+<script src="data.js?v=35"></script>
+<script src="i18n.js?v=35"></script>
+<script src="app.js?v=35"></script>
 <script>
 window.__DATA__ = {
-  mob: { rows: mobilePlans, opts: { spec4Label: '漫遊數據' } }
+  mob: { rows: mobilePlans, opts: { spec4Label: '漫遊／一卡兩號禮遇' } }
 };
+
+const mobileFaqsEn = [
+  { q: 'Which CMHK 5G plans have a 36-month contract vs 24-month contract?', a: 'The three 5G Local plans with 6 months waived (50GB $129, 100GB $149, 200GB $199) carry a 36-month contract; all other 5G Local ($98), 1-Card-2-Places Mainland-HK ($129/$149), and Greater China ($179) plans carry a 24-month contract.' },
+  { q: 'Is the $18 monthly admin fee waived on all these CMHK 5G plans?', a: 'Yes, all listed CMHK 5G plans waive the $18/mo license & admin fee across the contract period and include unlimited local voice minutes.' },
+  { q: 'How long does MNP number porting take? Will I lose signal?', a: 'MNP porting typically takes 3–5 working days. Cutover happens automatically overnight on the effective date — simply insert your new SIM card with zero number downtime.' }
+];
+
+const mobileFaqsZhUpdated = [
+  { q: 'CMHK 5G 手機 PLAN 邊啲係 36 個月（三年）合約？邊啲係 24 個月（兩年）合約？', a: '凡享有「豁免 6 個月月費」嘅 5G 本地優惠計劃（50GB $129、100GB $149、200GB $199）均為 36 個月（三年）合約；其餘 5G 本地 30GB（$98）、5G 一卡兩地中港共用（$129／$149）及 5G 大中華中港澳台共用（$179）均為 24 個月（兩年）合約。' },
+  { q: '以上所有 CMHK 5G 計劃係咪全數豁免 $18 行政費？', a: '係，全部列出計劃均於合約期內豁免每月 $18 行政費，並包無限本地通話分鐘。' },
+  { q: '攜號轉台（MNP）要幾耐？會唔會收唔到電話？', a: '一般攜號轉台需時約 3–5 個工作天。生效當日凌晨會自動切換訊號，只需換上新 SIM 卡即可使用，過程唔會影響號碼運作。' },
+];
 
 const bodyEn = () => `
   <div class="hero sub-hero hero-bg-mobile">
     <div class="container">
-      <div class="hero-kicker">5G Plans · MNP Number Porting · Admin Fee Waived</div>
+      <div class="hero-kicker">5G Local · 1-Card-2-Places (HK-Mainland) · Greater China · $18 Admin Fee Waived</div>
       <h1>Hong Kong 5G Mobile Plans <em>Monthly Comparison</em></h1>
-      <p class="lead">Compare 5G local and Greater Bay Area roaming mobile plans across major Hong Kong carriers for new numbers and MNP porting.</p>
+      <p class="lead">Compare 2026 CMHK 5G Local plans (from $98/mo; 50GB–200GB with 6 months waived), 1-Card-2-Places Mainland-HK shared data ($129/$149), and Greater China 4-region shared plans ($179 + free dual-number).</p>
       ${verifiedStaffBadge('hero')}
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: 'Mobile Rate Table', title: 'Latest 5G Mobile Plans', desc: 'Offers subject to new number or MNP porting verification.',
-    children: addrBanner('5G Mobile Plans') + planCards('mob', {
+  ${section({ alt: true, eyebrow: '5G Mobile Rate Table', title: 'Latest CMHK 5G Mobile Plans', desc: 'Filter by plan category (Local / Mainland-HK / Greater China) or contract term (24 / 36 months).',
+    children: promoTrustBanner('CMHK 5G Mobile Reference Offers · $18 Admin Fee Waived') + addrBanner('5G Mobile Plans') + planCards('mob', {
       rows: mobilePlans,
       emptyLabel: '5G Mobile Plans',
-      spec4Label: 'Roaming Data',
-      filters: []
+      spec4Label: 'Roaming / Dual-No. Perks',
+      filters: [
+        { k: 'type', label: 'Plan Category', options: [...new Set(mobilePlans.map((p) => p.type))] },
+        { k: 'contract', label: 'Contract', options: [...new Set(mobilePlans.map((p) => p.contract))] }
+      ],
+      note: 'Updated Dec 2026. Plans with 6 months waived require a 36-month contract; all other plans require a 24-month contract. $18/mo admin fee waived.'
     }) })}
 
-  ${section({ eyebrow: 'FAQ', title: 'Mobile Plan & MNP Porting FAQs', children: faq([
-    { q: 'How long does MNP number porting take? Will I lose signal?', a: 'MNP porting typically takes 3–5 working days. Cutover happens automatically overnight on the effective date — simply insert your new SIM card with zero number downtime.' },
-    { q: 'What is the $18 monthly admin fee and can it be waived?', a: 'Some carriers charge an $18/mo MTR/tunnel/license admin fee, which is often waived across the contract term via online or partner channels.' },
-    { q: 'What does post-FUP speed mean?', a: 'Once your full-speed 5G data allowance is used, unlimited data continues at the specified speed tier without extra data charges.' }
-  ]) })}
+  ${section({ children: quickCallbackForm('5G 手機 PLAN') })}
+
+  ${section({ alt: true, eyebrow: 'FAQ', title: 'Mobile Plan & MNP Porting FAQs', children: faq(mobileFaqsEn) })}
 `;
 
 const body = () => `
   <div class="hero sub-hero hero-bg-mobile">
     <div class="container">
-      <div class="hero-kicker">5G 上台・攜號轉台・豁免行政費</div>
+      <div class="hero-kicker">5G 本地・一卡兩地（中港）・大中華（中港澳台）・全線豁免 $18 行政費</div>
       <h1>香港 5G 手機 PLAN <em>月費比較</em></h1>
-      <p class="lead">並排比較全港主要流動網絡商 5G 本地及大灣區月費計劃。無論係新號碼上台定攜號轉台，幫你搵出最抵用月費。</p>
+      <p class="lead">收錄中國移動香港 CMHK 5G 本地優惠（$98 起・50GB–200GB 免 6 個月月費）、5G 一卡兩地中港共用數據（$129／$149）及 5G 大中華四地共用連一卡兩號（$179），全線豁免 $18 行政費。</p>
+      ${verifiedStaffBadge('hero')}
     </div>
   </div>
 
-  ${section({ alt: true, eyebrow: '手機月費表', title: '最新 5G 手機 PLAN 報價', desc: '實際優惠按新客／攜號轉台身分核實。',
-    children: addrBanner('手機PLAN') + planCards('mob', {
+  ${section({ alt: true, eyebrow: '手機月費表', title: '最新 CMHK 5G 手機 PLAN 報價', desc: '可按「5G本地優惠」、「5G一卡兩地（中港）」、「5G大中華（中港澳台）」或合約期（24／36個月）篩選。',
+    children: promoTrustBanner('CMHK 5G 手機上台／轉台參考優惠・全線豁免 $18 行政費') + addrBanner('手機PLAN') + planCards('mob', {
       rows: mobilePlans,
       emptyLabel: '5G 手機 PLAN',
-      spec4Label: '漫遊數據',
-      filters: []
+      spec4Label: '漫遊／一卡兩號禮遇',
+      filters: [
+        { k: 'type', label: '計劃分類', options: [...new Set(mobilePlans.map((p) => p.type))] },
+        { k: 'contract', label: '合約期', options: [...new Set(mobilePlans.map((p) => p.contract))] }
+      ],
+      note: `資料更新至 ${site.updatedAt}。豁免 6 個月月費之計劃為 36 個月（三年）合約，其餘均為 24 個月（兩年）合約；全線豁免每月 $18 行政費。`
     }) })}
 
-  ${section({ eyebrow: '常見問題', title: '手機上台及轉台常見問題', children: faq(mobileFaqs) })}
+  ${section({ children: quickCallbackForm('5G 手機 PLAN') })}
+
+  ${section({ alt: true, eyebrow: '常見問題', title: '手機上台及轉台常見問題', children: faq(mobileFaqsZhUpdated) })}
 `;
 
 renderPage({
   current: 'mobile.html',
-  title: '香港 5G 手機 PLAN 比較 2026｜上台及攜號轉台月費優惠 | BroadbandPriceRite',
-  desc: '一次過比較香港各大流動網絡商 5G 手機上台及攜號轉台月費計劃，WhatsApp 免費查詢最新優惠。',
+  title: '香港 5G 手機 PLAN 比較 2026｜CMHK 5G 本地、一卡兩地及大中華月費優惠 | BroadbandPriceRite',
+  desc: '比較 2026 中國移動香港 CMHK 5G 手機 PLAN（$98 起、免 6 個月、一卡兩地中港共用、大中華送一卡兩號），全線豁免 $18 行政費。',
   canonical: 'https://broadbandpricerite.com/mobile.html',
   body,
   bodyEn,
-  titleEn: 'Hong Kong 5G Mobile Plans Comparison 2026 | MNP Porting & GBA Data | BroadbandPriceRite',
-  descEn: 'Compare 2026 Hong Kong 5G mobile SIM and MNP porting plans with admin fee waivers and Greater Bay Area roaming.',
+  titleEn: 'Hong Kong 5G Mobile Plans Comparison 2026 | CMHK Local, Mainland-HK & Greater China | BroadbandPriceRite',
+  descEn: 'Compare 2026 CMHK 5G mobile SIM and MNP porting plans: Local ($98+), 1-Card-2-Places Mainland-HK ($129/$149), and Greater China ($179 + free dual-number).',
   ctaEn: { title: 'Mobile Contract Expiring Soon? Compare MNP Porting Deals', desc: 'Message your current carrier and monthly data usage on WhatsApp.' },
-  seoIntro: {"title": "香港 5G 手機 PLAN 及攜號轉台優惠簡介", "text": "本頁整理香港主要流動網絡商嘅 5G 手機上台及攜號轉台（MNP）月費資訊，涵蓋高性價比本地數據、大數據無限任用及中港澳大灣區漫遊計劃。無論你係新號碼上台定合約到期轉台，都可以經 WhatsApp 免費核實免 $18 行政費及最新回贈優惠。", "keywords": ["手機PLAN", "5G月費比較2026", "攜號轉台", "免行政費", "大灣區數據"]},
-  cta: { title: '手機合約就快到期想攜號轉台？', desc: 'WhatsApp 講低你而家用緊邊間台同每月大概用幾多 GB，免費報最抵轉台價。' }
+  seoIntro: {"title": "中國移動香港 CMHK 5G 手機 PLAN 優惠簡介", "text": "本頁整理 2026 年最新中國移動香港 CMHK 5G 手機月費計劃，涵蓋「5G 本地優惠」（30GB $98、50GB $129、100GB $149、200GB $199，其中 50GB 至 200GB 簽 36 個月合約豁免 6 個月月費）、「5G 一卡兩地優惠」（30GB $129、50GB $149 免 1 個月，中港共用數據並包每月 200 分鐘內地通話）及「5G 大中華優惠」（50GB $179 免 1 個月，中港澳台共用數據並免費送一卡兩號），全線豁免 $18 行政費。", "keywords": ["CMHK 5G Plan", "手機PLAN", "5G月費比較2026", "一卡兩地Plan", "大中華5G Plan", "免行政費"]},
+  cta: { title: '手機合約就快到期想攜號轉台？', desc: 'WhatsApp 講低你而家用緊邊間台同每月大概用幾多 GB，本網站已認證直屬銷售代表免費報最抵轉台價。' }
 });
 </script>
 </body>
