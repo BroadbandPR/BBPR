@@ -682,8 +682,97 @@ const guideArticles = [
   }
 ];
 
-// ---------- 手機上台 PLAN（CMHK 5G 本地／一卡兩地／大中華優惠） ----------
+// ---------- 3HK 5G／4.5G 手機上台 PLAN ----------
+const threehkMobilePlans = [
+  {
+    provider: '3HK 5G',
+    title: '3HK 5G 100GB 本地＋10GB 內地澳門＋社交媒體組合（36個月）',
+    type: '3HK 5G 電話計劃',
+    data: '100GB 本地 5G（其後無限 1Mbps）',
+    price: 105,
+    contract: '36 個月',
+    admin: '免行政費',
+    roam: '10GB 內地澳門數據・送 50 分鐘內地通話・送內地號碼',
+    note: '免行政費・送 50 分鐘內地通話及內地號碼・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）',
+    tag: '100GB+內地號碼',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 5G 中港澳三地共用 70GB 計劃（24個月）',
+    type: '3HK 中港澳三地共用',
+    data: '70GB 中港澳共用 5G（其後無限 1Mbps）',
+    price: 158,
+    contract: '24 個月',
+    admin: '免行政費',
+    roam: '中港澳 70GB 共用・包 50 分鐘內地澳門通話',
+    note: '中港澳三地共用 70GB 5G 數據（其後無限 1Mbps）・包 50 分鐘內地澳門通話・免行政費',
+    tag: '中港澳70GB',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 4.5G 20GB 本地計劃（24個月）',
+    type: '3HK 4.5G 電話計劃',
+    data: '20GB 本地（其後無限 128Mbps）',
+    price: 58,
+    contract: '24 個月',
+    admin: '免行政費',
+    roam: '本地 4.5G 計劃',
+    note: '24 個月合約・本地 20GB 數據其後 128Mbps 任用・免行政費',
+    tag: '4.5G 20GB',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 4.5G 10GB 本地計劃（24個月）',
+    type: '3HK 4.5G 電話計劃',
+    data: '10GB 本地（其後無限 128Mbps）',
+    price: 48,
+    contract: '24 個月',
+    admin: '免行政費',
+    roam: '本地 4.5G 計劃',
+    note: '24 個月合約・本地 10GB 數據其後 128Mbps 任用・免行政費',
+    tag: '4.5G 入門$48',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 5G 30GB 本地＋3GB 內地澳門＋社交媒體組合（24個月）',
+    type: '3HK 5G 電話計劃',
+    data: '30GB 本地 5G（其後無限 1Mbps）',
+    price: 78,
+    contract: '24 個月',
+    admin: '免行政費',
+    roam: '3GB 內地澳門數據・包社交媒體組合',
+    note: '24 個月合約・免行政費・包 3GB 內地澳門數據・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）',
+    tag: '30GB+15大App免扣',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 5G 120GB 本地＋6GB 內地澳門＋社交媒體組合（36個月）',
+    type: '3HK 5G 電話計劃',
+    data: '120GB 本地 5G（其後無限 1Mbps）',
+    price: 118,
+    contract: '36 個月',
+    admin: '免行政費',
+    roam: '6GB 內地澳門數據・送 40 分鐘內地通話・送內地號碼',
+    note: '36 個月合約・免行政費・送 40 分鐘內地通話及內地號碼・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）',
+    tag: '120GB+內地號碼',
+  },
+  {
+    provider: '3HK 5G',
+    title: '3HK 5G 60GB 本地＋4GB 內地澳門＋社交媒體組合（36個月）',
+    type: '3HK 5G 電話計劃',
+    data: '60GB 本地 5G（其後無限 1Mbps）',
+    price: 88,
+    contract: '36 個月',
+    admin: '免行政費',
+    roam: '4GB 內地澳門數據・送 20 分鐘內地通話',
+    note: '36 個月合約・免行政費・送 20 分鐘內地通話・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）',
+    tag: '60GB+15大App免扣',
+  },
+];
+
+// ---------- 手機上台 PLAN（3HK 5G/4.5G ＋ CMHK 5G 優惠） ----------
 const mobilePlans = [
+  ...threehkMobilePlans,
   {
     provider: '中國移動香港 CMHK',
     title: '5G 本地 30GB 計劃（24個月）',

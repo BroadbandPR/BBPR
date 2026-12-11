@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v36) */
+/* Bundled Bilingual Engine + Shared Renderer (v37) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -91,6 +91,10 @@ if (typeof window.langSwitchHtml !== 'function') {
 
   // --- Property Types & Filter Values ---
   const VALUE_EN = {
+    '3HK 5G 電話計劃': '3HK 5G Mobile Plans',
+    '3HK 中港澳三地共用': '3HK HK-Macau-Mainland Shared',
+    '3HK 4.5G 電話計劃': '3HK 4.5G Mobile Plans',
+    '免行政費': 'Admin Fee Waived',
     '5G本地優惠': '5G Local Plans',
     '5G一卡兩地（中港）': '5G 1-Card-2-Places (HK-Mainland)',
     '5G大中華（中港澳台）': '5G Greater China (HK-Macau-Mainland-TW)',
@@ -150,7 +154,26 @@ if (typeof window.langSwitchHtml !== 'function') {
   const EXACT_TEXT_EN = {
     // Tags
 
-    // CMHK Home Broadband & 5G Mobile Plans
+// 3HK 5G/4.5G Mobile Plans
+    '3HK 5G 電話計劃': '3HK 5G Mobile Plans',
+    '3HK 中港澳三地共用': '3HK HK-Macau-Mainland Shared',
+    '3HK 4.5G 電話計劃': '3HK 4.5G Mobile Plans',
+    '100GB+內地號碼': '100GB + Mainland No.',
+    '中港澳70GB': 'HK-Macau-Mainland 70GB',
+    '4.5G 20GB': '4.5G 20GB',
+    '4.5G 入門$48': '4.5G Starter $48',
+    '30GB+15大App免扣': '30GB + 15 Social Apps',
+    '120GB+內地號碼': '120GB + Mainland No.',
+    '60GB+15大App免扣': '60GB + 15 Social Apps',
+    '3HK 5G 100GB 本地＋10GB 內地澳門＋社交媒體組合（36個月）': '3HK 5G 100GB Local + 10GB Mainland/Macau + Social Media Pack (36-Mo)',
+    '3HK 5G 中港澳三地共用 70GB 計劃（24個月）': '3HK 5G HK-Macau-Mainland 70GB Shared Plan (24-Mo)',
+    '3HK 4.5G 20GB 本地計劃（24個月）': '3HK 4.5G 20GB Local Plan (24-Mo)',
+    '3HK 4.5G 10GB 本地計劃（24個月）': '3HK 4.5G 10GB Local Plan (24-Mo)',
+    '3HK 5G 30GB 本地＋3GB 內地澳門＋社交媒體組合（24個月）': '3HK 5G 30GB Local + 3GB Mainland/Macau + Social Media Pack (24-Mo)',
+    '3HK 5G 120GB 本地＋6GB 內地澳門＋社交媒體組合（36個月）': '3HK 5G 120GB Local + 6GB Mainland/Macau + Social Media Pack (36-Mo)',
+    '3HK 5G 60GB 本地＋4GB 內地澳門＋社交媒體組合（36個月）': '3HK 5G 60GB Local + 4GB Mainland/Macau + Social Media Pack (36-Mo)',
+
+
     '1000M 光纖寬頻送 3 個月 + Wi-Fi 7（36個月）': '1000M Fibre (3 Mos Free) + Wi-Fi 7 (36-Mo)',
     '平均$89.8+Wi-Fi 7': 'Avg $89.8 + Wi-Fi 7',
     '5G本地優惠': '5G Local Plans',
@@ -302,6 +325,20 @@ if (typeof window.langSwitchHtml !== 'function') {
     if (EXACT_TEXT_EN[s]) return EXACT_TEXT_EN[s];
 
     return s
+      .replace(/(\d+GB) 本地 5G（其後無限 (\d+Mbps)）/g, '$1 Local 5G (Thereafter unlimited $2)')
+      .replace(/(\d+GB) 本地（其後無限 (\d+Mbps)）/g, '$1 Local (Thereafter unlimited $2)')
+      .replace(/(\d+GB) 中港澳共用 5G（其後無限 (\d+Mbps)）/g, '$1 HK-Macau-Mainland Shared 5G (Thereafter unlimited $2)')
+      .replace(/(\d+GB) 內地澳門數據・送 (\d+) 分鐘內地通話・送內地號碼/g, '$1 Mainland/Macau Data · Free $2 Mainland Voice Mins · Free Mainland No.')
+      .replace(/中港澳 (\d+GB) 共用・包 (\d+) 分鐘內地澳門通話/g, 'HK-Macau-Mainland $1 Shared · $2 Mainland/Macau Voice Mins')
+      .replace(/(\d+GB) 內地澳門數據・包社交媒體組合/g, '$1 Mainland/Macau Data · Social Media Pack')
+      .replace(/(\d+GB) 內地澳門數據・送 (\d+) 分鐘內地通話/g, '$1 Mainland/Macau Data · Free $2 Mainland Voice Mins')
+      .replace(/本地 4\.5G 計劃/g, 'Local 4.5G Plan')
+      .replace(/24 個月合約・本地 (\d+GB) 數據其後 (\d+Mbps) 任用・免行政費/g, '24-mo contract · $1 local data thereafter unlimited $2 · Admin fee waived')
+      .replace(/免行政費・送 (\d+) 分鐘內地通話及內地號碼・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney\+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）/g, 'Admin fee waived · Free $1 Mainland voice mins & Mainland No. · Social Media Pack (15 popular apps data usage excluded from base quota: YouTube, Netflix, Disney+, Apple TV, HMVOD, myTV SUPER, Facebook, Instagram, WhatsApp, Douyin, WeChat, Signal, LINE, etc.)')
+      .replace(/中港澳三地共用 (\d+GB) 5G 數據（其後無限 (\d+Mbps)）・包 (\d+) 分鐘內地澳門通話・免行政費/g, 'HK-Macau-Mainland $1 shared 5G data (thereafter unlimited $2) · $3 Mainland/Macau voice mins · Admin fee waived')
+      .replace(/24 個月合約・免行政費・包 (\d+GB) 內地澳門數據・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney\+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）/g, '24-mo contract · Admin fee waived · $1 Mainland/Macau data · Social Media Pack (15 popular apps data usage excluded from base quota: YouTube, Netflix, Disney+, Apple TV, HMVOD, myTV SUPER, Facebook, Instagram, WhatsApp, Douyin, WeChat, Signal, LINE, etc.)')
+      .replace(/36 個月合約・免行政費・送 (\d+) 分鐘內地通話及內地號碼・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney\+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）/g, '36-mo contract · Admin fee waived · Free $1 Mainland voice mins & Mainland No. · Social Media Pack (15 popular apps data usage excluded from base quota: YouTube, Netflix, Disney+, Apple TV, HMVOD, myTV SUPER, Facebook, Instagram, WhatsApp, Douyin, WeChat, Signal, LINE, etc.)')
+      .replace(/36 個月合約・免行政費・送 (\d+) 分鐘內地通話・包社交媒體組合（15大熱門 App 任用數據不扣本身數據：YouTube、Netflix、Disney\+、Apple TV、HMVOD、myTV SUPER、Facebook、Instagram、WhatsApp、抖音、WeChat、Signal、LINE 等）/g, '36-mo contract · Admin fee waived · Free $1 Mainland voice mins · Social Media Pack (15 popular apps data usage excluded from base quota: YouTube, Netflix, Disney+, Apple TV, HMVOD, myTV SUPER, Facebook, Instagram, WhatsApp, Douyin, WeChat, Signal, LINE, etc.)')
       .replace(/原價 HK\$(\d+)／月（豁免 (\d+) 個月月費）/g, 'Orig. HK$$1/mo ($2 mos waived)')
       .replace(/連 Wi-Fi 7 Router（需歸還）\+ 12個月 myTV SUPER 基本版/g, 'Wi-Fi 7 Router (Return required) + 12-Mo myTV SUPER Basic')
       .replace(/免 3 個月月費後平均 \$89\.8／月，送 myTV SUPER 基本版 12 個月（服務完後自動取消），支援先安裝後生效；⚠️ 每個地址唔同，有啲地址唔包 Wi-Fi 7 Router，實際以按地址核實為準。/g, 'Avg $89.8/mo after 3 waived months; includes 12-mo myTV SUPER Basic (auto-cancels on expiry) & Install First, Activate Later. ⚠️ Varies by address — some addresses do not include Wi-Fi 7 Router.')
