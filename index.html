@@ -16,16 +16,16 @@
 <meta property="og:url" content="https://broadbandpricerite.com/">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BroadbandPriceRite 香港至抵寬頻報價網", "url": "https://broadbandpricerite.com/", "description": "2026 香港家居寬頻比較、寬頻報價、寬頻優惠及香港光纖入屋上網計劃格價平台。"}</script>
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=45"></script>
-<script src="estates-data.js?v=45"></script>
-<script src="data.js?v=45"></script>
-<script src="i18n.js?v=45"></script>
-<script src="app.js?v=45"></script>
+<script src="brand.js?v=43"></script>
+<script src="estates-data.js?v=43"></script>
+<script src="data.js?v=43"></script>
+<script src="i18n.js?v=43"></script>
+<script src="app.js?v=43"></script>
 <script>
 const allHomePlans = Object.values(companyPlans).flatMap((c) => c.plans);
 
@@ -196,6 +196,7 @@ const body = () => {
 
   ${logoMarquee()}
 
+  <div style="margin-top:24px">${promoTrustBanner()}</div>
   ${section({ id: 'featured', alt: true,
     eyebrow: en ? 'Monthly Featured Picks' : '本月精選王牌',
     title: en ? 'Most Popular Home Broadband Offers' : '最受歡迎家居寬頻優惠',
@@ -203,7 +204,6 @@ const body = () => {
       ? 'Handpicked entry and ultra-fast plans across major Hong Kong carriers. Click below to filter all plans by property type or visit individual provider pages.'
       : '為你精選各大電訊商最抵入門及極速方案。想睇齊全部計劃或按屋苑類型篩選，可按下方按鈕進入完整比較頁或各公司專頁。',
     children: `
-      ${promoTrustBanner()}
       <div class="home-carousel-wrap" data-carousel="featCarousel">
         <div class="home-carousel-bar">
           <span class="hc-hint">${en ? '← Swipe or drag horizontally to browse all 6 featured offers →' : '← 左右撥動或拖曳瀏覽全部 6 個精選優惠 →'}</span>
@@ -246,7 +246,7 @@ const body = () => {
           </div>
         </div>
         <div class="home-swipe-track" id="mobCarousel">
-          ${mobilePlans.slice(0, 8).map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇' })).join('')}
+          [...new Map(mobilePlans.map((m) => [m.provider, m])).values()].map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇' })).join('')
         </div>
       </div>
       <div style="text-align:center;margin-top:20px">
@@ -292,33 +292,33 @@ const body = () => {
     }).join('')}</div></div>` })}
 
   ${section({ id: 'about-bbpr', alt: true,
-    eyebrow: en ? 'About BBPR & How It Works' : '關於 BBPR 與申請流程',
-    title: en ? 'BroadbandPriceRite: One-Stop HK Telecom Comparison & Verified Application' : '認識 BBPR：全港寬頻及手機格價與申請一覽',
+    eyebrow: en ? 'About BBPR' : '認識 BBPR',
+    title: en ? 'Compare HK Broadband & Mobile Plans Simply' : '一頁睇晒全港寬頻及手機計劃重點',
     desc: en
-      ? 'BroadbandPriceRite (BBPR) gathers reference broadband and 5G mobile rates across major Hong Kong carriers so you can compare key terms on one screen and verify exact address coverage with our certified direct staff.'
-      : 'BroadbandPriceRite（BBPR）整合香港主要電訊商嘅家居光纖、村屋 5G、商業寬頻及手機上台參考月費，等你可以喺一頁之內對比關鍵條款，再由本網站已認證直屬銷售代表一對一核實地址覆蓋及安排安裝。',
+      ? 'BroadbandPriceRite (BBPR) organizes reference plans across Hong Kong carriers with clear pricing, contract terms, and verified staff support.'
+      : 'BroadbandPriceRite（BBPR）整合香港各大電訊商寬頻及手機參考計劃，幫你快速對比月費、網速、數據同合約期。',
     children: `
       <div class="bbpr-unified-box">
         <div class="bbpr-u-grid">
           <div class="bbpr-u-item">
-            <span class="bbpr-u-num">01</span>
+            <span class="bbpr-u-ic" aria-hidden="true">📊</span>
             <div>
-              <h3>${en ? 'Cross-Carrier Reference Rates & Real Averages' : '跨台整合參考價與真實平均月費'}</h3>
-              <p>${en ? 'Compare HGC, HKBN, Netvigator, i-CABLE, CMHK & 3HK side-by-side — with waived months, installation rules, and router return terms clearly listed.' : '同場對比 HGC、HKBN、網上行、有線寬頻、CMHK 及 3HK 最新參考方案，清晰標明折實平均月費、合約期、安裝費安排及路由器歸還細則。'}</p>
+              <h3>${en ? 'Clear Price & Data Comparison' : '價錢、網速及數據一目了然'}</h3>
+              <p>${en ? 'Side-by-side reference rates, average prices, contract lengths, and roaming/router perks across major HK carriers.' : '集中比較各大台參考月費、折實平均價、合約期、數據用量及漫遊／路由器禮遇，唔使逐間慢慢搵。'}</p>
             </div>
           </div>
           <div class="bbpr-u-item">
-            <span class="bbpr-u-num">02</span>
+            <span class="bbpr-u-ic" aria-hidden="true">🏠</span>
             <div>
-              <h3>${en ? 'Pick Service Type & Check Building Address' : '先選服務類型，再按屋苑地址篩選'}</h3>
-              <p>${en ? 'Select Home Broadband, Village/5G, Business, or Mobile Plans above, enter your estate or street name, and narrow down matching reference plans immediately.' : '於頂部搜尋欄揀選所需服務類別並輸入屋苑或街道名稱，即時篩選貼合你物業類型（公屋、居屋、私樓、村屋或商廈）嘅參考計劃。'}</p>
+              <h3>${en ? 'Filter by Need & Address' : '按需要及屋苑地址快速揀選'}</h3>
+              <p>${en ? 'Select Home, Village/5G, Business, or Mobile plans and check address coverage before committing.' : '先揀服務類型或輸入屋苑地址，快速鎖定合適方案，再按實際地址及條款核實。'}</p>
             </div>
           </div>
           <div class="bbpr-u-item">
-            <span class="bbpr-u-num">03</span>
+            <span class="bbpr-u-ic" aria-hidden="true">💬</span>
             <div>
-              <h3>${en ? 'Direct Verified Staff Confirmation Before Activation' : '直屬認證專員核實覆蓋先正式登記'}</h3>
-              <p>${en ? 'Submit an enquiry via WhatsApp or our 30-second callback form. Our verified direct employees will confirm block coverage and installation dates — submitting an enquiry does not activate service automatically.' : '透過 WhatsApp 或 30 秒留電話表單聯絡本網站已認證直屬銷售代表（絕非外判中介），確認座數覆蓋及條款合適先安排安裝；提交查詢並不會自動開通合約。'}</p>
+              <h3>${en ? 'Easy Enquiry & Application' : '簡單查詢及跟進申請'}</h3>
+              <p>${en ? 'Enquire via WhatsApp or the 30-second callback form — our verified sales team confirms details before activation.' : '撳 WhatsApp 或留電話即可查詢覆蓋與最新優惠，專員核實資料及安排後再跟進申請，查詢不等同即時開通。'}</p>
             </div>
           </div>
         </div>

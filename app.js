@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v45) */
+/* Bundled Bilingual Engine + Shared Renderer (v46) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -101,11 +101,17 @@ if (typeof window.langSwitchHtml !== 'function') {
     '3HK 中港澳三地共用': '3HK HK-Macau-Mainland Shared',
     '3HK 4.5G 電話計劃': '3HK 4.5G Mobile Plans',
     '免行政費': 'Admin Fee Waived',
+    '5G計劃': '5G Plans',
+    '4.5G計劃': '4.5G Plans',
+    '中港澳計劃': 'Mainland-HK-Macau Plans',
     '5G本地優惠': '5G Local Plans',
     '5G一卡兩地（中港）': '5G 1-Card-2-Places (HK-Mainland)',
     '5G大中華（中港澳台）': '5G Greater China (HK-Macau-Mainland-TW)',
     '豁免 $18 行政費': '$18 Admin Fee Waived',
     '豁免 $680 安裝費': '$680 Install Fee Waived',
+    '5G計劃': '5G Plans',
+    '4.5G計劃': '4.5G Plans',
+    '中港澳計劃': 'Mainland-HK-Macau Plans',
     '公屋/居屋': 'Public / HOS',
     '私樓': 'Private',
     '公屋/居屋・私樓': 'Public / HOS · Private',
@@ -182,6 +188,9 @@ if (typeof window.langSwitchHtml !== 'function') {
 
     '1000M 光纖寬頻送 3 個月 + Wi-Fi 7（36個月）': '1000M Fibre (3 Mos Free) + Wi-Fi 7 (36-Mo)',
     '平均$89.8+Wi-Fi 7': 'Avg $89.8 + Wi-Fi 7',
+    '5G計劃': '5G Plans',
+    '4.5G計劃': '4.5G Plans',
+    '中港澳計劃': 'Mainland-HK-Macau Plans',
     '5G本地優惠': '5G Local Plans',
     '5G一卡兩地（中港）': '5G 1-Card-2-Places (HK-Mainland)',
     '5G大中華（中港澳台）': '5G Greater China (HK-Macau-Mainland-TW)',
@@ -874,7 +883,7 @@ function verifiedStaffBadge(variant = 'light', companyName = '') {
         ? `Our sales representatives handling ${escHtml(coEn)} enquiries are direct employees and officially verified — never third-party brokers.`
         : 'All sales representatives on this website are direct employees and officially verified for 1-on-1 coverage checks & installation.')
     : (companyName
-        ? `本網站負責「${escHtml(companyName)}」查詢之銷售代表均為直屬員工並已通過官方認證，絕非外判中介。`
+        ? `本網站負責「${escHtml(companyName)}」查詢之銷售代表均為直屬員工並已通過官方認證。`
         : '本網站所有銷售代表均為直屬員工並已通過官方認證，一對一免費核實覆蓋及安排安裝。');
 
   if (variant === 'hero') {
@@ -1097,10 +1106,10 @@ function mobileBottomNav(current) {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`
     },
     {
-      href: 'business.html',
-      label: en ? 'Business' : '商業寬頻',
-      match: ['business.html'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>`
+      href: 'mobile.html',
+      label: en ? 'Mobile Plans' : '手機plan',
+      match: ['mobile.html'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>`
     },
   ];
   const waMsg = en
@@ -1330,12 +1339,7 @@ const searchBox = () => {
       <div class="suggest-list" id="suggestList" role="listbox"></div>
     </div>
 
-    <div class="chips"><small>${en ? 'Popular Estates:' : '熱門屋苑：'}</small>
-      ${chipsList.map((n) => {
-        const disp = en ? txEstateLabel(n) : n;
-        return `<button type="button" class="chip" onclick="pickAddress('${escHtml(disp)}')">${escHtml(disp)}</button>`;
-      }).join('')}
-    </div>
+
 
     <div class="search-actions">
       <button type="button" class="btn-plan" onclick="goToPlans()">${en ? 'View Plans →' : '睇計劃 →'}</button>

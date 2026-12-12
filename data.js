@@ -687,7 +687,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 5G 100GB 本地＋10GB 內地澳門＋社交媒體組合（36個月）',
-    type: '3HK 5G 電話計劃',
+    type: '中港澳計劃',
     data: '100GB 本地 5G（其後無限 1Mbps）',
     price: 105,
     contract: '36 個月',
@@ -699,7 +699,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 5G 中港澳三地共用 70GB 計劃（24個月）',
-    type: '3HK 中港澳三地共用',
+    type: '中港澳計劃',
     data: '70GB 中港澳共用 5G（其後無限 1Mbps）',
     price: 158,
     contract: '24 個月',
@@ -711,7 +711,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 4.5G 20GB 本地計劃（24個月）',
-    type: '3HK 4.5G 電話計劃',
+    type: '4.5G計劃',
     data: '20GB 本地（其後無限 128Mbps）',
     price: 58,
     contract: '24 個月',
@@ -723,7 +723,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 4.5G 10GB 本地計劃（24個月）',
-    type: '3HK 4.5G 電話計劃',
+    type: '4.5G計劃',
     data: '10GB 本地（其後無限 128Mbps）',
     price: 48,
     contract: '24 個月',
@@ -735,7 +735,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 5G 30GB 本地＋3GB 內地澳門＋社交媒體組合（24個月）',
-    type: '3HK 5G 電話計劃',
+    type: '中港澳計劃',
     data: '30GB 本地 5G（其後無限 1Mbps）',
     price: 78,
     contract: '24 個月',
@@ -747,7 +747,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 5G 120GB 本地＋6GB 內地澳門＋社交媒體組合（36個月）',
-    type: '3HK 5G 電話計劃',
+    type: '中港澳計劃',
     data: '120GB 本地 5G（其後無限 1Mbps）',
     price: 118,
     contract: '36 個月',
@@ -759,7 +759,7 @@ const threehkMobilePlans = [
   {
     provider: '3HK 5G',
     title: '3HK 5G 60GB 本地＋4GB 內地澳門＋社交媒體組合（36個月）',
-    type: '3HK 5G 電話計劃',
+    type: '中港澳計劃',
     data: '60GB 本地 5G（其後無限 1Mbps）',
     price: 88,
     contract: '36 個月',
@@ -775,7 +775,7 @@ const hgcMobilePlans = [
   {
     provider: 'HGC Mobile',
     title: 'HGC Mobile 5G 30GB 本地＋4GB 內地澳門＋任用社交組合（30個月・免 6 個月）',
-    type: 'HGC Mobile 5G 計劃',
+    type: '中港澳計劃',
     data: '30GB 本地 5G（其後 1M 無限上網）',
     avgPrice: 78.4,
     price: 98,
@@ -793,7 +793,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 5G 30GB 轉台計劃（30個月・平均 $99）',
-    type: '5G 轉台優惠',
+    type: '中港澳計劃',
     data: '5G 30GB（其後 1Mbps 任用）',
     avgPrice: 99,
     price: 119,
@@ -807,7 +807,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 5G 60GB 轉台計劃（30個月・平均 $139）',
-    type: '5G 轉台優惠',
+    type: '中港澳計劃',
     data: '5G 60GB（其後 1Mbps 任用）',
     avgPrice: 139,
     price: 159,
@@ -821,7 +821,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 5G 110GB 轉台計劃（36個月・平均 $187）',
-    type: '5G 轉台優惠',
+    type: '中港澳計劃',
     data: '5G 110GB（其後 1Mbps 任用）',
     avgPrice: 187,
     price: 204,
@@ -835,7 +835,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 5G 110GB 中澳通話轉台計劃（36個月・平均 $234）',
-    type: '5G 轉台優惠',
+    type: '中港澳計劃',
     data: '5G 110GB（其後 1Mbps 任用）',
     avgPrice: 234,
     price: 251,
@@ -849,7 +849,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 4.5G 全速 20GB 月費計劃（24個月）',
-    type: '4.5G 月費計劃',
+    type: '4.5G計劃',
     data: '4.5G 全速 20GB（其後 FUP 任用）',
     price: 158,
     contract: '24 個月',
@@ -861,7 +861,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 4.5G 最高 42Mbps 14GB 月費計劃（30個月）',
-    type: '4.5G 月費計劃',
+    type: '4.5G計劃',
     data: '最高 42Mbps・14GB（其後 FUP 任用）',
     price: 100,
     contract: '30 個月',
@@ -873,7 +873,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 4.5G 最高 42Mbps 15GB 月費計劃（30個月）',
-    type: '4.5G 月費計劃',
+    type: '4.5G計劃',
     data: '最高 42Mbps・15GB（其後 2Mbps 任用）',
     price: 79,
     contract: '30 個月',
@@ -885,7 +885,7 @@ const smartoneMobilePlans = [
   {
     provider: 'SmarTone',
     title: 'SmarTone 4.5G 最高 42Mbps 10GB 月費計劃（24個月）',
-    type: '4.5G 月費計劃',
+    type: '4.5G計劃',
     data: '最高 42Mbps・10GB（其後 128kbps 任用）',
     price: 79,
     contract: '24 個月',
@@ -904,7 +904,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 本地 30GB 計劃（24個月）',
-    type: '5G本地優惠',
+    type: '5G計劃',
     data: '30GB（其後無限 1Mbps）',
     price: 98,
     contract: '24 個月',
@@ -916,7 +916,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 本地 50GB 計劃（36個月・免 6 個月）',
-    type: '5G本地優惠',
+    type: '5G計劃',
     data: '50GB（其後無限 5Mbps）',
     avgPrice: 107.5,
     price: 129,
@@ -930,7 +930,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 本地 100GB 計劃（36個月・免 6 個月）',
-    type: '5G本地優惠',
+    type: '5G計劃',
     data: '100GB（其後無限 5Mbps）',
     avgPrice: 124.2,
     price: 149,
@@ -944,7 +944,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 本地 200GB 計劃（36個月・免 6 個月）',
-    type: '5G本地優惠',
+    type: '5G計劃',
     data: '200GB（其後無限 5Mbps）',
     avgPrice: 165.8,
     price: 199,
@@ -958,7 +958,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 一卡兩地 30GB 中港共用計劃（24個月）',
-    type: '5G一卡兩地（中港）',
+    type: '中港澳計劃',
     data: '30GB 中港共用（其後本地無限 1Mbps）',
     price: 129,
     contract: '24 個月',
@@ -970,7 +970,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 一卡兩地 50GB 中港共用計劃（24個月・免 1 個月）',
-    type: '5G一卡兩地（中港）',
+    type: '中港澳計劃',
     data: '50GB 中港共用（其後本地無限 1Mbps）',
     avgPrice: 142.8,
     price: 149,
@@ -984,7 +984,7 @@ const mobilePlans = [
   {
     provider: '中國移動香港 CMHK',
     title: '5G 大中華 50GB 中港澳台共用計劃（24個月・免 1 個月＋送一卡兩號）',
-    type: '5G大中華（中港澳台）',
+    type: '中港澳計劃',
     data: '50GB 中港澳台共用（其後本地無限 1Mbps）',
     avgPrice: 171.5,
     price: 179,
