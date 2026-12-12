@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v37) */
+/* Bundled Bilingual Engine + Shared Renderer (v38) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -70,6 +70,7 @@ if (typeof window.langSwitchHtml !== 'function') {
   // --- Provider Names ---
   const PROVIDER_EN = {
     'HGC 環電': 'HGC Broadband',
+    'HGC Mobile': 'HGC Mobile',
     'HGC 環電寬頻': 'HGC Broadband',
     'HGC 環電村屋光纖': 'HGC Village Fibre',
     'HGC 環電商業寬頻': 'HGC Business Fibre',
@@ -91,6 +92,8 @@ if (typeof window.langSwitchHtml !== 'function') {
 
   // --- Property Types & Filter Values ---
   const VALUE_EN = {
+    'HGC Mobile 5G 計劃': 'HGC Mobile 5G Plan',
+    '免 $28 行政費': '$28 Admin Fee Waived',
     '3HK 5G 電話計劃': '3HK 5G Mobile Plans',
     '3HK 中港澳三地共用': '3HK HK-Macau-Mainland Shared',
     '3HK 4.5G 電話計劃': '3HK 4.5G Mobile Plans',
@@ -325,6 +328,10 @@ if (typeof window.langSwitchHtml !== 'function') {
     if (EXACT_TEXT_EN[s]) return EXACT_TEXT_EN[s];
 
     return s
+      .replace(/30GB 本地 5G（其後 1M 無限上網）/g, '30GB Local 5G (Thereafter unlimited 1Mbps)')
+      .replace(/原價 HK\$98／月 × 30個月（免第10, 12, 14, 16, 18, 20個月共 6 個月月費）/g, 'Orig. HK$98/mo × 30-Mo (6 mos free: Months 10, 12, 14, 16, 18 & 20)')
+      .replace(/每月 4GB 內地／澳門數據 \+ 每月 10 分鐘內地／澳門通話/g, '4GB Mainland/Macau Data/mo + 10 Mainland/Macau Voice Mins/mo')
+      .replace(/簽約 30 個月免 6 個月月費（第 10, 12, 14, 16, 18, 20 個月），平均月費 \$78\.4・免 \$28 行政費・每月 3,000 分鐘本地通話＋額外每月 10 分鐘內地通話・送每月 4GB 內地／澳門數據及 10 分鐘內地／澳門通話・送任用社交組合\*（YouTube、Netflix、Disney\+、Apple TV、hmvod、myTV SUPER、Facebook、Instagram、WhatsApp、WeChat、Signal、LINE、Zoom、Teams、抖音共 15 個 Apps，不包括下載）/g, '30-month contract with 6 months waived (Months 10, 12, 14, 16, 18 & 20), effective avg $78.4/mo · $28 admin fee waived · 3,000 local mins/mo + 10 extra Mainland mins/mo · Free 4GB Mainland/Macau data & 10 Mainland/Macau mins/mo · Free Unlimited Social Pack* (15 apps: YouTube, Netflix, Disney+, Apple TV, hmvod, myTV SUPER, Facebook, Instagram, WhatsApp, WeChat, Signal, LINE, Zoom, Teams, Douyin — excludes downloads)')
       .replace(/(\d+GB) 本地 5G（其後無限 (\d+Mbps)）/g, '$1 Local 5G (Thereafter unlimited $2)')
       .replace(/(\d+GB) 本地（其後無限 (\d+Mbps)）/g, '$1 Local (Thereafter unlimited $2)')
       .replace(/(\d+GB) 中港澳共用 5G（其後無限 (\d+Mbps)）/g, '$1 HK-Macau-Mainland Shared 5G (Thereafter unlimited $2)')
@@ -795,6 +802,19 @@ function verifiedStaffBadge(variant = 'light', companyName = '') {
     <span class="vs-icon">${SHIELD_CHECK_SVG}</span>
     <span class="vs-tag">${en ? 'Officially Verified · Direct Staff' : '官方認證・直屬員工'}</span>
     <span class="vs-text">${scopeText}</span>
+  </div>`;
+}
+
+
+/* ---------- 專頁頂部 Hero 區專屬 WhatsApp 查詢按鈕（放於認證徽章下方） ---------- */
+function heroWaCta(zhLabel, enLabel, zhMsg, enMsg) {
+  const en = isEn();
+  const label = en ? (enLabel || 'WhatsApp Verified Sales Rep for Instant Quote') : (zhLabel || 'WhatsApp 已認證銷售代表即時報價');
+  const msg = en
+    ? (enMsg || 'Hi, I would like to enquire about the latest plans and coverage.')
+    : (zhMsg || '你好，我想向已認證銷售代表查詢最新計劃及覆蓋。');
+  return `<div class="hero-wa-row">
+    <a class="btn-wa hero-wa-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_SVG} <span>${escHtml(label)}</span></a>
   </div>`;
 }
 

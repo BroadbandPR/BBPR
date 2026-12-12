@@ -2003,3 +2003,35 @@ header nav.main .btn-wa:hover {
     color: var(--grey);
   }
 }
+
+
+/* ---------- 專頁頂部 Hero 區專屬 WhatsApp 行動按鈕 ---------- */
+.hero-wa-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hero-wa-btn {
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(18, 161, 80, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+.hero-wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(18, 161, 80, 0.45);
+}
+@media (max-width: 760px) {
+  .hero-wa-row {
+    margin-top: 14px;
+  }
+  .hero-wa-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+}

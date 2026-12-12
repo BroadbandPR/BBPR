@@ -770,8 +770,27 @@ const threehkMobilePlans = [
   },
 ];
 
-// ---------- 手機上台 PLAN（3HK 5G/4.5G ＋ CMHK 5G 優惠） ----------
+// ---------- HGC Mobile 5G 手機上台 PLAN ----------
+const hgcMobilePlans = [
+  {
+    provider: 'HGC Mobile',
+    title: 'HGC Mobile 5G 30GB 本地＋4GB 內地澳門＋任用社交組合（30個月・免 6 個月）',
+    type: 'HGC Mobile 5G 計劃',
+    data: '30GB 本地 5G（其後 1M 無限上網）',
+    avgPrice: 78.4,
+    price: 98,
+    origLabel: '原價 HK$98／月 × 30個月（免第10, 12, 14, 16, 18, 20個月共 6 個月月費）',
+    contract: '30 個月',
+    admin: '免 $28 行政費',
+    roam: '每月 4GB 內地／澳門數據 + 每月 10 分鐘內地／澳門通話',
+    note: '簽約 30 個月免 6 個月月費（第 10, 12, 14, 16, 18, 20 個月），平均月費 $78.4・免 $28 行政費・每月 3,000 分鐘本地通話＋額外每月 10 分鐘內地通話・送每月 4GB 內地／澳門數據及 10 分鐘內地／澳門通話・送任用社交組合*（YouTube、Netflix、Disney+、Apple TV、hmvod、myTV SUPER、Facebook、Instagram、WhatsApp、WeChat、Signal、LINE、Zoom、Teams、抖音共 15 個 Apps，不包括下載）',
+    tag: '免6個月・平均$78.4',
+  },
+];
+
+// ---------- 手機上台 PLAN（HGC Mobile ＋ 3HK 5G/4.5G ＋ CMHK 5G 優惠） ----------
 const mobilePlans = [
+  ...hgcMobilePlans,
   ...threehkMobilePlans,
   {
     provider: '中國移動香港 CMHK',

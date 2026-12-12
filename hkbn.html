@@ -10,15 +10,15 @@
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/hkbn.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=37"></script>
-<script src="data.js?v=37"></script>
-<script src="i18n.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<script src="brand.js?v=38"></script>
+<script src="data.js?v=38"></script>
+<script src="i18n.js?v=38"></script>
+<script src="app.js?v=38"></script>
 <script>
 const compInfo = companyPlans.hkbn;
 const compFaqsZh = [{"q": "香港寬頻 HKBN 平均月費 $89.8 係點計出嚟？", "a": "原價每月 $98 簽 36 個月合約並送 3 個月月費（實際只需付 33 個月），總支出攤分 36 個月即平均每月 $89.8。"}, {"q": "HKBN 計劃送嘅路由器完約後使唔使歸還？", "a": "指定送贈計劃（如 TP-Link BE220、BE230 或 Deco BE25 兩件裝）合約期滿後毋須歸還，詳細條款會在登記前確認。"}, {"q": "咩係「365 天彈性生效日期」？", "a": "適合現有寬頻未到期或者新屋正在裝修嘅客人，可以先鎖定現時優惠，並安排最遲 365 日內先正式啟動服務同開始計費。"}];
@@ -50,6 +50,7 @@ const body = () => {
       </div>
       <p class="lead">${en ? "Available for selected Public Housing, HOS & Private estates with installation fee waived. 1000M averages $89.8/mo after free months, backed by an 80% speed guarantee." : "指定公屋、居屋及私樓適用，全線豁免安裝費。送 2 至 3 個月月費後 1000M 平均低至 $89.8／月，並設八成速度保證。"}</p>
       ${verifiedStaffBadge('hero', compInfo.name)}
+      ${heroWaCta('WhatsApp 查 HKBN 屋苑覆蓋及送月費優惠', 'WhatsApp HKBN Coverage & Free-Month Offers', '你好，我想向已認證銷售代表查詢香港寬頻 HKBN 覆蓋同最新優惠。', 'Hi, I would like to check HKBN broadband coverage and latest offers for my address.')}
       <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
         <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
         <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>

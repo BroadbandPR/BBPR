@@ -10,15 +10,15 @@
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/icable.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=37"></script>
-<script src="data.js?v=37"></script>
-<script src="i18n.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<script src="brand.js?v=38"></script>
+<script src="data.js?v=38"></script>
+<script src="i18n.js?v=38"></script>
+<script src="app.js?v=38"></script>
 <script>
 const compInfo = companyPlans.icable;
 const compFaqsZh = [{"q": "有線寬頻 i-CABLE 公居屋 1000M 最平幾多錢？", "a": "有線寬頻 i-CABLE 公屋／居屋 1000M 光纖寬頻 48 個月合約低至 HK$68／月，36 個月合約 HK$88／月，兩者均全線豁免安裝費。"}, {"q": "有線寬頻有冇 2000M 光纖計劃？", "a": "有，公屋／居屋 2000M 光纖寬頻 36 個月合約為 HK$118／月，同樣豁免安裝費。"}, {"q": "點樣查詢我住嘅屋苑有冇有線寬頻覆蓋？", "a": "有線寬頻於全港傳統大型屋苑及公居屋部署成熟，歡迎直接 WhatsApp 提供屋苑名稱及座數免費核實覆蓋。"}];
@@ -50,6 +50,7 @@ const body = () => {
       </div>
       <p class="lead">${en ? "Public Housing & HOS 1000M ($68 / $88/mo) and 2000M ($118/mo) fibre-to-the-home plans with installation fee waived." : "收錄有線寬頻 i-CABLE 公屋及居屋 1000M（$68／$88）及 2000M（$118）光纖入屋計劃，全線豁免安裝費。"}</p>
       ${verifiedStaffBadge('hero', compInfo.name)}
+      ${heroWaCta('WhatsApp 查有線寬頻公居屋 $68 起覆蓋', 'WhatsApp i-CABLE Public/HOS Coverage Check', '你好，我想向已認證銷售代表查詢有線寬頻 i-CABLE 覆蓋同最新優惠。', 'Hi, I would like to check i-CABLE broadband coverage and latest offers for my address.')}
       <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
         <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
         <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
