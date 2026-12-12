@@ -1090,7 +1090,12 @@ footer { background: var(--navy-dark); color: #A9BCE0; padding: 48px 0 30px; fon
   background-repeat: no-repeat;
 }
 .hero-bg-plans {
-  background-image: linear-gradient(135deg, rgba(7, 29, 64, 0.86), rgba(11, 42, 91, 0.78)), url('https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=1600&q=80');
+  background-image: linear-gradient(135deg, rgba(7, 29, 64, 0.62), rgba(11, 42, 91, 0.50)), url('https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=1600&q=80');
+}
+.hero-bg-plans h1,
+.hero-bg-plans p.lead,
+.hero-bg-plans .hero-kicker {
+  text-shadow: 0 2px 10px rgba(7, 29, 64, 0.72);
 }
 .hero-bg-hgc {
   background-image: linear-gradient(135deg, rgba(120, 12, 32, 0.86), rgba(7, 29, 64, 0.84)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');

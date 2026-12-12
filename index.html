@@ -246,7 +246,7 @@ const body = () => {
           </div>
         </div>
         <div class="home-swipe-track" id="mobCarousel">
-          [...new Map(mobilePlans.map((m) => [m.provider, m])).values()].map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇' })).join('')
+          ${[...new Map(mobilePlans.map((m) => [m.provider, m])).values()].map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇' })).join('')}
         </div>
       </div>
       <div style="text-align:center;margin-top:20px">

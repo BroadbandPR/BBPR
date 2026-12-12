@@ -898,8 +898,6 @@ const smartoneMobilePlans = [
 
 // ---------- 手機上台 PLAN（SmarTone ＋ HGC Mobile ＋ 3HK 5G/4.5G ＋ CMHK 5G 優惠） ----------
 const mobilePlans = [
-  ...smartoneMobilePlans,
-  ...hgcMobilePlans,
   ...threehkMobilePlans,
   {
     provider: '中國移動香港 CMHK',
@@ -995,6 +993,8 @@ const mobilePlans = [
     note: '24 個月合約豁免 1 個月月費（平均約 $171.5／月）・免費送一卡兩號・50GB 中港澳台四地共用數據（其後本地無限 1Mbps）・每月 200 分鐘內地通話・無限本地通話・豁免 $18 行政費',
     tag: '送一卡兩號・四地共用',
   },
+  ...hgcMobilePlans,
+  ...smartoneMobilePlans,
 ];
 
 const mobileFaqs = [
