@@ -2432,3 +2432,83 @@ section.home-sec-mobile .sec-head p {
     font-size: 12.5px;
   }
 }
+
+
+/* ---------- 首頁左右撥動「寬頻格價攻略與電訊商實評」卡片 ---------- */
+.home-guide-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.home-guide-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sky);
+  box-shadow: var(--shadow-md);
+}
+.hg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.hg-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--navy-dark);
+  line-height: 1.38;
+  margin: 0;
+}
+.hg-title a:hover {
+  color: var(--sky-d);
+}
+.hg-summary {
+  font-size: 13.5px;
+  color: var(--grey);
+  line-height: 1.62;
+  margin: 0;
+  flex: 1;
+}
+.hg-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.hg-btn-read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #EBF2FC;
+  color: var(--navy);
+  border: 1px solid #C8DAF5;
+}
+.hg-btn-read:hover {
+  background: #DCE9FA;
+}
+.hg-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff !important;
+}
+.hg-btn-wa:hover {
+  background: var(--green-d);
+}

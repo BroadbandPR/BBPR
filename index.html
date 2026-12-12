@@ -254,6 +254,56 @@ const body = () => {
       </div>
     ` })}
 
+  ${section({ id: 'home-guides',
+    eyebrow: en ? 'Price Comparison Guides' : '格價攻略精選',
+    title: en ? 'Broadband Price Guides & Provider Reviews' : '寬頻格價攻略與電訊商實評',
+    desc: en
+      ? 'Compare real costs, contract terms, and HGC / HKBN / Netvigator / i-CABLE offers before signing up.'
+      : '睇清各大台月費細節、平均價計法及 HGC、HKBN、網上行等實評，揀啱先按 WhatsApp 查詢。',
+    children: `
+      <div class="home-carousel-wrap" data-carousel="guideCarousel">
+        <div class="home-carousel-bar">
+          <span class="hc-hint">${en ? '← Swipe or drag horizontally to browse comparison guides →' : '← 左右撥動或拖曳瀏覽格價攻略文章 →'}</span>
+          <div class="hc-btns">
+            <button type="button" class="hc-btn" aria-label="${en ? 'Previous' : '上一頁'}" onclick="slideCarousel('guideCarousel', -1)">‹</button>
+            <button type="button" class="hc-btn" aria-label="${en ? 'Next' : '下一頁'}" onclick="slideCarousel('guideCarousel', 1)">›</button>
+          </div>
+        </div>
+        <div class="home-swipe-track" id="guideCarousel">
+          ${[
+            'article-hgc-review-2026',
+            'article-fiber-isp-comparison-2026',
+            'article-hkbn-vs-hgc-2026',
+            'article-hidden-terms',
+            'article-2500m-showdown-2026',
+            'article-street-booth-vs-online'
+          ].map((sl) => {
+            const rawArt = guideArticles.find((a) => a.slug === sl);
+            if (!rawArt) return '';
+            const art = en ? txGuideArt(rawArt) : rawArt;
+            const waArtMsg = en
+              ? `Hi, I just read "${art.title}" and would like to check coverage and latest quotes for my address.`
+              : `你好，我睇緊《${art.title}》格價攻略，想向已認證銷售代表免費查詢我屋苑嘅最新寬頻覆蓋同報價。`;
+            return `<article class="home-guide-card">
+              <div class="hg-top">
+                <span class="guide-cat-pill">${escHtml(art.tag || art.category)}</span>
+                <small>${escHtml(art.readTime || '')}</small>
+              </div>
+              <h3 class="hg-title"><a href="${withLangUrl(art.slug + '.html')}">${escHtml(art.title)}</a></h3>
+              <p class="hg-summary">${escHtml(art.summary)}</p>
+              <div class="hg-actions">
+                <a class="hg-btn-read" href="${withLangUrl(art.slug + '.html')}">${en ? 'Read Guide →' : '閱讀全文 →'}</a>
+                <a class="hg-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waArtMsg)}" target="_blank" rel="noopener">${WA_SVG} ${en ? 'WhatsApp Quote' : 'WhatsApp 查報價'}</a>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <a class="btn-all-plans" href="${withLangUrl('guides.html')}">${en ? `Browse All ${guideArticles.length} Broadband Guides →` : `瀏覽全部 ${guideArticles.length} 篇寬頻攻略百科 →`}</a>
+      </div>
+    ` })}
+
   ${section({ id: 'callback', children: quickCallbackForm('家居寬頻（跨台比較）') })}
 
   ${section({ id: 'categories',
