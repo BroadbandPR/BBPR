@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v38) */
+/* Bundled Bilingual Engine + Shared Renderer (v39) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -707,6 +707,70 @@ function header(current) {
   </div></header>`;
 }
 
+/* ---------- 頁尾資訊彈窗／展開區：BBPR 是甚麼、免責聲明、私隱條例（支援 中 / EN） ---------- */
+const LEGAL_DOCS = {
+  about: {
+    titleZh: 'BBPR 是甚麼（BroadbandPriceRite 平台簡介）',
+    titleEn: 'What Is BBPR? (About BroadbandPriceRite)',
+    bodyZh: `<p><b>BroadbandPriceRite（簡稱 BBPR）</b>係香港家居寬頻、村屋／5G 寬頻、商業寬頻及 5G 手機上台月費格價參考平台，方便用戶喺同一頁對比各大電訊商（HGC 環電、香港寬頻 HKBN、網上行 Netvigator、有線寬頻 i-CABLE、中國移動香港 CMHK、3HK 等）嘅參考月費、合約期、安裝費安排及路由器／娛樂組合禮遇。</p>
+    <p>本網站為獨立格價平台，並非電訊商官方網站，亦不直接簽發電訊合約；所有查詢均由本網站已認證直屬銷售代表一對一協助核實覆蓋及跟進申請。</p>`,
+    bodyEn: `<p><b>BroadbandPriceRite (BBPR)</b> is a Hong Kong comparison reference platform for home fibre, village/5G broadband, business broadband, and 5G mobile plans — helping users compare reference monthly fees, contract terms, installation arrangements, and router or entertainment perks across HGC, HKBN, Netvigator, i-CABLE, CMHK, 3HK, and other providers.</p>
+    <p>BBPR operates as an independent comparison platform rather than an official carrier storefront; our verified direct sales representatives assist with coverage verification and application follow-up.</p>`,
+  },
+  disclaimer: {
+    titleZh: '免責聲明（Disclaimer）',
+    titleEn: 'Disclaimer',
+    bodyZh: `<p>本網站所刊登之所有月費、平均月費、贈品、現金券、路由器配置及覆蓋資訊均僅供一般參考，實際適用計劃、網速覆蓋、安裝工程安排及最終條款須以電訊供應商系統按具體安裝地址核實及正式合約為準。</p>
+    <p>部分地址或座數可能暫未有特定供應商光纖覆蓋，路由器是否附送或需於完約後歸還亦視乎個別計劃及地址而定。BBPR 及其直屬銷售代表不會就第三方網絡波動、供應商優惠臨時調整或非因本平台故意疏忽引致之損失承擔法律責任。</p>`,
+    bodyEn: `<p>All monthly rates, average prices, promotional gifts, vouchers, router inclusions, and coverage details displayed on this site are for general reference only. Actual plan eligibility, network coverage, installation feasibility, and final terms are subject to carrier system verification by address and the official service agreement.</p>
+    <p>Certain blocks, units, or village addresses may lack fibre coverage from specific providers, and router gifting vs. return rules vary by plan and address. BBPR and its direct sales representatives are not liable for carrier network fluctuations, mid-term promotional changes, or indirect losses.</p>`,
+  },
+  privacy: {
+    titleZh: '私隱條例（Privacy Policy）',
+    titleEn: 'Privacy Policy',
+    bodyZh: `<p>本網站尊重並依循香港《個人資料（私隱）條例》（第 486 章）處理用戶資料。當你透過 WhatsApp 或「30 秒留電話免費覆蓋查詢」提交聯絡電話、稱呼及查詢地址時，有關資料只會用作核實寬頻／5G／手機覆蓋、提供報價及跟進你所查詢之服務申請。</p>
+    <p>未經你同意，我哋唔會將你嘅個人資料出售予無關第三方；如欲查閱、更正或要求刪除你曾提交嘅查詢資料，請透過頁尾電郵或 WhatsApp 與我哋聯絡。</p>`,
+    bodyEn: `<p>We handle personal data in accordance with Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486). When you submit your phone number, name, or address via WhatsApp or the 30-second coverage check form, such details are used solely to verify coverage, provide quotes, and follow up on your requested enquiry.</p>
+    <p>We do not sell your personal data to unrelated third parties without your consent. To request access, correction, or deletion of your enquiry records, please contact us via the email or WhatsApp channel listed in the footer.</p>`,
+  },
+};
+
+function openLegalDoc(key) {
+  const doc = LEGAL_DOCS[key];
+  if (!doc) return;
+  const en = isEn();
+  let modal = document.getElementById('bbprLegalModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'bbprLegalModal';
+    modal.className = 'bbpr-modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeLegalDoc();
+    });
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `<div class="bbpr-modal-card">
+    <div class="bbpr-modal-head">
+      <h3>${escHtml(en ? doc.titleEn : doc.titleZh)}</h3>
+      <button type="button" class="bbpr-modal-close" aria-label="${en ? 'Close' : '關閉'}" onclick="closeLegalDoc()">✕</button>
+    </div>
+    <div class="bbpr-modal-body">${en ? doc.bodyEn : doc.bodyZh}</div>
+    <div class="bbpr-modal-tabs">
+      <button type="button" class="${key === 'about' ? 'on' : ''}" onclick="openLegalDoc('about')">${en ? 'What Is BBPR' : 'BBPR是甚麼'}</button>
+      <button type="button" class="${key === 'disclaimer' ? 'on' : ''}" onclick="openLegalDoc('disclaimer')">${en ? 'Disclaimer' : '免責聲明'}</button>
+      <button type="button" class="${key === 'privacy' ? 'on' : ''}" onclick="openLegalDoc('privacy')">${en ? 'Privacy Policy' : '私隱條例'}</button>
+    </div>
+  </div>`;
+  modal.classList.add('open');
+}
+
+function closeLegalDoc() {
+  const modal = document.getElementById('bbprLegalModal');
+  if (modal) modal.classList.remove('open');
+}
+
 const footer = () => {
   const en = isEn();
   const updatedStr = en ? 'Dec 2026' : site.updatedAt;
@@ -729,11 +793,12 @@ const footer = () => {
       <a href="${withLangUrl('5g-village.html')}">${en ? '3HK 5G Broadband' : '3HK 5G 寬頻'}</a>
       <a href="${withLangUrl('plans.html')}">${en ? 'All Home Fibre Plans' : '全部家居計劃篩選'}</a>
     </div>
-    <div class="ft-col"><h4>${en ? 'Coverage & Terms' : '覆蓋及條款'}</h4>
+    <div class="ft-col"><h4>${en ? 'About & Terms' : '關於與條款'}</h4>
+      <a href="#about-bbpr" onclick="event.preventDefault();openLegalDoc('about')">${en ? 'What Is BBPR' : 'BBPR是甚麼'}</a>
+      <a href="#disclaimer" onclick="event.preventDefault();openLegalDoc('disclaimer')">${en ? 'Disclaimer' : '免責聲明'}</a>
+      <a href="#privacy" onclick="event.preventDefault();openLegalDoc('privacy')">${en ? 'Privacy Policy' : '私隱條例'}</a>
       <a href="${withLangUrl('/estates/')}">${en ? 'HK Estate & Address Directory' : '全港地址及屋苑寬頻查詢'}</a>
-      <span>${en ? 'All listed monthly fees are for reference' : '頁內所有月費均為參考價'}</span>
-      <span>${en ? 'Coverage & offers subject to address check' : '實際報價按地址及覆蓋核實'}</span>
-      <span>${en ? 'Subject to carrier terms & conditions' : '優惠以供應商最終條款為準'}</span>
+      <span>${en ? 'Subject to carrier terms & address check' : '優惠以供應商最終條款及地址核實為準'}</span>
     </div>
   </div>
   <div class="footer-verified-bar">${SHIELD_CHECK_SVG}<span>${en

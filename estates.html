@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <link rel="icon" type="image/png" href="/logo-icon.png?v=14">
 <link rel="apple-touch-icon" sizes="284x284" href="/logo-icon.png?v=14">
-<link rel="stylesheet" href="/style.css?v=38">
+<link rel="stylesheet" href="/style.css?v=39">
 <style>
   .breadcrumb { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:#94A3B8; margin-bottom:12px; }
   .breadcrumb a { color:#BAE6FD; }
@@ -56,7 +56,7 @@
 <body>
 <div id="app"></div>
 
-<script src="/estates-data.js?v=38"></script>
+<script src="/estates-data.js?v=39"></script>
 <script>
 (function() {
   const SITE = {
@@ -542,7 +542,7 @@
       </div>
       <div class="ft-col"><h4>服務分類</h4>${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join('')}<a href="/new-estates.html">新建屋苑入伙優惠</a></div>
       <div class="ft-col"><h4>電訊公司專頁</h4><a href="/hgc.html">HGC 環電寬頻</a><a href="/hkbn.html">香港寬頻 HKBN</a><a href="/netvigator.html">網上行 Netvigator</a><a href="/icable.html">有線寬頻 i-CABLE</a><a href="/cmhk.html">中國移動香港 CMHK</a><a href="/5g-village.html">3HK 5G 寬頻</a><a href="/plans.html">全部家居計劃篩選</a></div>
-      <div class="ft-col"><h4>覆蓋及條款</h4><a href="/estates/">全港地址及屋苑寬頻查詢</a><span>頁內所有月費均為參考價</span><span>實際覆蓋及報價須按地址核實</span><span>優惠以供應商最終條款為準</span></div>
+      <div class="ft-col"><h4>覆蓋及條款</h4><a href="/index.html" onclick="if(window.openLegalDoc){event.preventDefault();openLegalDoc('about')}">BBPR是甚麼</a><a href="/index.html" onclick="if(window.openLegalDoc){event.preventDefault();openLegalDoc('disclaimer')}">免責聲明</a><a href="/index.html" onclick="if(window.openLegalDoc){event.preventDefault();openLegalDoc('privacy')}">私隱條例</a><a href="/estates/">全港地址及屋苑寬頻查詢</a><span>頁內所有月費均為參考價</span><span>實際覆蓋及報價須按地址核實</span><span>優惠以供應商最終條款為準</span></div>
     </div>
     <div class="footer-verified-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12.2l2.4 2.4 4.8-5.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>服務保證：</b>本網站所有銷售代表均為直屬員工及已認證，專責為客戶核實覆蓋、比較報價及安排官方安裝。</span></div>
     <div class="copy">© ${new Date().getFullYear()} ${SITE.name}（${SITE.domain}）．版權所有。<br>本網站為獨立格價平台，與頁內任何電訊供應商均無隸屬關係。所有商標屬其各自持有人所有。資料更新至 ${SITE.updatedAt}。</div>
