@@ -197,7 +197,7 @@ const body = () => {
   ${logoMarquee()}
 
   <div style="margin-top:24px">${promoTrustBanner()}</div>
-  ${section({ id: 'featured', alt: true,
+  ${section({ id: 'featured', alt: true, className: 'home-sec-featured',
     eyebrow: en ? 'Monthly Featured Picks' : '本月精選王牌',
     title: en ? 'Most Popular Home Broadband Offers' : '最受歡迎家居寬頻優惠',
     desc: en
@@ -230,7 +230,7 @@ const body = () => {
       </div>
     ` })}
 
-  ${section({ id: 'popular-mobile', alt: true,
+  ${section({ id: 'popular-mobile', alt: true, className: 'home-sec-mobile',
     eyebrow: en ? 'Popular Mobile Picks' : '手機上台精選',
     title: en ? 'Most Popular 5G / 4.5G Mobile Plans' : '最受歡迎手機計劃',
     desc: en
@@ -246,7 +246,7 @@ const body = () => {
           </div>
         </div>
         <div class="home-swipe-track" id="mobCarousel">
-          ${[...new Map(mobilePlans.map((m) => [m.provider, m])).values()].map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇' })).join('')}
+          ${[...new Map(mobilePlans.map((m) => [m.provider, m])).values()].map((m) => renderPlanCard(m, { spec4Label: en ? 'Roaming / Perks' : '漫遊／禮遇', hideNote: true, detailHref: 'mobile.html' })).join('')}
         </div>
       </div>
       <div style="text-align:center;margin-top:20px">

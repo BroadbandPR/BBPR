@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v47) */
+/* Bundled Bilingual Engine + Shared Renderer (v48) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -862,9 +862,10 @@ const MARQUEE_LOGOS = [
 
 function logoMarquee() {
   const items = MARQUEE_LOGOS.map((l) =>
-    `<a class="marquee-item" href="${withLangUrl(l.href)}" title="${escHtml(l.alt)}"><img src="${l.src}" alt="${escHtml(l.alt)}" loading="lazy"></a>`
+    `<a class="marquee-item" href="${withLangUrl(l.href)}" title="${escHtml(l.alt)}"><img src="${l.src}" alt="${escHtml(l.alt)}" loading="eager"></a>`
   ).join('');
-  return `<div class="logo-marquee" aria-label="${t('涵蓋香港主要電訊供應商', 'Major Hong Kong Telecom Providers')}"><div class="marquee-track">${items.repeat(6)}</div></div>`;
+  const half = items.repeat(4);
+  return `<div class="logo-marquee" aria-label="${t('涵蓋香港主要電訊供應商', 'Major Hong Kong Telecom Providers')}"><div class="marquee-track">${half}${half}</div></div>`;
 }
 
 
@@ -1125,8 +1126,8 @@ function mobileBottomNav(current) {
   </nav>`;
 }
 
-const section = ({ id, alt, eyebrow, title, desc, children }) =>
-  `<section id="${id || ''}" class="${alt ? 'alt' : ''}"><div class="container">
+const section = ({ id, alt, className, eyebrow, title, desc, children }) =>
+  `<section id="${id || ''}" class="${[alt ? 'alt' : '', className || ''].filter(Boolean).join(' ')}"><div class="container">
     ${eyebrow || title ? `<div class="sec-head">${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}${title ? `<h2>${title}</h2>` : ''}${desc ? `<p>${desc}</p>` : ''}</div>` : ''}
     ${children}</div></section>`;
 
@@ -1173,6 +1174,13 @@ function emptyPlanBox(label) {
 }
 
 /* ---------- 響應式計劃卡片（支援平均月費放大＋原價縮細＋雙語自動翻譯） ---------- */
+/* ---------- 點擊計劃卡片進入計劃詳情頁（不影響內部連結／按鈕） ---------- */
+function handlePlanCardClick(ev, cardEl) {
+  if (!cardEl || !cardEl.dataset || !cardEl.dataset.detailHref) return;
+  if (ev.target && ev.target.closest('a, button')) return;
+  window.location.href = cardEl.dataset.detailHref;
+}
+
 function renderPlanCard(rawR, opts = {}) {
   const en = isEn();
   const r = en ? txPlan(rawR) : rawR;
@@ -1206,7 +1214,17 @@ function renderPlanCard(rawR, opts = {}) {
     ? `Hi, I would like to enquire about this plan:\nProvider: ${r.provider || ''}\nPlan: ${titleText}\nSpeed: ${r.speed || r.data || ''}\nMonthly Fee: ${priceTextForWa} (${r.contract || ''})`
     : `你好，我想查詢此計劃報價：\n公司：${rawR.provider || ''}\n計劃：${rawR.title || titleText}\n速度：${rawR.speed || rawR.data || ''}\n月費：${priceTextForWa}（${rawR.contract || ''}）`;
 
-  return `<article class="plan-card">
+  const detailHref = opts.detailHref || '';
+  const cardClickableClass = detailHref ? ' plan-card-link' : '';
+  const cardDataAttr = detailHref ? ` data-detail-href="${escHtml(withLangUrl(detailHref))}" onclick="handlePlanCardClick(event, this)"` : '';
+  const noteHtml = (!opts.hideNote && r.note)
+    ? `<div class="pc-note"><b>${en ? 'Offer / Notes' : '優惠／備註'}</b><p>${escHtml(r.note)}</p></div>`
+    : '';
+  const detailBtnHtml = detailHref
+    ? `<a class="pc-detail-btn" href="${escHtml(withLangUrl(detailHref))}">${en ? 'Plan Details →' : '查看計劃詳情 →'}</a>`
+    : '';
+
+  return `<article class="plan-card${cardClickableClass}"${cardDataAttr}>
     <div class="pc-head" style="background:${brand.color}">
       <div class="pc-co">${brand.logo}<span>${escHtml(r.provider || '')}</span></div>
       ${r.tag ? `<span class="pc-tag">${escHtml(r.tag)}</span>` : ''}
@@ -1223,8 +1241,11 @@ function renderPlanCard(rawR, opts = {}) {
         <div class="pc-spec"><span>${en ? 'Install / Prepay' : '安裝／預繳'}</span><b>${escHtml(r.install || r.admin || '—')}</b></div>
         <div class="pc-spec"><span>${escHtml(spec4Label)}</span><b>${escHtml(spec4Val)}</b></div>
       </div>
-      ${r.note ? `<div class="pc-note"><b>${en ? 'Offer / Notes' : '優惠／備註'}</b><p>${escHtml(r.note)}</p></div>` : ''}
-      <a class="pc-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${WA_SVG} ${en ? 'WhatsApp This Plan' : 'WhatsApp 查詢此計劃'}</a>
+      ${noteHtml}
+      <div class="pc-cta-group">
+        ${detailBtnHtml}
+        <a class="pc-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${WA_SVG} ${en ? 'WhatsApp This Plan' : 'WhatsApp 查詢此計劃'}</a>
+      </div>
     </div>
   </article>`;
 }
