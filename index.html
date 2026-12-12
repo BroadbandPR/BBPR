@@ -293,7 +293,6 @@ const body = () => {
               <p class="hg-summary">${escHtml(art.summary)}</p>
               <div class="hg-actions">
                 <a class="hg-btn-read" href="${withLangUrl(art.slug + '.html')}">${en ? 'Read Guide →' : '閱讀全文 →'}</a>
-                <a class="hg-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waArtMsg)}" target="_blank" rel="noopener">${WA_SVG} ${en ? 'WhatsApp Quote' : 'WhatsApp 查報價'}</a>
               </div>
             </article>`;
           }).join('')}
