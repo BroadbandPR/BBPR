@@ -81,7 +81,7 @@ nav.main a.on { color: var(--navy); background: #EBF2FC; }
   overflow: visible;
   background:
     linear-gradient(135deg, rgba(7, 29, 64, 0.68) 0%, rgba(11, 42, 91, 0.56) 55%, rgba(18, 59, 122, 0.48) 100%),
-    url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
+    url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80') center 55% / cover no-repeat;
   color: #fff;
   padding: 56px 0 64px;
 }
