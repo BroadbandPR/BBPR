@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v42) */
+/* Bundled Bilingual Engine + Shared Renderer (v43) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -92,6 +92,9 @@ if (typeof window.langSwitchHtml !== 'function') {
 
   // --- Property Types & Filter Values ---
   const VALUE_EN = {
+    '5G 轉台優惠': '5G Port-In Plans',
+    '4.5G 月費計劃': '4.5G Monthly Plans',
+    '按計劃條款核實': 'Subject to plan terms',
     'HGC Mobile 5G 計劃': 'HGC Mobile 5G Plan',
     '免 $28 行政費': '$28 Admin Fee Waived',
     '3HK 5G 電話計劃': '3HK 5G Mobile Plans',
@@ -328,7 +331,33 @@ if (typeof window.langSwitchHtml !== 'function') {
     if (EXACT_TEXT_EN[s]) return EXACT_TEXT_EN[s];
 
     return s
-      .replace(/30GB 本地 5G（其後 1M 無限上網）/g, '30GB Local 5G (Thereafter unlimited 1Mbps)')
+      .replace(/5G 30GB（其後 1Mbps 任用）/g, '5G 30GB (Thereafter 1Mbps unlimited)')
+      .replace(/5G 60GB（其後 1Mbps 任用）/g, '5G 60GB (Thereafter 1Mbps unlimited)')
+      .replace(/5G 110GB（其後 1Mbps 任用）/g, '5G 110GB (Thereafter 1Mbps unlimited)')
+      .replace(/4\.5G 全速 20GB（其後 FUP 任用）/g, '4.5G Full-Speed 20GB (Thereafter FUP unlimited)')
+      .replace(/最高 42Mbps・14GB（其後 FUP 任用）/g, 'Up to 42Mbps · 14GB (Thereafter FUP unlimited)')
+      .replace(/最高 42Mbps・15GB（其後 2Mbps 任用）/g, 'Up to 42Mbps · 15GB (Thereafter 2Mbps unlimited)')
+      .replace(/最高 42Mbps・10GB（其後 128kbps 任用）/g, 'Up to 42Mbps · 10GB (Thereafter 128kbps unlimited)')
+      .replace(/原價 HK\$119／月（已計推薦人／受薦人回贈後平均 \$99）/g, 'Orig. HK$119/mo (Avg $99 after referral rebates)')
+      .replace(/原價 HK\$159／月（已計推薦人／受薦人回贈後平均 \$139）/g, 'Orig. HK$159/mo (Avg $139 after referral rebates)')
+      .replace(/原價 HK\$204／月（已計推薦人／受薦人回贈後平均 \$187）/g, 'Orig. HK$204/mo (Avg $187 after referral rebates)')
+      .replace(/原價 HK\$251／月（已計推薦人／受薦人回贈後平均 \$234）/g, 'Orig. HK$251/mo (Avg $234 after referral rebates)')
+      .replace(/另加 \$18／月行政費（合資格現有客戶減 \$18）/g, '+$18/mo admin fee (-$18/mo for eligible existing customers)')
+      .replace(/送 2GB 中澳數據/g, 'Includes 2GB Mainland/Macau data')
+      .replace(/送 4GB 中澳數據/g, 'Includes 4GB Mainland/Macau data')
+      .replace(/每月 4GB 中澳數據/g, '4GB Mainland/Macau data/mo')
+      .replace(/每月 10GB 中國／澳門數據 \+ 200 分鐘中澳漫遊通話/g, '10GB Mainland/Macau data/mo + 200 Mainland/Macau roaming voice mins')
+      .replace(/4,000 分鐘本地通話/g, '4,000 local voice mins')
+      .replace(/1GB 中澳數據・無限通話/g, '1GB Mainland/Macau data · Unlimited local calls')
+      .replace(/指定網絡商轉台優惠・送 2GB 中澳數據・一田會員另享 5G 主 SIM 額外禮遇 4 選 1（20,000 The Point 積分／每月額外 1GB 中澳數據／4日亞太漫遊數據／每月額外 10GB 5G 本地數據）/g, 'Port-in plan · Includes 2GB Mainland/Macau data · YATA members also get 1 of 4 extra 5G perks (20,000 The Point pts / +1GB Mainland-Macau data/mo / 4-day APAC roaming pass / +10GB 5G local data/mo)')
+      .replace(/指定網絡商轉台優惠・送 4GB 中澳數據・一田會員另享 5G 主 SIM 額外禮遇 4 選 1/g, 'Port-in plan · Includes 4GB Mainland/Macau data · YATA members also get 1 of 4 extra 5G perks')
+      .replace(/指定網絡商轉台優惠・每月 4GB 中澳數據・一田會員另享 5G 主 SIM 額外禮遇 4 選 1/g, 'Port-in plan · 4GB Mainland/Macau data/mo · YATA members also get 1 of 4 extra 5G perks')
+      .replace(/指定網絡商轉台優惠・每月 10GB 中國／澳門數據・200 分鐘中國／澳門漫遊通話・無限本地通話・一田會員另享 5G 主 SIM 額外禮遇 4 選 1/g, 'Port-in plan · 10GB Mainland/Macau data/mo · 200 Mainland/Macau roaming voice mins · Unlimited local calls · YATA members also get 1 of 4 extra 5G perks')
+      .replace(/4\.5G 全速數據 20GB（其後 FUP 任用）・4,000 分鐘通話・24 個月合約（另加 \$18／月行政費，合資格現有客戶開新線減 \$18／月）/g, '4.5G full-speed 20GB (thereafter FUP unlimited) · 4,000 voice mins · 24-mo contract (+$18/mo admin fee; -$18/mo for eligible existing customers)')
+      .replace(/最高 42Mbps・14GB（其後 FUP 任用）・1GB 中澳數據・無限通話・免 \$18 行政費・30 個月合約/g, 'Up to 42Mbps · 14GB (thereafter FUP unlimited) · 1GB Mainland/Macau data · Unlimited local calls · $18 admin fee waived · 30-mo contract')
+      .replace(/最高 42Mbps・15GB（其後 2Mbps 任用）・1GB 中澳數據・無限通話・免 \$18 行政費・30 個月合約/g, 'Up to 42Mbps · 15GB (thereafter 2Mbps unlimited) · 1GB Mainland/Macau data · Unlimited local calls · $18 admin fee waived · 30-mo contract')
+      .replace(/最高 42Mbps・10GB（其後 128kbps 任用）・無限通話・免 \$18 行政費・24 個月合約/g, 'Up to 42Mbps · 10GB (thereafter 128kbps unlimited) · Unlimited local calls · $18 admin fee waived · 24-mo contract')
+      .replace(/30GB 本地 5G（其後 1M 無限上網）/g, '5G 30GB (Thereafter 1Mbps unlimited)')
       .replace(/原價 HK\$98／月 × 30個月（免第10, 12, 14, 16, 18, 20個月共 6 個月月費）/g, 'Orig. HK$98/mo × 30-Mo (6 mos free: Months 10, 12, 14, 16, 18 & 20)')
       .replace(/每月 4GB 內地／澳門數據 \+ 每月 10 分鐘內地／澳門通話/g, '4GB Mainland/Macau Data/mo + 10 Mainland/Macau Voice Mins/mo')
       .replace(/簽約 30 個月免 6 個月月費（第 10, 12, 14, 16, 18, 20 個月），平均月費 \$78\.4・免 \$28 行政費・每月 3,000 分鐘本地通話＋額外每月 10 分鐘內地通話・送每月 4GB 內地／澳門數據及 10 分鐘內地／澳門通話・送任用社交組合\*（YouTube、Netflix、Disney\+、Apple TV、hmvod、myTV SUPER、Facebook、Instagram、WhatsApp、WeChat、Signal、LINE、Zoom、Teams、抖音共 15 個 Apps，不包括下載）/g, '30-month contract with 6 months waived (Months 10, 12, 14, 16, 18 & 20), effective avg $78.4/mo · $28 admin fee waived · 3,000 local mins/mo + 10 extra Mainland mins/mo · Free 4GB Mainland/Macau data & 10 Mainland/Macau mins/mo · Free Unlimited Social Pack* (15 apps: YouTube, Netflix, Disney+, Apple TV, hmvod, myTV SUPER, Facebook, Instagram, WhatsApp, WeChat, Signal, LINE, Zoom, Teams, Douyin — excludes downloads)')
