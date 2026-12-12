@@ -37,9 +37,14 @@ const COMPANY_BRANDS = {
     logo: `<img class="co-logo" src="logo-netvigator.png" alt="網上行 Netvigator">`,
   },
   threehk: {
-    color: '#00A859',
-    bg: '#ECFDF5',
+    color: '#7C3AED',
+    bg: '#F5F3FF',
     logo: `<img class="co-logo" src="logo-3hk.png" alt="3HK">`,
+  },
+  smartone: {
+    color: '#D60C18',
+    bg: '#FEF2F2',
+    logo: `<img class="co-logo" src="logo-smartone.png" alt="SmarTone">`,
   },
   icable: {
     color: '#0284C7',
@@ -64,6 +69,7 @@ function getBrandKey(providerText) {
   if (s.includes('hkbn') || s.includes('香港寬頻')) return 'hkbn';
   if (s.includes('netvigator') || s.includes('網上行') || s.includes('hkt')) return 'netvigator';
   if (s.includes('3hk') || s.includes('3香港')) return 'threehk';
+  if (s.includes('smartone') || s.includes('數碼通')) return 'smartone';
   if (s.includes('cable') || s.includes('有線')) return 'icable';
   if (s.includes('cmhk') || s.includes('中國移動')) return 'cmhk';
   return 'default';

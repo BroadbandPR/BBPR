@@ -2245,3 +2245,101 @@ header nav.main .btn-wa:hover {
     font-size: 15.5px;
   }
 }
+
+
+/* ---------- 手機 PLAN 快速按公司篩選列、關鍵字搜尋及月費排序 ---------- */
+.mob-quick-bar {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 12px;
+}
+.mob-co-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.mob-co-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy-dark);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .16s ease;
+}
+.mob-co-pill img.co-logo {
+  height: 18px;
+  max-width: 54px;
+  padding: 1px 4px;
+  border: 0;
+}
+.mob-co-pill small {
+  background: #fff;
+  color: var(--navy);
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.mob-co-pill:hover {
+  border-color: var(--sky);
+  background: #F0F9FF;
+}
+.mob-co-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 42, 91, 0.2);
+}
+.mob-co-pill.active small {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.mob-tool-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.mob-kw-input {
+  flex: 1 1 260px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  outline: none;
+}
+.mob-kw-input:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+.mob-sort-select {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--navy-dark);
+  background: #fff;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .mob-quick-bar { padding: 12px; }
+  .mob-co-pill { padding: 6px 11px; font-size: 12.5px; }
+  .mob-sort-select { width: 100%; }
+}
