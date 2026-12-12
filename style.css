@@ -2398,32 +2398,36 @@ header nav.main .btn-wa:hover {
   color: var(--sky-d);
 }
 
-/* ---------- 首頁「最受歡迎家居寬頻優惠」及「最受歡迎手機計劃」單行大字發光＋較細說明 ---------- */
+/* ---------- 首頁「最受歡迎家居寬頻優惠」及「最受歡迎手機計劃」放大單行發光＋較細說明 ---------- */
 section.home-sec-featured .sec-head,
 section.home-sec-mobile .sec-head {
-  max-width: 960px;
+  max-width: 100%;
+  padding-left: 4px;
+  padding-right: 4px;
 }
 section.home-sec-featured .sec-head h2,
 section.home-sec-mobile .sec-head h2 {
-  font-size: 38px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
   white-space: nowrap;
   letter-spacing: -0.4px;
   color: #071D40;
   text-shadow:
-    0 0 12px rgba(2, 132, 199, 0.28),
-    0 0 24px rgba(18, 161, 80, 0.18);
+    0 0 14px rgba(2, 132, 199, 0.34),
+    0 0 28px rgba(56, 189, 248, 0.22);
 }
 section.home-sec-featured .sec-head p,
 section.home-sec-mobile .sec-head p {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.5;
   color: #64748B;
   margin-top: 8px;
 }
 @media (max-width: 960px) {
   section.home-sec-featured .sec-head h2,
   section.home-sec-mobile .sec-head h2 {
-    font-size: 30px;
+    font-size: 31px;
   }
 }
 @media (max-width: 760px) {
@@ -2434,13 +2438,13 @@ section.home-sec-mobile .sec-head p {
   }
   section.home-sec-featured .sec-head h2,
   section.home-sec-mobile .sec-head h2 {
-    font-size: 17px;
-    line-height: 1.2;
-    letter-spacing: -0.3px;
+    font-size: 23px;
+    line-height: 1.18;
+    letter-spacing: -0.5px;
     white-space: nowrap;
     text-shadow:
-      0 0 10px rgba(2, 132, 199, 0.35),
-      0 0 20px rgba(56, 189, 248, 0.22);
+      0 0 12px rgba(2, 132, 199, 0.42),
+      0 0 24px rgba(56, 189, 248, 0.28);
   }
   section.home-sec-featured .sec-head p,
   section.home-sec-mobile .sec-head p {
@@ -2449,7 +2453,6 @@ section.home-sec-mobile .sec-head p {
     margin-top: 6px;
   }
 }
-
 
 /* ---------- 首頁左右撥動「寬頻格價攻略與電訊商實評」卡片 ---------- */
 .home-guide-card {
