@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v39) */
+/* Bundled Bilingual Engine + Shared Renderer (v40) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -1229,6 +1229,15 @@ function initPlanCards() {
     };
     box.querySelectorAll('select[data-fk]').forEach((s) => s.addEventListener('change', read));
   });
+}
+
+/* ---------- 首頁左右撥動軌道箭咀控制 ---------- */
+function slideCarousel(id, dir) {
+  const track = document.getElementById(id);
+  if (!track) return;
+  const firstCard = track.firstElementChild;
+  const step = firstCard ? (firstCard.getBoundingClientRect().width + 16) : 340;
+  track.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
 }
 
 /* ---------- 按公司分類切換 Tabs ---------- */

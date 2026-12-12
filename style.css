@@ -2107,3 +2107,80 @@ header nav.main .btn-wa:hover {
   border-color: var(--navy);
   color: #fff;
 }
+
+
+/* ---------- 首頁「最受歡迎家居寬頻優惠」及「全港寬頻及流動通訊服務一覽」左右撥動軌道 ---------- */
+.home-carousel-wrap {
+  position: relative;
+}
+.home-carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hc-hint {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey);
+}
+.hc-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hc-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--navy-dark);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all .16s ease;
+}
+.hc-btn:hover {
+  border-color: var(--sky);
+  background: #EBF5FF;
+  color: var(--sky-d);
+}
+.home-swipe-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  grid-template-columns: none !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  gap: 16px !important;
+  padding-bottom: 10px;
+}
+.home-swipe-track > * {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 280px;
+  scroll-snap-align: start;
+}
+@media (max-width: 960px) {
+  .home-swipe-track > * {
+    flex: 0 0 calc((100% - 16px) / 2);
+    min-width: 265px;
+  }
+}
+@media (max-width: 760px) {
+  .home-swipe-track > * {
+    flex: 0 0 84%;
+    min-width: 255px;
+  }
+  .hc-hint {
+    font-size: 12px;
+  }
+}

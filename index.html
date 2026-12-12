@@ -16,16 +16,16 @@
 <meta property="og:url" content="https://broadbandpricerite.com/">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BroadbandPriceRite 香港至抵寬頻報價網", "url": "https://broadbandpricerite.com/", "description": "2026 香港家居寬頻比較、寬頻報價、寬頻優惠及香港光纖入屋上網計劃格價平台。"}</script>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=39"></script>
-<script src="estates-data.js?v=39"></script>
-<script src="data.js?v=39"></script>
-<script src="i18n.js?v=39"></script>
-<script src="app.js?v=39"></script>
+<script src="brand.js?v=40"></script>
+<script src="estates-data.js?v=40"></script>
+<script src="data.js?v=40"></script>
+<script src="i18n.js?v=40"></script>
+<script src="app.js?v=40"></script>
 <script>
 const allHomePlans = Object.values(companyPlans).flatMap((c) => c.plans);
 
@@ -204,7 +204,16 @@ const body = () => {
       : '為你精選各大電訊商最抵入門及極速方案。想睇齊全部計劃或按屋苑類型篩選，可按下方按鈕進入完整比較頁或各公司專頁。',
     children: `
       ${promoTrustBanner()}
-      <div class="feat-grid">${featuredPicks.map(renderFeaturedCard).join('')}</div>
+      <div class="home-carousel-wrap" data-carousel="featCarousel">
+        <div class="home-carousel-bar">
+          <span class="hc-hint">${en ? '← Swipe or drag horizontally to browse all 6 featured offers →' : '← 左右撥動或拖曳瀏覽全部 6 個精選優惠 →'}</span>
+          <div class="hc-btns">
+            <button type="button" class="hc-btn" aria-label="${en ? 'Previous' : '上一頁'}" onclick="slideCarousel('featCarousel', -1)">‹</button>
+            <button type="button" class="hc-btn" aria-label="${en ? 'Next' : '下一頁'}" onclick="slideCarousel('featCarousel', 1)">›</button>
+          </div>
+        </div>
+        <div class="feat-grid home-swipe-track" id="featCarousel">${featuredPicks.map(renderFeaturedCard).join('')}</div>
+      </div>
       <div class="route-bar">
         <div class="route-bar-main">
           <a class="btn-all-plans" href="${withLangUrl('plans.html')}">${en ? `View All ${allHomePlans.length} Home Broadband Plans (Filter & Compare) →` : `查看全部 ${allHomePlans.length} 個家居寬頻計劃（跨台篩選比較）→`}</a>
@@ -229,7 +238,15 @@ const body = () => {
     desc: en
       ? 'Whether you live in Public Housing, HOS, Private Estates, Village Houses, New Intakes or run an office, jump straight to tailored plans and guides.'
       : '無論你住公屋、居屋、私樓、村屋、定係新入伙屋苑或公司寫字樓，按類別直接睇最貼合你嘅計劃同攻略。',
-    children: `<div class="grid g3">${seoCategories.map((c, idx) => {
+    children: `<div class="home-carousel-wrap" data-carousel="catCarousel">
+        <div class="home-carousel-bar">
+          <span class="hc-hint">${en ? '← Swipe or drag horizontally to browse all 6 service categories →' : '← 左右撥動或拖曳瀏覽全部 6 大服務類別 →'}</span>
+          <div class="hc-btns">
+            <button type="button" class="hc-btn" aria-label="${en ? 'Previous' : '上一頁'}" onclick="slideCarousel('catCarousel', -1)">‹</button>
+            <button type="button" class="hc-btn" aria-label="${en ? 'Next' : '下一頁'}" onclick="slideCarousel('catCarousel', 1)">›</button>
+          </div>
+        </div>
+        <div class="grid g3 home-swipe-track" id="catCarousel">${seoCategories.map((c, idx) => {
       const ce = en ? seoCategoriesEn[idx] : c;
       return `
       <article class="seo-card">
@@ -239,7 +256,7 @@ const body = () => {
               <div class="seo-split-half"><img src="${c.splitImg[0].src}" alt="${c.splitImg[0].alt}" loading="lazy"><span>${c.splitImg[0].label}</span></div>
               <div class="seo-split-half"><img src="${c.splitImg[1].src}" alt="${c.splitImg[1].alt}" loading="lazy"><span>${c.splitImg[1].label}</span></div>
             </div>
-          ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace(/\.jpg$/,'.jpeg');}else{this.style.display='none';}">`}
+          ` : `<img src="${c.img}" alt="${c.alt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace(/\\.jpg$/,'.jpeg');}else{this.style.display='none';}">`}
           <span class="seo-badge">${ce.badge}</span>
         </div>
         <div class="seo-body">
@@ -248,7 +265,7 @@ const body = () => {
           <a class="seo-link" href="${withLangUrl(c.href)}">${ce.cta}</a>
         </div>
       </article>`;
-    }).join('')}</div>` })}
+    }).join('')}</div></div>` })}
 
   ${section({ alt: true,
     eyebrow: en ? 'Provider Pages' : '電訊公司專頁',
