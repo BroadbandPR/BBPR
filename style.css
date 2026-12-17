@@ -2575,3 +2575,28 @@ section.home-sec-mobile .sec-head p {
   cursor: pointer;
   font-family: inherit;
 }
+
+
+/* ---------- v58 更新：首頁 5 格服務選項、底部 5 格固定欄、精簡 2 欄免費覆蓋查詢表 ---------- */
+.svc-grid {
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+.cb-grid.cb-grid-simple {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+@media (max-width: 760px) {
+  .svc-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .cb-grid.cb-grid-simple {
+    grid-template-columns: 1fr !important;
+  }
+  .mob-bnav {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+  .mob-bnav-item {
+    font-size: 10px !important;
+    gap: 2px !important;
+    padding: 0 2px !important;
+  }
+}

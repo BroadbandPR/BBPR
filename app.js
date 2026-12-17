@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v57) */
+/* Bundled Bilingual Engine + Shared Renderer (v58) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -970,52 +970,32 @@ function initPromoCountdown() {
 }
 
 /* ---------- 30 秒留電話免費覆蓋查詢小表單（WhatsApp ＋ 表單雙軌收客） ---------- */
-function quickCallbackForm(defaultProvider = '家居寬頻（跨台比較）', prefillAddr = '') {
+function quickCallbackForm(defaultProvider = '家居寬頻', prefillAddr = '') {
   const en = isEn();
   const params = new URLSearchParams(window.location.search);
   const addrVal = prefillAddr || (params.get('addr') || '').trim();
   const uid = 'cb_' + Math.random().toString(36).slice(2, 7);
-  const optionsList = [
-    { zh: '家居寬頻（跨台比較）', en: 'Home Broadband (All ISPs)' },
-    { zh: 'HGC 環電寬頻', en: 'HGC Broadband' },
-    { zh: '香港寬頻 HKBN', en: 'HKBN Broadband' },
-    { zh: '網上行 Netvigator', en: 'Netvigator (HKT)' },
-    { zh: '中國移動香港 CMHK 寬頻', en: 'CMHK Broadband' },
-    { zh: '村屋光纖 / 5G 寬頻', en: 'Village Fibre / 5G Broadband' },
-    { zh: '商業寬頻', en: 'Business Broadband' },
-    { zh: '5G 手機 PLAN', en: '5G Mobile Plans' },
-  ];
   return `<div class="cb-card" id="callbackBox">
     <div class="cb-head">
       <div>
         <span class="cb-badge">${en ? 'Free Coverage Check · No Hard Sell' : '免費核實・不硬銷'}</span>
-        <h3>${en ? '30-Second Free Coverage & Quote Check' : '30 秒留電話免費覆蓋查詢'}</h3>
-        <p>${en ? 'Prefer not to open WhatsApp right away? Leave your building/district and phone number — our verified staff will check coverage and reply during office hours.' : '唔想即時開 WhatsApp？留低屋苑／地區同聯絡電話，專員辦公時間內覆實各台最新優惠。'}</p>
+        <h3>${en ? 'Free Coverage & Quote Check' : '免費覆蓋查詢'}</h3>
+        <p>${en ? 'Leave your estate/address and phone number — our verified staff will check coverage and email/reply with offers.' : '留低屋苑／地址同聯絡電話，專員會為你免費核實覆蓋及最新報價。'}</p>
       </div>
     </div>
-    <form class="cb-form" id="${uid}" onsubmit="return handleCallbackSubmit(event, '${uid}')">
-      <div class="cb-grid">
+    <form class="cb-form" id="${uid}" onsubmit="return handleCallbackSubmit(event, '${uid}')" data-source="${escHtml(defaultProvider)}">
+      <div class="cb-grid cb-grid-simple">
         <div class="cb-field">
-          <label for="${uid}_svc">${en ? 'Service / Provider' : '查詢類別／公司'}</label>
-          <select id="${uid}_svc" name="service">
-            ${optionsList.map((opt) => `<option value="${escHtml(en ? opt.en : opt.zh)}" ${opt.zh === defaultProvider ? 'selected' : ''}>${escHtml(en ? opt.en : opt.zh)}</option>`).join('')}
-          </select>
+          <label for="${uid}_addr">${en ? 'Estate / Address' : '輸入地址／屋苑'}</label>
+          <input id="${uid}_addr" name="address" type="text" value="${escHtml(addrVal)}" placeholder="${en ? 'e.g. Taikoo Shing / Yuen Long Village' : '例如：太古城／元朗村屋'}">
         </div>
         <div class="cb-field">
-          <label for="${uid}_addr">${en ? 'Estate / Address (Optional)' : '屋苑名稱／地址（可選）'}</label>
-          <input id="${uid}_addr" name="address" type="text" value="${escHtml(addrVal)}" placeholder="${en ? 'e.g. Taikoo Shing / Discovery Bay' : '例如：太古城／元朗村屋'}">
-        </div>
-        <div class="cb-field">
-          <label for="${uid}_phone">${en ? 'HK Phone / WhatsApp *' : '聯絡電話／WhatsApp *'}</label>
+          <label for="${uid}_phone">${en ? 'HK Phone / WhatsApp *' : '聯絡電話 *'}</label>
           <input id="${uid}_phone" name="phone" type="tel" inputmode="numeric" maxlength="12" required placeholder="${en ? 'Enter 8-digit HK number' : '輸入 8 位香港電話號碼'}">
-        </div>
-        <div class="cb-field">
-          <label for="${uid}_name">${en ? 'Your Name (Optional)' : '稱呼（可選）'}</label>
-          <input id="${uid}_name" name="contactName" type="text" placeholder="${en ? 'e.g. Mr. Chan / Ms. Lee' : '例如：陳生／李小姐'}">
         </div>
       </div>
       <div class="cb-actions">
-        <button type="submit" class="cb-submit">${en ? 'Check Coverage & Offers Free →' : '免費幫我查覆蓋及報價 →'}</button>
+        <button type="submit" class="cb-submit">${en ? 'Submit Free Check →' : '免費查覆蓋及報價 →'}</button>
         <span class="cb-privacy">${en ? '🔒 Used strictly for coverage & quote checks. No third-party marketing.' : '🔒 資料僅供覆蓋及報價查詢，絕不作第三方推銷'}</span>
       </div>
       <div class="cb-msg" id="${uid}_msg" role="status" aria-live="polite"></div>
@@ -1030,10 +1010,9 @@ async function handleCallbackSubmit(ev, uid) {
   const msgEl = document.getElementById(`${uid}_msg`);
   if (!form || !msgEl) return false;
 
-  const svc = (form.service.value || '').trim();
+  const sourcePage = (form.dataset.source || document.title || '').trim();
   const addr = (form.address.value || '').trim();
   const rawPhone = (form.phone.value || '').replace(/\s+/g, '');
-  const contactName = (form.contactName.value || '').trim();
 
   if (!/^[456789]\d{7}$/.test(rawPhone)) {
     msgEl.className = 'cb-msg show err';
@@ -1044,50 +1023,45 @@ async function handleCallbackSubmit(ev, uid) {
     return false;
   }
 
-  const lines = en
-    ? [
-        '[30-Sec Website Coverage Enquiry]',
-        `Service: ${svc}`,
-        addr ? `Estate / Address: ${addr}` : 'Estate / Address: Not specified',
-        `Phone / WhatsApp: ${rawPhone}`,
-        contactName ? `Name: ${contactName}` : '',
-      ].filter(Boolean)
-    : [
-        '【網站 30 秒留電話覆蓋查詢】',
-        `查詢項目：${svc}`,
-        addr ? `屋苑／地址：${addr}` : '屋苑／地址：未填寫',
-        `聯絡電話：${rawPhone}`,
-        contactName ? `稱呼：${contactName}` : '',
-      ].filter(Boolean);
-  const waText = lines.join('\n');
-
   try {
     const saved = JSON.parse(localStorage.getItem('bpr_leads') || '[]');
-    saved.unshift({ svc, addr, phone: rawPhone, contactName, at: new Date().toISOString() });
+    saved.unshift({ source: sourcePage, addr, phone: rawPhone, at: new Date().toISOString() });
     localStorage.setItem('bpr_leads', JSON.stringify(saved.slice(0, 30)));
   } catch (e) {}
 
   if (site.formEndpoint) {
     try {
-      await fetch(site.formEndpoint, {
+      const resp = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ service: svc, address: addr, phone: rawPhone, name: contactName })
+        body: JSON.stringify({
+          _subject: `[BroadbandPriceRite] 免費覆蓋查詢 (${sourcePage})`,
+          source: sourcePage,
+          address: addr || '未填寫',
+          phone: rawPhone,
+          page_url: window.location.href,
+        }),
       });
-    } catch (e) {}
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      msgEl.className = 'cb-msg show ok';
+      msgEl.innerHTML = en
+        ? '✅ Enquiry received! We will verify coverage and get back to you shortly.'
+        : '✅ 已收到你嘅查詢！我們會盡快核實覆蓋並回覆最新報價。';
+      form.reset();
+      return false;
+    } catch (err) {
+      // Fallback notice if endpoint fails
+    }
   }
 
+  const mailLines = en
+    ? ['[BroadbandPriceRite Free Coverage Check]', `Page: ${sourcePage}`, `Address: ${addr || 'Not specified'}`, `Phone: ${rawPhone}`]
+    : ['【BroadbandPriceRite 免費覆蓋查詢】', `來源頁面：${sourcePage}`, `屋苑／地址：${addr || '未填寫'}`, `聯絡電話：${rawPhone}`];
+  const waFallback = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mailLines.join('\n'))}`;
   msgEl.className = 'cb-msg show ok';
   msgEl.innerHTML = en
-    ? `
-      <div><b>✅ Coverage request received (${escHtml(rawPhone)})!</b> Our verified sales representative will contact you shortly.</div>
-      <a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${WA_SVG} Want an instant reply? Send via WhatsApp now →</a>
-    `
-    : `
-      <div><b>✅ 已收到你嘅覆蓋查詢（${escHtml(rawPhone)}）！</b>專員將於辦公時間內盡快聯絡你。</div>
-      <a class="wa-sm" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${WA_SVG} 想即刻收報價？按此同步發送至 WhatsApp →</a>
-    `;
-  form.reset();
+    ? `✅ Saved! Email endpoint is pending setup. <a href="${waFallback}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Tap here to send via WhatsApp →</a>`
+    : `✅ 已記錄！待設定公司電郵後即可自動發送電郵。<a href="${waFallback}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">暫時可按此以 WhatsApp 傳送 →</a>`;
   return false;
 }
 
@@ -1097,21 +1071,27 @@ function mobileBottomNav(current) {
   const tabs = [
     {
       href: 'plans.html',
-      label: en ? 'Home Fibre' : '家居寬頻',
+      label: en ? 'Home' : '家居寬頻',
       match: ['plans.html', 'hgc.html', 'hkbn.html', 'netvigator.html', 'icable.html'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`
+      icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`
     },
     {
       href: '5g-village.html',
-      label: en ? 'Village / 5G' : '村屋/5G',
+      label: en ? 'Village' : '村屋寬頻',
       match: ['5g-village.html'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`
+      icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>`
+    },
+    {
+      href: '5g-home.html',
+      label: en ? '5G Wi-Fi' : '5G寬頻',
+      match: ['5g-home.html'],
+      icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>`
     },
     {
       href: 'mobile.html',
-      label: en ? 'Mobile Plans' : '手機plan',
+      label: en ? 'Mobile' : '手機plan',
       match: ['mobile.html'],
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>`
+      icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>`
     },
   ];
   const waMsg = en
@@ -1377,7 +1357,22 @@ function selectService(id) {
     btn.classList.toggle('active', btn.dataset.svc === svc.id);
   });
   const desc = document.getElementById('svcDesc');
-  if (desc) desc.textContent = isEn() ? SVC_EN_MAP[svc.id].desc : svc.desc;
+  if (desc) desc.textContent = isEn() ? (SVC_EN_MAP[svc.id] ? SVC_EN_MAP[svc.id].desc : svc.desc) : svc.desc;
+  const inp = document.getElementById('estateInput');
+  if (inp) {
+    const en = isEn();
+    if (svc.id === 'village') {
+      inp.placeholder = en ? 'Enter village name, house no. or street (e.g. Kam Tin / Sai Kung)' : '輸入村名、屋號或街名（例：元朗錦田／西貢村屋）';
+    } else if (svc.id === 'wifi5g') {
+      inp.placeholder = en ? 'Enter estate, street or building to check 5G signal' : '輸入屋苑、街道或唐樓名稱，免費測 5G 接收';
+    } else if (svc.id === 'business') {
+      inp.placeholder = en ? 'Enter commercial building, shop or industrial estate' : '輸入商廈、商舖或工廈名稱，例如：觀塘／銅鑼灣';
+    } else if (svc.id === 'mobile') {
+      inp.placeholder = en ? 'Optional: current carrier or monthly data usage' : '可選：輸入現用台或每月數據用量';
+    } else {
+      inp.placeholder = en ? 'Enter estate, building or street, e.g. Taikoo Shing / Discovery Bay' : '輸入屋苑名稱、大廈或街道，例如：太古城／沙田第一城';
+    }
+  }
 }
 
 function pickAddress(addr) {

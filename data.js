@@ -18,38 +18,11 @@ const HOME_TYPE_OPTIONS = ['公屋/居屋', '私樓', '12個月短約', '新建�
 
 // ---------- 首頁搜尋框 4 大服務選項 ----------
 const serviceTypes = [
-  {
-    id: 'home',
-    label: '家居寬頻',
-    icon: 'home',
-    desc: '光纖入屋為主，整合 HGC、香港寬頻 HKBN 及網上行 Netvigator 最新計劃；覆蓋與月費須按地址核實。',
-    href: 'plans.html',
-    page: 'plans.html',
-  },
-  {
-    id: '5g',
-    label: '村屋/5G寬頻',
-    icon: 'wifi5g',
-    desc: '涵蓋 3HK 5G 免拉線寬頻（月費低至 $88）及網上行、HKBN、HGC 村屋光纖入屋計劃。',
-    href: '5g-village.html',
-    page: '5g-village.html',
-  },
-  {
-    id: 'business',
-    label: '商業寬頻',
-    icon: 'office',
-    desc: '比較 HGC（$118起）、HKBN 企業（$138起）及 HKT 商業光纖（$238起），支援固定 IP、Wi-Fi 7 及商業級 SLA 保障。',
-    href: 'business.html',
-    page: 'business.html',
-  },
-  {
-    id: 'mobile',
-    label: '手機PLAN',
-    icon: 'phone',
-    desc: '比較全港 5G 本地及大灣區上台／攜號轉台月費，豁免行政費及最新回贈一覽。',
-    href: 'mobile.html',
-    page: 'mobile.html',
-  },
+  { id: 'home', label: '家居寬頻', icon: 'home', href: 'plans.html', desc: '公屋、居屋、私樓光纖入屋，一頁比較 HGC、HKBN、網上行及有線寬頻優惠。' },
+  { id: 'village', label: '村屋寬頻', icon: 'home', href: '5g-village.html', desc: '比較網上行、HKBN、HGC 村屋光纖計劃，免費核實分線箱覆蓋及拉線距離。' },
+  { id: 'wifi5g', label: '5G寬頻', icon: 'wifi5g', href: '5g-home.html', desc: '免拉線、免鑽牆插電即用，設 7 日試用保障，適合唐樓、劏房及租客。' },
+  { id: 'business', label: '商業寬頻', icon: 'biz', href: 'business.html', desc: '寫字樓、商舖及工廈專線寬頻，支援固定 IP 及商用 Wi-Fi 方案。' },
+  { id: 'mobile', label: '手機PLAN', icon: 'mobile', href: 'mobile.html', desc: '比較 3HK、CMHK、HGC Mobile 及 SmarTone 5G／4.5G 上台及轉台優惠。' },
 ];
 
 // ---------- 主頁：四大供應商概覽 ----------
