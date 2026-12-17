@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v53) */
+/* Bundled Bilingual Engine + Shared Renderer (v57) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -691,7 +691,8 @@ if (typeof window.langSwitchHtml !== 'function') {
 const NAV = [
   { href: 'index.html', label: '首頁', labelEn: 'Home' },
   { href: 'plans.html', label: '家居寬頻', labelEn: 'Home Broadband' },
-  { href: '5g-village.html', label: '村屋/5G', labelEn: 'Village / 5G' },
+  { href: '5g-village.html', label: '村屋寬頻', labelEn: 'Village Fibre' },
+  { href: '5g-home.html', label: '5G家居寬頻', labelEn: '5G Home' },
   { href: 'business.html', label: '商業寬頻', labelEn: 'Business' },
   { href: 'guides.html', label: '攻略文章', labelEn: 'Guides' },
   { href: 'mobile.html', label: '手機PLAN', labelEn: 'Mobile Plans' },

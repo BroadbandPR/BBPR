@@ -2531,3 +2531,47 @@ section.home-sec-mobile .sec-head p {
 .hg-btn-wa:hover {
   background: var(--green-d);
 }
+
+
+/* ---------- v56 修正：補回 .btn-pri 樣式及村屋情況選擇卡間距 ---------- */
+.btn-pri {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 42, 91, 0.22);
+  transition: background .16s ease, transform .16s ease;
+}
+.btn-pri:hover {
+  background: var(--navy-2);
+  transform: translateY(-1px);
+}
+.village-sc-desc {
+  margin: 0 0 12px !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: var(--grey) !important;
+  flex: 0 0 auto !important;
+}
+.village-sc-cta {
+  margin-top: auto;
+  padding-top: 4px;
+}
+.village-sc-btn-green {
+  width: 100%;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px !important;
+  padding: 11px 16px !important;
+  cursor: pointer;
+  font-family: inherit;
+}
