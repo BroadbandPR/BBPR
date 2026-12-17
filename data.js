@@ -239,6 +239,29 @@ const village5g = {
   ],
 };
 
+
+// ---------- 5G 家居寬頻（免拉線）專頁計劃：3HK / CSL / SmarTone（精簡卡片表達） ----------
+const home5gCompanies = {
+  threehk: village5gCompanies.threehk,
+  csl_5g: {
+    name: 'csl 5G 家居寬頻',
+    note: '全線免拉線、隨時任你移動、免安裝費；需要信用卡自動轉賬及住址證明。',
+    plans: [
+      { provider: 'csl 5G', title: 'csl 5G 家居寬頻（Wi-Fi 6 版）', type: '5G 免拉線', speed: '5G（首 250GB 全速）', price: 108, contract: '36 個月', install: '免安裝費', router: '包 Wi-Fi 6 Router', note: '250GB 後公平使用量無限・不用拉線・隨時移動・需信用卡自動轉賬及住址證明', tag: '$108 Wi-Fi 6' },
+      { provider: 'csl 5G', title: 'csl 5G 家居寬頻（Wi-Fi 7 版）', type: '5G 免拉線', speed: '5G（首 250GB 全速）', price: 138, contract: '36 個月', install: '免安裝費', router: '包 Wi-Fi 7 Router', note: '250GB 後公平使用量無限・不用拉線・隨時移動・需信用卡自動轉賬及住址證明', tag: '$138 Wi-Fi 7' },
+    ],
+  },
+  smartone_5g: {
+    name: 'SmarTone 5G 家居寬頻',
+    note: '展銷價限時優惠，一租機連月費全包價；設免費 7 日試用冷靜期、免拉線免搬遷費，個人名登記亦可用於商業地址。須以信用卡自動轉賬，否則需繳付 $1,500 按金。',
+    plans: [
+      { provider: 'SmarTone 5G', title: 'High Performance 三頻 Wi-Fi 7（500GB）', type: '5G 免拉線', speed: '5G（首 500GB 後 FUP）', price: 184, contract: '12 / 24 / 36 個月', install: '免拉線', router: '三頻 Wi-Fi 7（全包價）', note: '36 個月 $184／24 個月 $198／12 個月 $228・免費 7 日試用・需信用卡自動轉賬（否則 $1,500 按金）', tag: '三頻 Wi-Fi 7' },
+      { provider: 'SmarTone 5G', title: '強勢之選 Wi-Fi 7（350GB）', type: '5G 免拉線', speed: '5G（首 350GB 後 FUP）', price: 158, contract: '12 / 24 / 36 個月', install: '免拉線', router: 'Wi-Fi 7（全包價）', note: '36 個月 $158／24 個月 $168／12 個月 $208・免費 7 日試用・需信用卡自動轉賬（否則 $1,500 按金）', tag: 'Wi-Fi 7 全包' },
+      { provider: 'SmarTone 5G', title: '限時快閃 Wi-Fi 6（200GB）', type: '5G 免拉線', speed: '5G（首 200GB 後 FUP）', price: 118, contract: '12 / 24 / 36 個月', install: '免拉線', router: 'Wi-Fi 6（全包價）', note: '36 個月 $118／24 個月 $128／12 個月 $188・免費 7 日試用・需信用卡自動轉賬（否則 $1,500 按金）', tag: 'Wi-Fi 6 入門' },
+    ],
+  },
+};
+
 // ---------- 商業寬頻計劃（按公司分類） ----------
 const businessCompanies = {
   hgc_biz: {

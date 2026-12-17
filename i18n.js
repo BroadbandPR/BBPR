@@ -81,6 +81,10 @@
     '有線寬頻 i-CABLE': 'i-CABLE Broadband',
     '3HK 5G': '3HK 5G',
     '3HK 5G 家居寬頻': '3HK 5G Home Broadband',
+    'csl 5G': 'csl 5G',
+    'csl 5G 家居寬頻': 'csl 5G Home Broadband',
+    'SmarTone 5G': 'SmarTone 5G',
+    'SmarTone 5G 家居寬頻': 'SmarTone 5G Home Broadband',
   };
 
   window.txProvider = function (name) {

@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v60) */
+/* Bundled Bilingual Engine + Shared Renderer (v62) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -83,6 +83,10 @@ if (typeof window.langSwitchHtml !== 'function') {
     '有線寬頻 i-CABLE': 'i-CABLE Broadband',
     '3HK 5G': '3HK 5G',
     '3HK 5G 家居寬頻': '3HK 5G Home Broadband',
+    'csl 5G': 'csl 5G',
+    'csl 5G 家居寬頻': 'csl 5G Home Broadband',
+    'SmarTone 5G': 'SmarTone 5G',
+    'SmarTone 5G 家居寬頻': 'SmarTone 5G Home Broadband',
   };
 
   window.txProvider = function (name) {
@@ -1071,7 +1075,7 @@ function mobileBottomNav(current) {
   const tabs = [
     {
       href: 'plans.html',
-      label: en ? 'Home' : '家居寬頻',
+      label: en ? 'Home' : '寬頻plan',
       match: ['plans.html', 'hgc.html', 'hkbn.html', 'netvigator.html', 'icable.html'],
       icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`
     },
