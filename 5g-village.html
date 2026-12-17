@@ -36,15 +36,15 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=59"></script>
-<script src="data.js?v=59"></script>
-<script src="i18n.js?v=59"></script>
-<script src="app.js?v=59"></script>
+<script src="brand.js?v=60"></script>
+<script src="data.js?v=60"></script>
+<script src="i18n.js?v=60"></script>
+<script src="app.js?v=60"></script>
 <script>
 const vFibreEntries = Object.entries(village5gCompanies).filter(([id]) => id !== 'threehk');
 const allVillageFibrePlans = vFibreEntries.flatMap(([, info]) => info.plans);
@@ -56,33 +56,27 @@ vFibreEntries.forEach(([id, info]) => {
   window.__DATA__[`vf_${id}`] = { rows: info.plans, opts: { spec4Label: '路由器／禮遇' } };
 });
 
-function submitVillageTopCheck(ev) {
-  ev.preventDefault();
-  const rawAddr = (document.getElementById('villageTopAddr')?.value || '').trim();
-  const en = isEn();
-  const msg = en
-    ? ['Hi, I would like to check village house fibre coverage and latest rates.', rawAddr ? `Village / Address: ${rawAddr}` : 'Village / Address: To be confirmed'].join('\n')
-    : ['你好，我想免費查詢村屋光纖覆蓋同最新報價。', rawAddr ? `村名／地址：${rawAddr}` : '村名／地址：待核實'].join('\n');
-  window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+function openVillageFormWithAddr(ev) {
+  if (ev) ev.preventDefault();
+  const topAddr = (document.getElementById('villageTopAddr')?.value || '').trim();
+  const cbAddr = document.querySelector('#callbackBox input[name="address"]');
+  const cbPhone = document.querySelector('#callbackBox input[name="phone"]');
+  if (cbAddr && topAddr) {
+    cbAddr.value = topAddr;
+  }
+  const box = document.getElementById('callbackBox');
+  if (box) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  setTimeout(() => {
+    if (cbPhone) cbPhone.focus();
+  }, 320);
   return false;
 }
 
-function jumpToVillagePlans() {
-  const rawAddr = (document.getElementById('villageTopAddr')?.value || '').trim();
-  const el = document.getElementById('plans');
-  if (rawAddr) {
-    const inp = document.querySelector('[data-cards="vf_all"] .addr-filter-input, #addrFilterInput');
-    if (inp) {
-      inp.value = rawAddr;
-      inp.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  }
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 const villageTopBoxHtml = (en) => `
-  <form class="search-box" style="margin-top:16px;max-width:700px" onsubmit="return submitVillageTopCheck(event)">
-    <label class="addr-label" for="villageTopAddr">${en ? 'Enter Village Name, House No. or Street to Check Fibre Coverage' : '先輸入村名、屋號或街名（查光纖分線箱覆蓋）'}</label>
+  <form class="search-box" style="margin-top:16px;max-width:700px" onsubmit="return openVillageFormWithAddr(event)">
+    <label class="addr-label" for="villageTopAddr">${en ? 'Enter Village Name, House No. or Street First' : '先輸入村名、屋號或街名（核實光纖分線箱覆蓋）'}</label>
     <div class="search-input-wrap">
       <span class="pin-ic" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
@@ -90,12 +84,11 @@ const villageTopBoxHtml = (en) => `
       <input id="villageTopAddr" placeholder="${en ? 'e.g. Kam Tin Village, Sai Kung Village, House No.' : '例如：元朗錦田村、西貢某村、屋號或街名'}" autocomplete="off">
     </div>
     <div class="search-actions" style="margin-top:12px">
-      <button type="submit" class="btn-wa-action" style="flex:1.25">${WA_SVG} ${en ? 'WhatsApp Free Fibre Coverage Check' : 'WhatsApp 免費查村屋光纖覆蓋'}</button>
-      <button type="button" class="btn-plan" style="flex:1" onclick="jumpToVillagePlans()">${en ? 'View Fibre Plans Below ↓' : '睇下方村屋光纖計劃 ↓'}</button>
+      <button type="submit" class="btn-form-submit" style="flex:1.25">${en ? 'Fill Form to Check Fibre Coverage →' : '填表免費查村屋光纖覆蓋 →'}</button>
     </div>
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--grey)">
       <span>${en ? 'No fibre or want plug-and-play 5G?' : '村屋暫無光纖，或想睇免拉線 5G？'}</span>
-      <a href="${withLangUrl('5g-home.html')}" style="font-weight:800;color:var(--green-d);text-decoration:underline">${en ? 'Switch to 5G Home Broadband Page →' : '前往「5G 家居寬頻」專頁 →'}</a>
+      <a href="${withLangUrl('5g-home.html')}" style="font-weight:800;color:var(--green-d);text-decoration:underline">${en ? 'Go to 5G Home Broadband Page →' : '前往「5G 家居寬頻」專頁 →'}</a>
     </div>
   </form>
 `;
@@ -162,7 +155,7 @@ const bodyEn = () => `
     <div class="container">
       <div class="hero-kicker">Village Fibre Coverage Check First · DP Box & Cabling Feasibility</div>
       <h1>Village House Fibre <em>Broadband</em></h1>
-      <p class="lead">Village fibre plans are often pricier and not available at every village address. Enter your village name/house no. to check coverage via WhatsApp first, or compare 5G home broadband if there is no fibre.</p>
+      <p class="lead">Village fibre plans are often pricier and not available at every village address. Enter your village name/house no. below to submit a coverage check first, or compare 5G home broadband if there is no fibre.</p>
       ${verifiedStaffBadge('hero')}
       ${villageTopBoxHtml(true)}
     </div>
@@ -180,10 +173,9 @@ const bodyEn = () => `
       </div>
     </div>
     <div class="side">
-      <h3>Free Village Fibre Coverage Check</h3>
-      <p>Send your village name and house number on WhatsApp — we check whether fibre can reach your address before you compare rates.</p>
-      ${waLink('WhatsApp Free Village Coverage Check', 'btn-wa', 'Hi, I would like to check village house fibre coverage for my address.')}
-      ${verifiedStaffBadge('side')}
+      <h3>Prefer Instant WhatsApp?</h3>
+      <p>Send your village name and house number on WhatsApp if you prefer a direct chat check.</p>
+      ${waLink('WhatsApp Check Village Fibre', 'btn-wa', 'Hi, I would like to check village house fibre coverage for my address.')}
       <small>Free Check · No Hard Sell</small>
     </div>
   </div>` })}
@@ -212,7 +204,7 @@ const body = () => `
     <div class="container">
       <div class="hero-kicker">先查村屋光纖覆蓋・免白等排期・不合適可轉 5G 家居寬頻</div>
       <h1>村屋寬頻<em>光纖覆蓋與報價</em></h1>
-      <p class="lead">村屋光纖月費普遍較高，而且好多村屋地址暫未有光纖覆蓋。建議先喺頂部輸入村名或屋號按 WhatsApp 查覆蓋；如暫無光纖，亦可直接轉睇「5G 家居寬頻」專頁。</p>
+      <p class="lead">村屋光纖月費普遍較高，而且好多村屋地址暫未有光纖覆蓋。建議先喺頂部輸入村名或屋號填表免費查覆蓋；如暫無光纖，亦可直接轉睇「5G 家居寬頻」專頁。</p>
       ${verifiedStaffBadge('hero')}
       ${villageTopBoxHtml(false)}
     </div>
@@ -230,10 +222,9 @@ const body = () => `
       </div>
     </div>
     <div class="side">
-      <h3>免費查你間村屋光纖覆蓋</h3>
-      <p>發送村名、屋號或街名到 WhatsApp，專員幫你核實有冇村屋光纖覆蓋及最新報價。</p>
-      ${waLink('WhatsApp 免費查村屋覆蓋', 'btn-wa', '你好，我想免費查詢村屋光纖覆蓋同最新報價。')}
-      ${verifiedStaffBadge('side')}
+      <h3>想直接 WhatsApp 查覆蓋？</h3>
+      <p>你亦可以直接按下方 WhatsApp 講低村名同屋號，專員幫你核實光纖覆蓋及最新報價。</p>
+      ${waLink('WhatsApp 查詢村屋覆蓋', 'btn-wa', '你好，我想查詢村屋光纖覆蓋同最新報價。')}
       <small>免費查詢・按地址核實</small>
     </div>
   </div>` })}
@@ -266,9 +257,9 @@ renderPage({
   bodyEn,
   titleEn: 'Village House Fibre Broadband Comparison 2026 | Netvigator, HKBN & HGC | BroadbandPriceRite',
   descEn: 'Compare 2026 Hong Kong village house fibre broadband plans (Netvigator, HKBN & HGC) and check DP Box cabling availability.',
-  ctaEn: { title: 'Want to Check Village Fibre Coverage for Your Address?', desc: 'Message us your village name and house number on WhatsApp for a free coverage check.' },
-  seoIntro: {"title": "香港村屋寬頻與村屋光纖入屋簡介", "text": "村屋光纖月費普遍高於市區屋苑，且不少村屋地址暫未有光纖覆蓋。本頁建議先於頁頂輸入村名或屋號經 WhatsApp 免費查覆蓋；如地址暫無光纖或想搵免拉線方案，可直接轉往「5G 家居寬頻」專頁比較。", "keywords": ["村屋寬頻", "村屋光纖", "村屋光纖覆蓋", "網上行村屋光纖", "HKBN村屋寬頻", "HGC村屋光纖"]},
-  cta: { title: '想知你間村屋有冇光纖覆蓋同最新報價？', desc: 'WhatsApp 講低村名同屋號，免費幫你核實光纖覆蓋並報價。' }
+  ctaEn: { title: 'Want to Check Village Fibre Coverage for Your Address?', desc: 'Submit your village name and phone number above for a free coverage check.' },
+  seoIntro: {"title": "香港村屋寬頻與村屋光纖入屋簡介", "text": "村屋光纖月費普遍高於市區屋苑，且不少村屋地址暫未有光纖覆蓋。本頁建議先於頁頂輸入村名或屋號填表免費查覆蓋；如地址暫無光纖或想搵免拉線方案，可直接轉往「5G 家居寬頻」專頁比較。", "keywords": ["村屋寬頻", "村屋光纖", "村屋光纖覆蓋", "網上行村屋光纖", "HKBN村屋寬頻", "HGC村屋光纖"]},
+  cta: { title: '想知你間村屋有冇光纖覆蓋同最新報價？', desc: '輸入村名／屋號同聯絡電話，免費幫你核實光纖覆蓋並報價。' }
 });
 </script>
 </body>
