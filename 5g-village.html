@@ -12,15 +12,39 @@
 <meta property="og:url" content="https://broadbandpricerite.com/5g-village.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "村屋寬頻及 5G 家居寬頻比較 2026", "url": "https://broadbandpricerite.com/5g-village.html"}</script>
-<link rel="stylesheet" href="style.css?v=54">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "村屋應該揀光纖入屋定 5G 家居寬頻？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "如果村屋有光纖覆蓋且有多人打機或 4K 串流需要，建議揀網上行、HKBN 或 HGC 村屋光纖；如果無光纖覆蓋、想免拉線即插即用或租屋住，3HK 5G 家居寬頻（$88 起）更具彈性。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3HK 5G 家居寬頻 7 日試用點運作？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可先將 5G 路由器帶返屋企實測 7 日室內接收及網速；若速度未如理想，可按試用條款退機取消合約。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=54"></script>
-<script src="data.js?v=54"></script>
-<script src="i18n.js?v=54"></script>
-<script src="app.js?v=54"></script>
+<script src="brand.js?v=55"></script>
+<script src="data.js?v=55"></script>
+<script src="i18n.js?v=55"></script>
+<script src="app.js?v=55"></script>
 <script>
 const vEntries = Object.entries(village5gCompanies);
 const allVillagePlans = vEntries.flatMap(([, info]) => info.plans);
@@ -31,6 +55,52 @@ window.__DATA__ = {
 vEntries.forEach(([id, info]) => {
   window.__DATA__[`v_${id}`] = { rows: info.plans, opts: { spec4Label: '路由器／禮遇' } };
 });
+
+function pickVillageScenario(mode) {
+  const el = document.getElementById('plans');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  switchCompanyTab('all');
+  const box = document.querySelector('[data-cards="v_all"]');
+  if (!box) return;
+  const typeSel = box.querySelector('select[data-fk="type"]');
+  if (typeSel) {
+    if (mode === '5g') {
+      const opt = [...typeSel.options].find((o) => o.value.includes('5G'));
+      typeSel.value = opt ? opt.value : '';
+    } else if (mode === 'fiber') {
+      const opt = [...typeSel.options].find((o) => o.value.includes('光纖'));
+      typeSel.value = opt ? opt.value : '';
+    }
+    typeSel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+
+const villageScenarioHtml = (en) => `
+  <div class="grid g2" style="margin-bottom:20px;gap:14px">
+    <div class="card tone-navy" style="display:flex;flex-direction:column;gap:10px;border:1.5px solid #C8DAF5">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span class="eyebrow" style="margin:0">${en ? 'Scenario A · Fibre Available' : '情況一｜有村屋光纖覆蓋'}</span>
+        <span style="font-size:12px;font-weight:800;color:#0B2A5B;background:#EBF2FC;padding:3px 9px;border-radius:999px">${en ? 'Low Ping · Dedicated' : '打機／穩定首選'}</span>
+      </div>
+      <h3 style="margin:0;font-size:18px;color:var(--navy-dark)">${en ? 'Village Fibre-to-the-Home (Netvigator / HKBN / HGC)' : '村屋獨享光纖入屋（網上行／HKBN／HGC）'}</h3>
+      <p style="margin:0;font-size:14px;color:var(--grey);line-height:1.6">${en ? 'Best if your village house can pull fibre from a DP Box. Low latency for gaming, 4K streaming & multi-floor Mesh Wi-Fi.' : '適合村口有光纖分線箱（DP Box）可拉線入屋嘅住戶，網速最穩定、延遲最低，適合家庭多人同時上網及打機。'}</p>
+      <div style="margin-top:auto">
+        <button type="button" class="btn-pri" style="width:100%;justify-content:center" onclick="pickVillageScenario('fiber')">${en ? 'View Village Fibre Plans →' : '直接睇村屋光纖計劃 →'}</button>
+      </div>
+    </div>
+    <div class="card tone-green" style="display:flex;flex-direction:column;gap:10px;border:1.5px solid #BBF7D0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span class="eyebrow" style="margin:0;color:#0D8441">${en ? 'Scenario B · No Fibre / Renting' : '情況二｜無光纖／免拉線 5G 寬頻'}</span>
+        <span style="font-size:12px;font-weight:800;color:#0D8441;background:#DCFCE7;padding:3px 9px;border-radius:999px">${en ? 'Plug & Play · From $88' : '插電即用・$88起'}</span>
+      </div>
+      <h3 style="margin:0;font-size:18px;color:var(--navy-dark)">${en ? 'Plug-and-Play 5G Home Broadband (3HK 5G)' : '免拉線 5G 家居寬頻（3HK 5G）'}</h3>
+      <p style="margin:0;font-size:14px;color:var(--grey);line-height:1.6">${en ? 'Ideal when there is no fibre coverage, drilling is not allowed, or you rent. Plug in and use in 5 minutes with a 7-day trial.' : '適合暫無光纖覆蓋、唐樓／劏房、租客或唔想鑽牆拉線嘅住戶，插電 5 分鐘即用並設 7 日試用保障。'}</p>
+      <div style="margin-top:auto">
+        <button type="button" class="btn-wa" style="width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit" onclick="pickVillageScenario('5g')">${en ? 'View Plug-and-Play 5G Plans →' : '直接睇 5G 免拉線計劃 →'}</button>
+      </div>
+    </div>
+  </div>
+`;
 
 const villageTabsHtml = () => `
   <div class="comp-tabs" role="tablist" aria-label="按公司分類查看村屋及 5G 寬頻計劃">
@@ -144,8 +214,8 @@ const bodyEn = () => `
     </div>
   </div>
 
-  ${section({ id: 'plans', alt: true, eyebrow: 'Filter by Provider / All Plans', title: 'Latest Village Fibre & 5G Broadband Plans', desc: 'Tap any carrier tab below to inspect monthly fees, router perks and trial terms.',
-    children: promoTrustBanner('Village Fibre & 5G Reference Offers') + addrBanner('Village / 5G Broadband') + `
+  ${section({ id: 'plans', alt: true, eyebrow: 'Filter by Provider / All Plans', title: 'Latest Village Fibre & 5G Broadband Plans', desc: 'First pick your situation below, then browse matching plans.',
+    children: villageScenarioHtml(true) + promoTrustBanner('Village Fibre & 5G Reference Offers') + addrBanner('Village / 5G Broadband') + `
       <div class="comp-tabs" role="tablist">
         <button type="button" class="comp-tab active" data-comp="all" onclick="switchCompanyTab('all')"><span>All Plans</span><span class="comp-count">${allVillagePlans.length}</span></button>
         ${vEntries.map(([id, info]) => `<button type="button" class="comp-tab" data-comp="${id}" onclick="switchCompanyTab('${id}')">${getBrand(info.name).logo}<span>${txProvider(info.name)}</span><span class="comp-count">${info.plans.length}</span></button>`).join('')}
@@ -175,6 +245,10 @@ const bodyEn = () => `
         <li><span class="ic">✓</span><span>Where village fibre is available, compare Netvigator (1000M $278), HKBN (2500M special from $258) & HGC (1G/2G village fibre)</span></li>
         <li><span class="ic">✓</span><span>Message us your village name & house number for a free fibre DP Box distance and 5G signal check</span></li>
       </ul>
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="${withLangUrl('article-village-fiber-guide.html')}"><span>Village Fibre Guide →</span></a>
+        <a class="co-pill" href="${withLangUrl('article-5g-4-providers-2026.html')}"><span>5G Home Broadband Comparison →</span></a>
+      </div>
     </div>
     <div class="side">
       <h3>Free Village Fibre & 5G Coverage Check</h3>
@@ -198,14 +272,14 @@ const body = () => `
     <div class="container">
       <div class="hero-kicker">村屋光纖・5G 免拉線・7 日試用</div>
       <h1>村屋／5G 家居寬頻<em>報價比較</em></h1>
-      <p class="lead">按公司分類比較 3HK 5G 免拉線寬頻（$88 起）及網上行、HKBN、HGC 村屋獨享光纖計劃。</p>
+      <p class="lead">先對號入座：按「有村屋光纖覆蓋」或「無光纖／免拉線 5G 寬頻」快速揀出合適方案。</p>
       ${verifiedStaffBadge('hero')}
       ${heroWaCta('WhatsApp 免費查村屋光纖／5G 接收覆蓋', 'WhatsApp Free Village Fibre & 5G Signal Check', '你好，我想向已認證銷售代表查詢我間村屋／唐樓嘅光纖覆蓋同 5G 寬頻優惠。', 'Hi, I would like to check village fibre coverage and 5G broadband offers for my address.')}
     </div>
   </div>
 
-  ${section({ id: 'plans', alt: true, eyebrow: '按公司分類／全部比較', title: '村屋光纖及 5G 寬頻最新計劃', desc: '手機版直向卡片顯示，無需左右滑動即可睇清月費、路由器及優惠。',
-    children: promoTrustBanner('村屋光纖及 5G 寬頻參考報價') + addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
+  ${section({ id: 'plans', alt: true, eyebrow: '按情況快速對號入座', title: '村屋光纖及 5G 寬頻最新計劃', desc: '可先按「有村屋光纖」或「免拉線 5G」快速篩選，再對比各電訊商月費與禮遇。',
+    children: villageScenarioHtml(false) + promoTrustBanner('村屋光纖及 5G 寬頻參考報價') + addrBanner('村屋/5G寬頻') + villageTabsHtml() })}
 
   ${section({ children: `<div class="split">
     <div>
@@ -213,11 +287,16 @@ const body = () => `
       <h2>光纖入屋定 5G 寬頻？視乎覆蓋同需要</h2>
       <p class="lead">無論你間村屋拉唔拉到光纖，都可以搵到高速穩定嘅上網方案。</p>
       <ul class="checklist">${village5g.points.map((p) => `<li><span class="ic">✓</span><span>${p}</span></li>`).join('')}</ul>
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="${withLangUrl('article-village-fiber-guide.html')}"><span>村屋光纖拉線攻略 →</span></a>
+        <a class="co-pill" href="${withLangUrl('article-5g-4-providers-2026.html')}"><span>5G 家居寬頻比較 →</span></a>
+      </div>
     </div>
     <div class="side">
       <h3>免費查你間村屋覆蓋同 5G 接收</h3>
       <p>發送你嘅村名、屋號或街名，我哋免費幫你核實邊間台有光纖入屋，抑或用 3HK 5G 寬頻最抵。</p>
       ${waLink('WhatsApp 免費查村屋覆蓋', 'btn-wa', '你好，我想查詢村屋光纖 / 5G 寬頻覆蓋同最新報價。')}
+      ${verifiedStaffBadge('side')}
       <small>免費查詢・不硬銷</small>
     </div>
   </div>` })}

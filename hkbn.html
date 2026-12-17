@@ -10,21 +10,71 @@
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/hkbn.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
-<link rel="stylesheet" href="style.css?v=54">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "香港寬頻 HKBN 平均月費 $89.8 係點計出嚟？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "原價每月 $98 簽 36 個月合約並送 3 個月月費（實際只需付 33 個月），總支出攤分 36 個月即平均每月 $89.8。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "HKBN 計劃送嘅路由器完約後使唔使歸還？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "指定送贈計劃（如 TP-Link BE220、BE230 或 Deco BE25 兩件裝）合約期滿後毋須歸還，詳細條款會在登記前確認。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "咩係「365 天彈性生效日期」？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "適合現有寬頻未到期或者新屋正在裝修嘅客人，可以先鎖定現時優惠，並安排最遲 365 日內先正式啟動服務同開始計費。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=54"></script>
-<script src="data.js?v=54"></script>
-<script src="i18n.js?v=54"></script>
-<script src="app.js?v=54"></script>
+<script src="brand.js?v=55"></script>
+<script src="data.js?v=55"></script>
+<script src="i18n.js?v=55"></script>
+<script src="app.js?v=55"></script>
 <script>
 const compInfo = companyPlans.hkbn;
-const compFaqsZh = [{"q": "香港寬頻 HKBN 平均月費 $89.8 係點計出嚟？", "a": "原價每月 $98 簽 36 個月合約並送 3 個月月費（實際只需付 33 個月），總支出攤分 36 個月即平均每月 $89.8。"}, {"q": "HKBN 計劃送嘅路由器完約後使唔使歸還？", "a": "指定送贈計劃（如 TP-Link BE220、BE230 或 Deco BE25 兩件裝）合約期滿後毋須歸還，詳細條款會在登記前確認。"}, {"q": "咩係「365 天彈性生效日期」？", "a": "適合現有寬頻未到期或者新屋正在裝修嘅客人，可以先鎖定現時優惠，並安排最遲 365 日內先正式啟動服務同開始計費。"}];
-const compFaqsEn = [{"q": "How is HKBN's $89.8/mo average fee calculated?", "a": "Original fee is $98/mo on a 36-month contract with 3 months waived (pay for 33 months only), averaging $89.8/mo across 36 months."}, {"q": "Do I need to return the free router after my HKBN contract ends?", "a": "No — routers gifted under promotional plans (TP-Link BE220, BE230 or Deco BE25 2-pack) are yours to keep after the contract term."}, {"q": "What is the 365-day flexible activation window?", "a": "If your current ISP contract hasn't expired or your new flat is under renovation, you can lock in today's promo and delay activation/billing for up to 365 days."}];
-const compPointsZh = ["全線指定屋苑計劃均豁免安裝費", "1000M 送月費後平均 $89.8／月，2500M 豁免 3 個月後平均 $129／月", "多款贈品任揀：TP-Link Wi-Fi 7 Router、BE25 Mesh 兩件裝、$1000 惠康現金券及 5 大娛樂組合", "享有「八成速度保證」及最長 365 天彈性服務生效日期"];
-const compPointsEn = ["Installation fee waived across all listed selected-estate plans", "1000M averages $89.8/mo after free months; 2500M averages $129/mo after 3 waived months", "Choice of perks: TP-Link Wi-Fi 7 routers, BE25 2-pack Mesh, $1,000 Wellcome voucher & 5 OTT bundles", "80% speed guarantee & up to 365-day flexible activation window"];
+const compFaqsZh = [
+  {"q": "香港寬頻 HKBN 平均月費 $89.8 係點計出嚟？", "a": "原價每月 $98 簽 36 個月合約並送 3 個月月費（實際只需付 33 個月），總支出攤分 36 個月即平均每月 $89.8。"},
+  {"q": "HKBN 計劃送嘅路由器完約後使唔使歸還？", "a": "指定送贈計劃（如 TP-Link BE220、BE230 或 Deco BE25 兩件裝）合約期滿後毋須歸還，詳細條款會在登記前確認。"},
+  {"q": "咩係「365 天彈性生效日期」？", "a": "適合現有寬頻未到期或者新屋正在裝修嘅客人，可以先鎖定現時優惠，並安排最遲 365 日內先正式啟動服務同開始計費。"}
+];
+const compFaqsEn = [
+  {"q": "How is HKBN's $89.8/mo average fee calculated?", "a": "Original fee is $98/mo on a 36-month contract with 3 months waived (pay for 33 months only), averaging $89.8/mo across 36 months."},
+  {"q": "Do I need to return the free router after my HKBN contract ends?", "a": "No — routers gifted under promotional plans (TP-Link BE220, BE230 or Deco BE25 2-pack) are yours to keep after the contract term."},
+  {"q": "What is the 365-day flexible activation window?", "a": "If your current ISP contract hasn't expired or your new flat is under renovation, you can lock in today's promo and delay activation/billing for up to 365 days."}
+];
+const compPointsZh = [
+  "全線指定屋苑計劃均豁免安裝費",
+  "1000M 送月費後平均 $89.8／月，2500M 豁免 3 個月後平均 $129／月",
+  "多款贈品任揀：TP-Link Wi-Fi 7 Router、BE25 Mesh 兩件裝、$1000 惠康現金券及 5 大娛樂組合",
+  "享有「八成速度保證」及最長 365 天彈性服務生效日期"
+];
+const compPointsEn = [
+  "Installation fee waived across all listed selected-estate plans",
+  "1000M averages $89.8/mo after free months; 2500M averages $129/mo after 3 waived months",
+  "Choice of perks: TP-Link Wi-Fi 7 routers, BE25 2-pack Mesh, $1,000 Wellcome voucher & 5 OTT bundles",
+  "80% speed guarantee & up to 365-day flexible activation window"
+];
 
 window.__DATA__ = {
   comp: { rows: compInfo.plans, opts: { spec4Label: '路由器／禮遇' } }
@@ -51,12 +101,6 @@ const body = () => {
       <p class="lead">${en ? "Available for selected Public Housing, HOS & Private estates with installation fee waived. 1000M averages $89.8/mo after free months, backed by an 80% speed guarantee." : "指定公屋、居屋及私樓適用，全線豁免安裝費。送 2 至 3 個月月費後 1000M 平均低至 $89.8／月，並設八成速度保證。"}</p>
       ${verifiedStaffBadge('hero', compInfo.name)}
       ${heroWaCta('WhatsApp 查 HKBN 屋苑覆蓋及送月費優惠', 'WhatsApp HKBN Coverage & Free-Month Offers', '你好，我想向已認證銷售代表查詢香港寬頻 HKBN 覆蓋同最新優惠。', 'Hi, I would like to check HKBN broadband coverage and latest offers for my address.')}
-      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
-        <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
-        <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
-        <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand("Netvigator").logo}<span>${en ? 'Netvigator' : '網上行'}</span></a>
-        <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand("i-CABLE").logo}<span>${en ? 'i-CABLE' : '有線寬頻'}</span></a>
-      </div>
     </div>
   </div>
 
@@ -64,7 +108,7 @@ const body = () => {
     eyebrow: en ? `${dispName} Plans` : `${compInfo.name} 完整計劃`,
     title: en ? `Latest ${dispName} Broadband Plans` : `${compInfo.name} 最新寬頻計劃一覽`,
     desc: en ? 'Filter by housing type, speed and contract term.' : '可按屋苑類型、速度及合約期快速篩選。',
-    children: promoTrustBanner(en ? `${dispName} Latest Reference Offers` : `${compInfo.name} 最新參考優惠表`) + verifiedStaffBadge('light', compInfo.name) + addrBanner(compInfo.name) + planCards('comp', {
+    children: promoTrustBanner(en ? `${dispName} Latest Reference Offers` : `${compInfo.name} 最新參考優惠表`) + addrBanner(compInfo.name) + planCards('comp', {
       rows: compInfo.plans,
       emptyLabel: compInfo.name,
       spec4Label: en ? 'Router / Perks' : '路由器／禮遇',
@@ -82,6 +126,10 @@ const body = () => {
       <h2>${en ? `Why Choose ${dispName}?` : `點解揀 ${compInfo.name}？`}</h2>
       <p class="lead">${noteDisp}</p>
       <ul class="checklist">${pts.map((p) => `<li><span class="ic">✓</span><span>${p}</span></li>`).join('')}</ul>
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="${withLangUrl('article-hkbn-review-2026.html')}"><span>${en ? 'HKBN 2026 Review →' : 'HKBN 寬頻好唔好？實評 →'}</span></a>
+        <a class="co-pill" href="${withLangUrl('article-hkbn-renewal.html')}"><span>${en ? 'HKBN Renewal Guide →' : 'HKBN 續約攻略 →'}</span></a>
+      </div>
     </div>
     <div class="side">
       <h3>${en ? `Free ${dispName} Coverage Check` : `免費查你屋苑 ${compInfo.name} 覆蓋`}</h3>
@@ -95,6 +143,18 @@ const body = () => {
   ${section({ children: quickCallbackForm(compInfo.name) })}
 
   ${section({ alt: true, eyebrow: en ? 'FAQ' : '常見問題', title: en ? `${dispName} FAQs` : `${compInfo.name} 常見問題`, children: faq(faqs) })}
+
+  ${section({
+    eyebrow: en ? 'More Options' : '其他參考連結',
+    title: en ? 'Explore Other Carriers & Full Comparison' : '其他電訊商專頁及跨台比較',
+    desc: en ? 'Need to compare across providers after reviewing HKBN?' : '睇完 HKBN 方案後，如需對比其他供應商或跨台篩選可按以下連結：',
+    children: `<div class="route-bar-links" style="justify-content:flex-start">
+      <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
+      <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
+      <a class="co-pill" href="${withLangUrl('netvigator.html')}">${getBrand("Netvigator").logo}<span>${en ? 'Netvigator' : '網上行'}</span></a>
+      <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand("i-CABLE").logo}<span>${en ? 'i-CABLE' : '有線寬頻'}</span></a>
+    </div>`
+  })}
 `;
 };
 

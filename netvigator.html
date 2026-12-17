@@ -10,21 +10,71 @@
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://broadbandpricerite.com/netvigator.html">
 <meta property="og:image" content="https://broadbandpricerite.com/logo-icon.png?v=14">
-<link rel="stylesheet" href="style.css?v=54">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "網上行公屋居屋同私樓價錢有咩分別？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1000M 連路由器（$108）及 1000M 連 Disney+（$128）公居屋同私樓同價；2500M 計劃公居屋為 $149–$158，私樓為 $176–$178。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "網上行申請時使唔使預繳？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全線免安裝費，成功登記時一般需預繳首月月費，最終條款以按地址核實為準。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "網上行有冇村屋光纖計劃？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有，特選村屋 1000M 獨享光纖為 $278／月（免安裝費），亦設有 2500M 村屋方案，詳情可睇「村屋/5G」專頁。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
 <div id="app"></div>
 
-<script src="brand.js?v=54"></script>
-<script src="data.js?v=54"></script>
-<script src="i18n.js?v=54"></script>
-<script src="app.js?v=54"></script>
+<script src="brand.js?v=55"></script>
+<script src="data.js?v=55"></script>
+<script src="i18n.js?v=55"></script>
+<script src="app.js?v=55"></script>
 <script>
 const compInfo = companyPlans.netvigator;
-const compFaqsZh = [{"q": "網上行公屋居屋同私樓價錢有咩分別？", "a": "1000M 連路由器（$108）及 1000M 連 Disney+（$128）公居屋同私樓同價；2500M 計劃公居屋為 $149–$158，私樓為 $176–$178。"}, {"q": "網上行申請時使唔使預繳？", "a": "全線免安裝費，成功登記時一般需預繳首月月費，最終條款以按地址核實為準。"}, {"q": "網上行有冇村屋光纖計劃？", "a": "有，特選村屋 1000M 獨享光纖為 $278／月（免安裝費），亦設有 2500M 村屋方案，詳情可睇「村屋/5G」專頁。"}];
-const compFaqsEn = [{"q": "Is Netvigator pricing different for Public/HOS vs Private Estates?", "a": "1000M + Router ($108/mo) and 1000M + Disney+ ($128/mo) are the same price for both Public/HOS and Private estates. 2500M is $149–$158 for Public/HOS and $176–$178 for Private."}, {"q": "Is there any prepayment when registering for Netvigator?", "a": "Installation fee is waived; first-month prepayment typically applies upon registration, subject to address verification."}, {"q": "Does Netvigator offer village house fibre plans?", "a": "Yes, selected village 1000M dedicated fibre is $278/mo (install waived), plus 2500M village options on our Village / 5G page."}];
-const compPointsZh = ["全線獨享光纖入屋計劃免安裝費，海外及內地連線穩定", "1000M 公居屋／私樓 $108 連 Huawei BE3 Wi-Fi 7 路由器及 Now TV 組合", "可選 1000M／2500M 連 12 個月 Disney+ 影視娛樂組合", "享有豁免搬遷費或 $1,000 搬遷費津貼，並可加購每月 $68 換購指定家電"];
-const compPointsEn = ["Installation fee waived across all dedicated FTTH plans with rock-solid overseas routing", "1000M Public/HOS & Private at $108/mo with Huawei BE3 Wi-Fi 7 router & Now TV pack", "Optional 1000M / 2500M bundles with 12-month Disney+ subscription", "Includes relocation fee waiver or $1,000 relocation allowance"];
+const compFaqsZh = [
+  {"q": "網上行公屋居屋同私樓價錢有咩分別？", "a": "1000M 連路由器（$108）及 1000M 連 Disney+（$128）公居屋同私樓同價；2500M 計劃公居屋為 $149–$158，私樓為 $176–$178。"},
+  {"q": "網上行申請時使唔使預繳？", "a": "全線免安裝費，成功登記時一般需預繳首月月費，最終條款以按地址核實為準。"},
+  {"q": "網上行有冇村屋光纖計劃？", "a": "有，特選村屋 1000M 獨享光纖為 $278／月（免安裝費），亦設有 2500M 村屋方案，詳情可睇「村屋/5G」專頁。"}
+];
+const compFaqsEn = [
+  {"q": "Is Netvigator pricing different for Public/HOS vs Private Estates?", "a": "1000M + Router ($108/mo) and 1000M + Disney+ ($128/mo) are the same price for both Public/HOS and Private estates. 2500M is $149–$158 for Public/HOS and $176–$178 for Private."},
+  {"q": "Is there any prepayment when registering for Netvigator?", "a": "Installation fee is waived; first-month prepayment typically applies upon registration, subject to address verification."},
+  {"q": "Does Netvigator offer village house fibre plans?", "a": "Yes, selected village 1000M dedicated fibre is $278/mo (install waived), plus 2500M village options on our Village / 5G page."}
+];
+const compPointsZh = [
+  "全線獨享光纖入屋計劃免安裝費，海外及內地連線穩定",
+  "1000M 公居屋／私樓 $108 連 Huawei BE3 Wi-Fi 7 路由器及 Now TV 組合",
+  "可選 1000M／2500M 連 12 個月 Disney+ 影視娛樂組合",
+  "享有豁免搬遷費或 $1,000 搬遷費津貼，並可加購每月 $68 換購指定家電"
+];
+const compPointsEn = [
+  "Installation fee waived across all dedicated FTTH plans with rock-solid overseas routing",
+  "1000M Public/HOS & Private at $108/mo with Huawei BE3 Wi-Fi 7 router & Now TV pack",
+  "Optional 1000M / 2500M bundles with 12-month Disney+ subscription",
+  "Includes relocation fee waiver or $1,000 relocation allowance"
+];
 
 window.__DATA__ = {
   comp: { rows: compInfo.plans, opts: { spec4Label: '路由器／禮遇' } }
@@ -51,12 +101,6 @@ const body = () => {
       <p class="lead">${en ? "HKT dedicated fibre-to-the-home from $108/mo (1000M) with Huawei Wi-Fi 7 router for both Public/HOS & Private estates, plus Disney+ & 2500M plans." : "HKT 旗下獨享光纖入屋，公屋居屋及私樓 1000M 低至 $108 連 Huawei Wi-Fi 7 路由器，另設 Disney+ 及 2500M 極速方案。"}</p>
       ${verifiedStaffBadge('hero', compInfo.name)}
       ${heroWaCta('WhatsApp 查網上行屋苑覆蓋及 Wi-Fi 7 報價', 'WhatsApp Netvigator Coverage & Wi-Fi 7 Quote', '你好，我想向已認證銷售代表查詢網上行 Netvigator 覆蓋同最新優惠。', 'Hi, I would like to check Netvigator broadband coverage and latest offers for my address.')}
-      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
-        <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
-        <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
-        <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand("HKBN").logo}<span>${en ? 'HKBN' : '香港寬頻 HKBN'}</span></a>
-        <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand("i-CABLE").logo}<span>${en ? 'i-CABLE' : '有線寬頻'}</span></a>
-      </div>
     </div>
   </div>
 
@@ -64,7 +108,7 @@ const body = () => {
     eyebrow: en ? `${dispName} Plans` : `${compInfo.name} 完整計劃`,
     title: en ? `Latest ${dispName} Broadband Plans` : `${compInfo.name} 最新寬頻計劃一覽`,
     desc: en ? 'Filter by housing type, speed and contract term.' : '可按屋苑類型、速度及合約期快速篩選。',
-    children: promoTrustBanner(en ? `${dispName} Latest Reference Offers` : `${compInfo.name} 最新參考優惠表`) + verifiedStaffBadge('light', compInfo.name) + addrBanner(compInfo.name) + planCards('comp', {
+    children: promoTrustBanner(en ? `${dispName} Latest Reference Offers` : `${compInfo.name} 最新參考優惠表`) + addrBanner(compInfo.name) + planCards('comp', {
       rows: compInfo.plans,
       emptyLabel: compInfo.name,
       spec4Label: en ? 'Router / Perks' : '路由器／禮遇',
@@ -82,6 +126,10 @@ const body = () => {
       <h2>${en ? `Why Choose ${dispName}?` : `點解揀 ${compInfo.name}？`}</h2>
       <p class="lead">${noteDisp}</p>
       <ul class="checklist">${pts.map((p) => `<li><span class="ic">✓</span><span>${p}</span></li>`).join('')}</ul>
+      <div class="route-bar-links" style="justify-content:flex-start;margin-top:16px">
+        <a class="co-pill" href="${withLangUrl('article-netvigator-cut.html')}"><span>${en ? 'Netvigator Cut / Termination Guide →' : '網上行 Cut 台及轉台指南 →'}</span></a>
+        <a class="co-pill" href="${withLangUrl('article-entertainment-bundles.html')}"><span>${en ? 'Disney+ / Entertainment Bundles →' : 'Disney+ 娛樂組合比較 →'}</span></a>
+      </div>
     </div>
     <div class="side">
       <h3>${en ? `Free ${dispName} Coverage Check` : `免費查你屋苑 ${compInfo.name} 覆蓋`}</h3>
@@ -95,6 +143,18 @@ const body = () => {
   ${section({ children: quickCallbackForm(compInfo.name) })}
 
   ${section({ alt: true, eyebrow: en ? 'FAQ' : '常見問題', title: en ? `${dispName} FAQs` : `${compInfo.name} 常見問題`, children: faq(faqs) })}
+
+  ${section({
+    eyebrow: en ? 'More Options' : '其他參考連結',
+    title: en ? 'Explore Other Carriers & Full Comparison' : '其他電訊商專頁及跨台比較',
+    desc: en ? 'Need to compare across providers after reviewing Netvigator?' : '睇完網上行方案後，如需對比其他供應商或跨台篩選可按以下連結：',
+    children: `<div class="route-bar-links" style="justify-content:flex-start">
+      <a class="co-pill" href="${withLangUrl('plans.html')}"><span>${en ? '← Compare All Carriers' : '← 全部公司跨台比較'}</span></a>
+      <a class="co-pill" href="${withLangUrl('hgc.html')}">${getBrand("HGC").logo}<span>${en ? 'HGC' : 'HGC 環電'}</span></a>
+      <a class="co-pill" href="${withLangUrl('hkbn.html')}">${getBrand("HKBN").logo}<span>${en ? 'HKBN' : '香港寬頻 HKBN'}</span></a>
+      <a class="co-pill" href="${withLangUrl('icable.html')}">${getBrand("i-CABLE").logo}<span>${en ? 'i-CABLE' : '有線寬頻'}</span></a>
+    </div>`
+  })}
 `;
 };
 
