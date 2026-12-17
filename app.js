@@ -1,4 +1,4 @@
-/* Bundled Bilingual Engine + Shared Renderer (v58) */
+/* Bundled Bilingual Engine + Shared Renderer (v59) */
 if (typeof window.langSwitchHtml !== 'function') {
 /* 全站 中 / EN 雙語切換引擎 */
 (function () {
@@ -1404,9 +1404,13 @@ function isNewIntakeAddress(addr) {
 function goToPlans() {
   const svc = serviceTypes.find((s) => s.id === activeServiceId) || serviceTypes[0];
   const addr = (document.getElementById('estateInput')?.value || '').trim();
-  let target = svc.id === 'home' ? 'plans.html' : svc.page;
-  if (svc.id === 'home' && isNewIntakeAddress(addr)) {
-    target = 'new-estates.html';
+  let target = svc.href || 'plans.html';
+  if (svc.id === 'home') {
+    target = isNewIntakeAddress(addr) ? 'new-estates.html' : 'plans.html';
+  } else if (svc.id === 'village') {
+    target = '5g-village.html';
+  } else if (svc.id === 'wifi5g') {
+    target = '5g-home.html';
   }
   const params = new URLSearchParams();
   if (addr) params.set('addr', addr);
